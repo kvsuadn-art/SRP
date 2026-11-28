@@ -23,6 +23,8 @@ local armed = false
 -- name / descr: string ids (configs\text\<lang>\fp_menu.xml). Add a line here and a string pair; the window has 6 slots.
 options = {
 	{ id = "wpnzone", name = "fp_menu_opt_wpnzone", descr = "fp_menu_opt_wpnzone_d", info = "fp_allow_weapon_zones", default = false },
+	{ id = "money", name = "fp_menu_opt_money", descr = "fp_menu_opt_money_d", info = "fp_opt_money", default = false },
+	{ id = "news", name = "fp_menu_opt_news", descr = "fp_menu_opt_news_d", info = "fp_opt_news", default = false },
 }
 
 difficulties = { "gd_novice", "gd_stalker", "gd_veteran", "gd_master" }

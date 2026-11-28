@@ -1,0 +1,59 @@
+-- Freeplay: radio / PDA news (option "News" of the Freeplay window, info fp_opt_news).
+-- Ported from the PostScript mod (NATeam, Nod33Eset (Retvil)): ps_news.script chose a text group at random every 20-40 game minutes.
+-- The text tables are copied unchanged into fp_news_<group>.script. The texts are in Russian only (like in PostScript).
+-- No game timers of the mod: the next time is a plain game-time value in this module, set again after every load of a save.
+
+local INFO = "fp_opt_news"
+local next_t = nil -- game minutes of the next news
+
+local function now()
+	return level.get_time_days() * 1440 + level.get_time_hours() * 60 + level.get_time_minutes()
+end
+
+local function tip(text, header)
+	if text == nil then return end
+	xr_sound.set_sound_play(0, "pda_tips")
+	db.actor:give_game_news(header or game.translate_string("st_tip"), game.translate_string("%c[default]" .. text), "ui_iconsTotal_grouping", 0, 12000)
+end
+
+local function coin() return math.random(2) == 1 end
+
+function show_news()
+	if coin() then
+		if coin() then
+			if coin() then tip(fp_news_duty.get_strings(), "Долг") else tip(fp_news_freedom.get_strings(), "Свобода") end
+		else
+			if coin() then tip(fp_news_mercenaries.get_strings(), "Наемники") else tip(fp_news_bandits.get_strings(), "Бандиты") end
+		end
+	else
+		if coin() then
+			if coin() then tip(fp_news_stalkers.get_strings(), "Сталкеры") else tip(fp_news_network.get_strings(), "Сеть") end
+		else
+			if coin() then
+				local when, where, text = fp_news_information.get_strings()
+				local name, sname = fp_news_personalized.get_strings()
+				tip(when .. " " .. where .. " " .. text .. " ", name .. " " .. sname)
+			else
+				local name, sname = fp_news_personalized.get_strings()
+				local reason, dead = fp_news_mortality.get_strings()
+				tip(name .. " " .. sname .. ". " .. dead .. ". " .. reason, "Погиб сталкер:")
+			end
+		end
+	end
+end
+
+-- called from actor_binder:update; a cheap check of the info and of the game time
+function on_update()
+	local a = db.actor
+	if a == nil or not a:has_info(INFO) then return end
+	local t = now()
+	if next_t == nil then
+		next_t = t + math.random(2, 4) -- the first news a couple of minutes after the start / load
+		return
+	end
+	if t < next_t then return end
+	next_t = t + math.random(20, 40)
+	if a:is_talking() then return end
+	local ok, err = pcall(show_news)
+	if not ok then error_log("[fp_news] " .. tostring(err)) end
+end

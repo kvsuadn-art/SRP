@@ -1,0 +1,21 @@
+-- Freeplay: money from searched corpses (option "Money from corpses" of the Freeplay window, info fp_opt_money).
+-- Ported from the PostScript mod (ps_money.script, NATeam / Nod33Eset (Retvil)): the actor takes the money a stalker has on him.
+-- Called from xr_motivator (once per corpse, together with treasure_manager.use). The amount is capped by the NPC rank.
+
+local INFO = "fp_opt_money"
+
+local CAP = { novice = {25, 400}, experienced = {50, 500}, veteran = {100, 600}, master = {200, 700} }
+
+function on_corpse_use(npc)
+	local a = db.actor
+	if npc == nil or a == nil or not a:has_info(INFO) then return end
+	local money = npc:money()
+	if money == nil or money <= 0 then return end
+	local got = money
+	local rank = ranks.get_obj_rank_name(npc)
+	local c = rank and CAP[rank]
+	if c and money >= c[2] then got = math.random(c[1], c[2]) end
+	a:give_money(got)
+	npc:give_money(-money)
+	news_manager.send_tip(a, string.format(game.translate_string("fp_money_found"), got))
+end

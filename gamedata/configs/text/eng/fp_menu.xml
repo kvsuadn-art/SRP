@@ -20,4 +20,19 @@
 	<string id="fp_menu_opt_wpnzone_d">
 		<text>Weapons can stay drawn on the bases: the no-weapon zones do not hide them. Useful to test weapons without leaving the base.</text>
 	</string>
+	<string id="fp_menu_opt_money">
+		<text>Money from corpses</text>
+	</string>
+	<string id="fp_menu_opt_money_d">
+		<text>Searching a corpse takes the money the stalker had. The amount depends on the rank (as in PostScript).</text>
+	</string>
+	<string id="fp_money_found">
+		<text>Money found: %d RU</text>
+	</string>
+	<string id="fp_menu_opt_news">
+		<text>News</text>
+	</string>
+	<string id="fp_menu_opt_news_d">
+		<text>Every 20-40 game minutes the PDA shows news: faction reports, losses, rumours (texts from PostScript, Russian only).</text>
+	</string>
 </string_table>

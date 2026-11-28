@@ -411,6 +411,7 @@ function motivator_binder:use_callback(used_npc, user)
 	else
 		local se_npc = _G.sim:object(used_npc:id())
 		if se_npc.treasure_processed ~= 1 then
+			fp_money.on_corpse_use(used_npc) -- Freeplay option "Money from corpses"
 			treasure_manager.use(used_npc)
 			se_npc.treasure_processed = 1
 		end

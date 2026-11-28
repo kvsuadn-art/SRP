@@ -20,4 +20,19 @@
 	<string id="fp_menu_opt_wpnzone_d">
 		<text>Оружие можно держать в руках на базах: зоны запрета оружия не прячут его. Удобно, чтобы проверять оружие, не выходя с базы.</text>
 	</string>
+	<string id="fp_menu_opt_money">
+		<text>Деньги с трупов</text>
+	</string>
+	<string id="fp_menu_opt_money_d">
+		<text>При обыске трупа вы забираете деньги, которые были у сталкера. Сумма зависит от ранга (как в PostScript).</text>
+	</string>
+	<string id="fp_money_found">
+		<text>Найдены деньги: %d руб.</text>
+	</string>
+	<string id="fp_menu_opt_news">
+		<text>Новости</text>
+	</string>
+	<string id="fp_menu_opt_news_d">
+		<text>Раз в 20-40 игровых минут на КПК приходят новости: сводки группировок, потери, слухи (тексты из PostScript, только на русском).</text>
+	</string>
 </string_table>

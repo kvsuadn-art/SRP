@@ -304,6 +304,8 @@ function actor_binder:update(delta)
 
 	object_binder_update(self, delta)
 
+	fp_news.on_update() -- Freeplay option "News" (checks its info portion first)
+
 	xr_sound_update(0) -- actor ID is hard-coded to 0 in-engine
 
 	if weapon_needs_hiding or actor:is_talking() then

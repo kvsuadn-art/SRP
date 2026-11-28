@@ -18,7 +18,7 @@
 
 local TAG = "[fp_dev_tools] "
 local tf_default = 10
-local BUILD = "2026-11-28 b60"
+local BUILD = "2026-11-28 b61"
 
 local tools = {
 	{ key = "fwd5",    name = "Вперёд на 5 м",    descr = "Переместить игрока на 5 метров вперёд по направлению взгляда (горизонтально). Высота берётся по ближайшей точке AI-сетки; если сетки рядом нет, высота игрока +1 м." },
@@ -49,6 +49,8 @@ local tools = {
 	{ key = "flashprev", name = "К предыдущему трупу с предметом", descr = "Шаг назад по тому же списку." },
 	{ key = "wpn",    name = "Оружие: достать",    descr = "Один вызов restore_weapon: если оружие осталось спрятанным после лечения или сна, нажмите; повторять только если всё ещё спрятано (счётчик движка)." },
 	{ key = "wpnzone", name = "Оружие в зонах «без оружия»: вкл/выкл", descr = "Переключатель: пока включён, оружие можно доставать на базах (зоны запрета оружия sr_no_weapon не прячут его). Нужно, чтобы проверять заспавненное оружие, не уходя с базы. Состояние хранится в сохранении (инфо fp_allow_weapon_zones); по умолчанию выключено, как в игре." },
+	{ key = "optmoney", name = "Деньги с трупов: вкл/выкл", descr = "Переключатель опции «Деньги с трупов» (info fp_opt_money): при обыске трупа вы забираете его деньги." },
+	{ key = "optnews", name = "Новости: вкл/выкл", descr = "Переключатель опции «Новости» (info fp_opt_news): раз в 20-40 игровых минут приходит новость на КПК." },
 	{ key = "h1",      name = "Время +1 час",           descr = "Сдвинуть игровое время на час вперёд." },
 	{ key = "h6",      name = "Время +6 часов",         descr = "Сдвинуть игровое время на 6 часов вперёд." },
 	{ key = "d1",      name = "Время +1 сутки",         descr = "Сдвинуть игровое время на сутки вперёд." },
@@ -624,6 +626,12 @@ function run(tab, key, n)
 			a:give_info_portion("fp_allow_weapon_zones")
 			tip("Оружие разрешено в зонах без оружия (баз и т. п.)")
 		end
+		return false
+	end
+	if key == "optmoney" or key == "optnews" then
+		local info = key == "optmoney" and "fp_opt_money" or "fp_opt_news"
+		local a = db.actor
+		if a:has_info(info) then a:disable_info_portion(info) tip("Опция выключена") else a:give_info_portion(info) tip("Опция включена") end
 		return false
 	end
 	if key == "wpn" then pcall(db.actor.restore_weapon, db.actor) tip("restore_weapon вызван") return true end
