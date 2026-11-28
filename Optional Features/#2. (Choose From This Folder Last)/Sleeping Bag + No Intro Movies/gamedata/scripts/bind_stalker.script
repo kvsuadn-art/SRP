@@ -114,6 +114,8 @@ function actor_binder:net_spawn(se_abstract)
 
 	benchmark.main()					--' Distemper 06.2008 --
 
+	fp_flash_loot.on_level_enter() -- Freeplay: flash drives of the mechanics in the pockets of dead stalkers
+
 	return true
 end
 --------------------------------------------------------------------------------
@@ -310,6 +312,7 @@ function actor_binder:update(delta)
 	object_binder_update(self, delta)
 
 	fp_news.on_update() -- Freeplay option "News" (checks its info portion first)
+	fp_flash_loot.on_update() -- Freeplay: makes the queued corpses, a few per tick
 
 	xr_sound_update(0) -- actor ID is hard-coded to 0 in-engine
 

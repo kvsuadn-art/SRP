@@ -564,7 +564,6 @@ scripts/ogse_signals.script
 scripts/ogse_signals_addons_list.script
 scripts/ogsm_bring_items.script
 scripts/ogsm_cleaner.script
-scripts/ogsm_packet.script
 scripts/ogsm_rare_items_dialogs.script
 scripts/ogsm_rare_items_manager.script
 scripts/ogsm_rt_manager.script

@@ -172,38 +172,10 @@ local INFO_CORPSES = "fp_loot_corpses"
 local BODY_SECTION = "sim_default_stalker_1"
 local task_level = { mar = "marsh", esc = "escape", gar = "garbage", val = "darkvalley", agr = "agroprom" }
 
--- section -> level for every flash drive of the upgrade tasks (the level comes from the prefix of the task name)
+-- b64: the flash drives of the mechanics are placed by the core (scripts\fp_flash_loot.script); this module only lists them
+-- (corpse_items, flash_holders: the cleaner exceptions and the dev tools) and no longer places them.
 function flash_levels()
-	local res, order = {}, {}
-	local ini = ini_file("misc\\tm_upgrades.ltx")
-	local skip = {}
-	local own = ini_file("misc\\fp_loot.ltx")
-	if own:section_exist("flash_skip") then
-		for i = 0, own:line_count("flash_skip") - 1 do
-			local _, s = own:r_line("flash_skip", i, "", "")
-			skip[s] = true
-		end
-	end
-	if ini:section_exist("list_tm_upgrades") then
-		for i = 0, ini:line_count("list_tm_upgrades") - 1 do
-			local _, task = ini:r_line("list_tm_upgrades", i, "", "")
-			if ini:section_exist(task) and ini:line_exist(task, "requested_item") then
-				local item = ini:r_string(task, "requested_item")
-				local lvl = task_level[string.match(task, "^(%a+)_")]
-				if lvl and not skip[item] and not res[item] then
-					res[item] = lvl
-					order[#order + 1] = item
-				end
-			end
-		end
-	end
-	if own:section_exist("flashes") then
-		for i = 0, own:line_count("flashes") - 1 do
-			local _, s = own:r_line("flashes", i, "", "")
-			if not res[s] then res[s] = "any" order[#order + 1] = s end
-		end
-	end
-	return res, order
+	return fp_flash_loot.flash_levels()
 end
 
 -- one dead stalker at spot c with the item in the pocket
@@ -286,7 +258,7 @@ local function assign_all()
 		cap[l] = #spots_of(l)
 		any[l] = cap[l]
 	end
-	local level_of, flash_order = flash_levels()
+	local level_of, flash_order = {}, {}          -- b64: flash drives are not placed here (core: fp_flash_loot)
 	local bw = book_weights()
 	local is_flash = {}
 	for _, s in ipairs(flash_order) do is_flash[s] = true end
