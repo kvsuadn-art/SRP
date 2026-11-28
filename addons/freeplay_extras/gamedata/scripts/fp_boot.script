@@ -3,7 +3,7 @@
 -- so they can only travel as a Lua variable of this module. That works only if the Lua state is not recreated between
 -- the menu and the start of a new game. This file measures it; nothing here changes the game.
 --
--- In the main menu:  F3 = remember a marker,  F4 = print the state to the log.
+-- In the main menu:  F7 = remember a marker,  F8 = print the state to the log.
 -- At the start of a new game the state is printed again (freeplay_mode.on_new_game).
 -- Compare the "boot" ids: the same id in the menu and in the game = the Lua state survived.
 -- The log lines start with "[fp_boot]".
