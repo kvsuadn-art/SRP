@@ -26,9 +26,20 @@ function id()
 	return boot_id
 end
 
+local function path()
+	return getFS():update_path("$game_saves$", "fp_boot.tmp")
+end
+
 function mark()
 	pending = "marker " .. id() .. " #" .. tostring(math.random(1000))
 	fp_log.always("[fp_boot] marker set: %s", pending)
+	-- b49: the Lua state is recreated at new game (log b47), so the marker also goes through a file
+	local ok, err = pcall(function()
+		local f = io.open(path(), "w")
+		f:write(pending)
+		f:close()
+	end)
+	fp_log.always("[fp_boot] file write: %s %s", tostring(ok), tostring(err or path()))
 end
 
 function report(where)
@@ -48,4 +59,13 @@ end
 
 function on_new_game()
 	report("new game")
+	local ok, err = pcall(function()
+		local f = io.open(path(), "r")
+		if f == nil then fp_log.always("[fp_boot] file read: no file") return end
+		local t = f:read("*l")
+		f:close()
+		os.remove(path())
+		fp_log.always("[fp_boot] file read: %s", tostring(t))
+	end)
+	if not ok then fp_log.always("[fp_boot] file read error: %s", tostring(err)) end
 end
