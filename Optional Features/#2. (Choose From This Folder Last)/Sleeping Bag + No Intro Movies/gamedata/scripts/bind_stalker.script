@@ -59,7 +59,7 @@ function actor_binder:reinit()
 	actor:set_callback(callback.trade_sell_buy_item, self.on_trade, self)
 	actor:set_callback(callback.task_state, self.task_callback, self)
 	actor:set_callback(callback.take_item_from_box, self.take_item_from_box, self)
-	actor:set_callback(callback.use_object, self.on_use_item, self) -- SRP
+--	actor:set_callback(callback.use_object, self.on_use_item, self) -- SRP
 end
 --------------------------------------------------------------------------------
 function actor_binder:net_spawn(se_abstract)
@@ -71,6 +71,12 @@ function actor_binder:net_spawn(se_abstract)
 	level.show_indicators()
 
 	db.add_actor(actor)
+
+	-- Freeplay: the mode flag must exist before any object initializes its logic. "global_dialogs" is given
+	-- on the first update of a new game, so its absence here means this is the start of a new game.
+	if not has_alife_info("global_dialogs") then
+		freeplay_mode.on_new_game()
+	end
 
 	for i = 1, #deferred_spawns do
 		local binder = deferred_spawns[i]
@@ -129,7 +135,7 @@ function actor_binder:net_destroy()
 	actor:set_callback(callback.trade_sell_buy_item, nil) -- SRP
 	actor:set_callback(callback.task_state, nil)
 	actor:set_callback(callback.take_item_from_box, nil)
-	actor:set_callback(callback.use_object, nil) -- SRP
+--	actor:set_callback(callback.use_object, nil) -- SRP
 
 	db.del_actor()
 
@@ -203,12 +209,14 @@ function actor_binder:on_item_drop(obj)
 	end
 end
 --------------------------------------------------------------------------------
+--[[
 function actor_binder:on_use_item(obj)
 	if obj:section() == "sleepingbag" then
 		_G.sim:create("sleepingbag", vector(), 0, 0, 0)
 		level.start_stop_menu(atmsleep.UISleep(), true)
 	end
 end
+]]
 --------------------------------------------------------------------------------
 function actor_binder:task_callback(_task, _state)
 	local states = task -- global C++ enum
@@ -300,6 +308,8 @@ end
 function actor_binder:update(delta)
 
 	object_binder_update(self, delta)
+
+	fp_news.on_update() -- Freeplay option "News" (checks its info portion first)
 
 	xr_sound_update(0) -- actor ID is hard-coded to 0 in-engine
 
