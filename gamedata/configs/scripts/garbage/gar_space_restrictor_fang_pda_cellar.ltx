@@ -17,7 +17,8 @@ on_info = {+gar_story_need_to_go_to_cache} sr_idle@end_section
 on_timer = 1600 | sr_idle@unconscious_start_time_2 %=run_postprocess(peace_fade)%
 
 [sr_idle@unconscious_start_time_2]
-on_timer = 400 | sr_idle@unconscious_talk_4 %+gar_story_spawn_ambush_bandits =run_cam_effector_global(scenario_cam\garbage\cam_garbage_basement)%
+; Freeplay: the bandits are spawned here (in the story gar_space_restrictor_start_spawn does it)
+on_timer = 400 | {+srp_freeplay} sr_idle@unconscious_talk_4 %+gar_story_spawn_ambush_bandits =spawn_object(gar_bandit_ambush_1:gar_bandit_ambush_1_walk) =spawn_object(gar_bandit_ambush_2:gar_bandit_ambush_2_walk) =run_cam_effector_global(scenario_cam\garbage\cam_garbage_basement)%, sr_idle@unconscious_talk_4 %+gar_story_spawn_ambush_bandits =run_cam_effector_global(scenario_cam\garbage\cam_garbage_basement)%
 
 [sr_idle@unconscious_talk_4]
 on_timer = 22000 | {+gar_story_ambush_talk_4_played} sr_idle@unconscious_talk_4_time %=run_postprocess(gar_ambush_wake)%
@@ -38,7 +39,11 @@ on_signal = sound_end | sr_idle@unconscious_stop_4 %=play_sound(pda_alarm)%
 on_signal = sound_end | sr_idle@unconscious_end %=play_sound(pda_alarm)%
 
 [sr_idle@unconscious_end]
-on_signal = sound_end | sr_idle@awoke_1 %=play_sound(gar_find_fang_pda:csky:mar_csky_commander_name) =enable_ui%
+; Freeplay: no search for Fang's PDA; the scene ends here, the task "get your things back" comes from gar_space_restrictor_ambush_door
+on_signal = sound_end | {+srp_freeplay} sr_idle@fp_awoke %=enable_ui%, sr_idle@awoke_1 %=play_sound(gar_find_fang_pda:csky:mar_csky_commander_name) =enable_ui%
+
+[sr_idle@fp_awoke]
+on_timer = 1000 | sr_idle@end_section %+gar_story_need_to_go_to_cache%
 
 [sr_idle@awoke_1]
 on_signal = theme_end | sr_idle@get_pda %+gar_story_need_to_find_fang_pda%
