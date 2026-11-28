@@ -33,3 +33,4 @@ textures/ui/ui_menu_options_dlg.dds
 textures/ui/ui_mm_rug02.dds
 textures/ui/ui_sega_healph.dds
 textures/ui/ui_tablist_textbox.dds
+weapons/generic_shells00

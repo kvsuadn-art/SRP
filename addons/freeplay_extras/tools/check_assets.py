@@ -249,6 +249,8 @@ def main():
         if kind == "hud-section":
             continue
         if kind == "particle":
+            if target in known:
+                continue
             missing.append((kind, target, srcs))
             continue
         if kind == "parent":

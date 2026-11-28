@@ -518,6 +518,7 @@ meshes/monsters/zombie/zombie_rotten_1.ogf
 meshes/monsters/zombie/zombie_rotten_2.ogf
 meshes/physics/decor/sleeping_decor_inviz.ogf
 new_items_icons.txt
+particles.xr
 scripts/collect_sections.script
 scripts/fp_anomaly_zone.script
 scripts/fp_binder.script
