@@ -10,6 +10,8 @@
 
 <!--	Freeplay start	-->
 
+	<info_portion id="fp_skip_intro"/>
+
 	<info_portion id="srp_freeplay"/>
 	<info_portion id="srp_freeplay_equipped"/>
 	<info_portion id="srp_freeplay_world_prepared"/>
