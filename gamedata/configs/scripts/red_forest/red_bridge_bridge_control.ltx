@@ -1,8 +1,15 @@
 [logic]
-active = sr_idle@1
+active = {+srp_freeplay} sr_idle@fp_down, sr_idle@1 ; Freeplay: the bridge is lowered
 
 [sr_idle@1]
 on_info = {+red_bridge_bridge_move -red_bridge_down_done} sr_idle@2 %=bridge_down%
 
 [sr_idle@2]
 on_info = {-red_bridge_bridge_move -red_bridge_down_done} sr_idle@1 %=bridge_stop%
+
+; Freeplay: the bridge scene (red_bridge_*) does not run, the bridge is simply lowered once (the same effect the story uses).
+; red_bridge_down_done is NOT given: it switches the scene NPCs to their story fight.
+[sr_idle@fp_down]
+on_info = sr_idle@fp_done %=bridge_down%
+
+[sr_idle@fp_done]

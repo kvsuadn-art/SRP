@@ -1,5 +1,5 @@
 [logic]
-active = sr_idle
+active = {+srp_freeplay} sr_idle@fp_start, sr_idle ; Freeplay: no story chain
 
 [sr_idle]
 on_info = {!black_screen +red_pursuit_scene_begin} sr_idle@wait_for_task %=play_sound(red_pursuit_locate_strelok:csky:mar_csky_commander_name)%
@@ -64,3 +64,10 @@ on_info = {+red_bridge_finished} sr_idle@nil %=give_inited_task(storyline:lim_go
 on_info2 = {+red_bridge_actor_fail} sr_idle@nil %=give_inited_task(storyline:lim_go_into_limansk:csky)%
 
 [sr_idle@nil]
+
+; Freeplay: the story chain of the Red Forest does not run. The forest is opened as the story does at its end: the gatekeepers
+; of squad_descr_redforest (target_smart {+red_forest_open}) and the artefact hunters get their free targets.
+[sr_idle@fp_start]
+on_info = sr_idle@fp_idle %+red_forest_open%
+
+[sr_idle@fp_idle]
