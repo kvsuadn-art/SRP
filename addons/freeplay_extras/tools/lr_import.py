@@ -14,6 +14,8 @@ from weapon_footprint import parse_ltx
 
 CELL = 50
 TREES = ["configs/weapons", "meshes/dynamics/weapons", "textures/wpn", "sounds/weapons"]
+SKIP_NAMES = {"thumbs.db", "desktop.ini", ".ds_store"}   # *.db is an ARCHIVE extension for X-Ray: Thumbs.db crashes CLocatorAPI::LoadArchive
+SKIP_EXT = {".thm", ".db", ".bak", ".tmp"}      # .thm are editor-only files
 FILES = ["configs/text/rus/st_items_weapons.xml"]
 
 
@@ -43,6 +45,8 @@ def main():
     for t in TREES:
         for dp, dn, fn in os.walk(os.path.join(a.src, t)):
             for f in fn:
+                if f.lower() in SKIP_NAMES or os.path.splitext(f)[1].lower() in SKIP_EXT:
+                    continue
                 n += 1
                 if not a.dry:
                     s = os.path.join(dp, f); d = os.path.join(dst_root, os.path.relpath(s, a.src))
