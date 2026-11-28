@@ -6,4 +6,34 @@
 	<string id="fp_join_csky_ok">
 		<text>Чистому Небу нужны те, кто знает Зону. Ты не раз это доказал. Добро пожаловать, теперь ты один из нас.</text>
 	</string>
+	<string id="fp_sid_leave_0">
+		<text>Хочу выйти из группировки. Сделаешь так, чтобы я снова был сам по себе?</text>
+	</string>
+	<string id="fp_sid_leave_1">
+		<text>Дело нехитрое. Скажу, кому надо, что ты снова сам по себе. Считай себя вольным наёмником, как и раньше.</text>
+	</string>
+	<string id="fp_sid_rel_0">
+		<text>Я успел насолить разным группировкам. Можешь это уладить?</text>
+	</string>
+	<string id="fp_sid_rel_1">
+		<text>Могу. Поговорю с нужными людьми, подкину кому надо - и старые обиды забудутся. Но не бесплатно.</text>
+	</string>
+	<string id="fp_sid_rel_2">
+		<text>Держи деньги.</text>
+	</string>
+	<string id="fp_sid_rel_3">
+		<text>Готово. Старое прощено, но если опять наломаешь дров - второй раз платить придётся снова.</text>
+	</string>
+	<string id="fp_sid_rel_22">
+		<text>Пока не надо.</text>
+	</string>
+	<string id="fp_sid_rel_33">
+		<text>Как знаешь. Передумаешь - приходи.</text>
+	</string>
+	<string id="fp_sid_rel_222">
+		<text>Денег сейчас нет.</text>
+	</string>
+	<string id="fp_sid_rel_333">
+		<text>Тогда приходи, когда будут. Я бесплатно не работаю.</text>
+	</string>
 </string_table>

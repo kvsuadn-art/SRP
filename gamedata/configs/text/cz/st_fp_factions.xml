@@ -6,4 +6,34 @@
 	<string id="fp_join_csky_ok">
 		<text>Clear Sky needs people who know the Zone, and you've proven you're one of them. Welcome - you're one of us now.</text>
 	</string>
+	<string id="fp_sid_leave_0">
+		<text>I want to leave my faction. Can you make me a free agent again?</text>
+	</string>
+	<string id="fp_sid_leave_1">
+		<text>Simple enough. I will let the right people know you answer to no one again. Consider yourself a free mercenary, like before.</text>
+	</string>
+	<string id="fp_sid_rel_0">
+		<text>I have made enemies in a few factions. Can you smooth that over?</text>
+	</string>
+	<string id="fp_sid_rel_1">
+		<text>I can. A word with the right people, a bit of cash where it is needed, and old grudges are forgotten. But not for free.</text>
+	</string>
+	<string id="fp_sid_rel_2">
+		<text>Here is the money.</text>
+	</string>
+	<string id="fp_sid_rel_3">
+		<text>Done. The past is forgiven, but if you make a mess again, you will pay again.</text>
+	</string>
+	<string id="fp_sid_rel_22">
+		<text>Not right now.</text>
+	</string>
+	<string id="fp_sid_rel_33">
+		<text>As you wish. Come back if you change your mind.</text>
+	</string>
+	<string id="fp_sid_rel_222">
+		<text>I do not have the money right now.</text>
+	</string>
+	<string id="fp_sid_rel_333">
+		<text>Then come back when you do. I do not work for free.</text>
+	</string>
 </string_table>

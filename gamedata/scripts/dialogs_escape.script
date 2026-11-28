@@ -1,5 +1,6 @@
 local money_for_relation = 1000
 local money_for_support = 500
+local money_for_fp_relations = 3000 -- Freeplay: Sidorovich resets the player's relations with the factions
 
 function transfer_money_for_relation(first_speaker, second_speaker)
 	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
@@ -18,6 +19,60 @@ function show_money_for_relation()
 	local news_caption = game.translate_string("st_upgr_cost")..": "
 	local news_text = tostring(money_for_relation).." "..game.translate_string("st_rubles")
 	db.actor:give_talk_message2(news_caption, news_text, "ui_iconsTotal_found_money", "iconed_answer_item")
+end
+
+-- Freeplay: Sidorovich dialogs (leaving a faction, paid relations reset). Do not touch the faction war itself.
+function actor_in_any_faction()
+	return db.actor:character_community() ~= "actor"
+end
+
+function actor_leave_faction()
+	sim_board.get_sim_board():set_actor_community("none")
+end
+
+function has_money_for_fp_relations()
+	return db.actor:money() >= money_for_fp_relations
+end
+
+function not_has_money_for_fp_relations()
+	return not has_money_for_fp_relations()
+end
+
+function show_money_for_fp_relations()
+	local news_caption = game.translate_string("st_upgr_cost")..": "
+	local news_text = tostring(money_for_fp_relations).." "..game.translate_string("st_rubles")
+	db.actor:give_talk_message2(news_caption, news_text, "ui_iconsTotal_found_money", "iconed_answer_item")
+end
+
+function transfer_money_for_fp_relations(first_speaker, second_speaker)
+	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
+	dialogs.relocate_money(npc, money_for_fp_relations, "out")
+end
+
+-- Sets the player's community goodwill and the personal goodwill of ordinary (non-scripted) squads to 0 for every faction.
+-- Scripted story squads (squad.relationship ~= nil) are not touched.
+function reset_actor_relations()
+	local act = db.actor
+	local st = db.storage
+	for faction, player in pairs (sim_board.get_sim_board().players) do
+		if faction ~= "monster" and faction ~= "monolith" then
+			relation_registry.set_community_goodwill(faction, 0, 0) -- 0 = actor ID
+			for _, squad in pairs (player.squads) do
+				if squad.relationship == nil then
+					for npc_id in pairs (squad.squad_npc) do
+						local obj = st[npc_id]
+						obj = obj and obj.object
+						if obj then
+							obj:set_goodwill(0, act)
+						else
+							db.goodwill.relations[npc_id] = 0
+						end
+					end
+					squad:refresh()
+				end
+			end
+		end
+	end
 end
 
 function transfer_detector_advanced()

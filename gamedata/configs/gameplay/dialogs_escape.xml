@@ -1578,4 +1578,59 @@
 			</phrase>
 		</phrase_list>
 	</dialog>
+	<dialog id="esc_trader_leave_fp">
+		<precondition>dialogs_escape.actor_in_any_faction</precondition>
+		<has_info>srp_freeplay</has_info>
+		<phrase_list>
+			<phrase id="0">
+				<text>fp_sid_leave_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>fp_sid_leave_1</text>
+				<action>dialogs_escape.actor_leave_faction</action>
+			</phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="esc_trader_relations_fp">
+		<has_info>srp_freeplay</has_info>
+		<phrase_list>
+			<phrase id="0">
+				<text>fp_sid_rel_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>fp_sid_rel_1</text>
+				<action>dialogs_escape.show_money_for_fp_relations</action>
+				<next>2</next>
+				<next>22</next>
+				<next>222</next>
+			</phrase>
+			<phrase id="2">
+				<text>fp_sid_rel_2</text>
+				<precondition>dialogs_escape.has_money_for_fp_relations</precondition>
+				<action>dialogs_escape.transfer_money_for_fp_relations</action>
+				<next>3</next>
+			</phrase>
+			<phrase id="3">
+				<text>fp_sid_rel_3</text>
+				<action>dialogs_escape.reset_actor_relations</action>
+			</phrase>
+			<phrase id="22">
+				<text>fp_sid_rel_22</text>
+				<next>33</next>
+			</phrase>
+			<phrase id="33">
+				<text>fp_sid_rel_33</text>
+			</phrase>
+			<phrase id="222">
+				<text>fp_sid_rel_222</text>
+				<precondition>dialogs_escape.not_has_money_for_fp_relations</precondition>
+				<next>333</next>
+			</phrase>
+			<phrase id="333">
+				<text>fp_sid_rel_333</text>
+			</phrase>
+		</phrase_list>
+	</dialog>
 </game_dialogs>

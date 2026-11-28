@@ -23,6 +23,8 @@
 		<start_dialog>esc_trader_meet</start_dialog>
 <!--		<actor_dialog>esc_trader_about_zone</actor_dialog>	-->
 		<actor_dialog>esc_trader_community</actor_dialog>
+		<actor_dialog>esc_trader_leave_fp</actor_dialog>
+		<actor_dialog>esc_trader_relations_fp</actor_dialog>
 		<actor_dialog>esc_trader_about_you</actor_dialog>
 		<actor_dialog>esc_trader_about_situation</actor_dialog>
 		<actor_dialog>esc_trader_about_questions</actor_dialog>
