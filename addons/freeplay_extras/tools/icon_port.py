@@ -10,7 +10,7 @@ cell in our atlas and the sections that use it (file, section). Without --apply 
 (gamedata/textures/ui/ui_icon_equipment.dds of the addon); with --apply the inv_grid_x / y / width / height of the listed
 sections are rewritten to the target cell. The target area must be free (transparent) in the base atlas, otherwise the
 tool stops. The addon's atlas is a COPY of the core one: when the core atlas changes, run the tool again.
-Needs Pillow. Icons are taken from OGSM Extended 2.0 and SGM 3.10 (authors in the module headers of the addon).
+Needs Pillow. Icons are taken from OGSM Extended 2.0, SGM 3.10 and Ermak.Redemption (STWP_CS) (authors in the module headers of the addon).
 """
 import argparse, json, os, re, sys
 from PIL import Image
@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--base", required=True)
     ap.add_argument("--ogsm", required=True)
     ap.add_argument("--sgm", required=True)
+    ap.add_argument("--ermak", help="UI atlas of Ermak.Redemption (4096x4096, same 50 px cells); needed for entries with src ermak")
     ap.add_argument("--map", default=os.path.join(ROOT, "tools", "icon_port.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "gamedata", "textures", "ui", "ui_icon_equipment.dds"))
     ap.add_argument("--apply", action="store_true")
@@ -64,6 +65,8 @@ def main():
     a = ap.parse_args()
     base = Image.open(a.base).convert("RGBA")
     src = {"ogsm": Image.open(a.ogsm).convert("RGBA"), "sgm": Image.open(a.sgm).convert("RGBA")}
+    if a.ermak:
+        src["ermak"] = Image.open(a.ermak).convert("RGBA")
     out = base.copy()
     taken = []
     bad = 0
