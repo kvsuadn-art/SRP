@@ -1,8 +1,9 @@
-; Freeplay mode switch (temporary, until the main menu has a Freeplay entry).
-; Read once at the start of a NEW game. Existing savegames keep the mode they were started with.
+; Freeplay mode. Read once at the start of a NEW game. Existing savegames keep the mode they were started with.
+; Since b56 the "Freeplay" button of the main menu starts Freeplay (scripts\fp_start.script); the plain "New game" is the story game.
+; enabled = true makes the plain "New game" start Freeplay too (a fallback for tests without the menu); the menu request wins over it.
 
 [freeplay]
-enabled = true
+enabled = false
 
 ; true = no intro scenes at the start (Lebedev and Kalancha, the wake-up); the start kit and the world setup are done at once.
 ; false = the scenes as in the story. The intro video before the game is the engine's and is not affected.
