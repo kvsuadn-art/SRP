@@ -49,6 +49,7 @@ function main_menu:InitCallBacks()
 	self:AddCallback("btn_veteran",     ui_events.BUTTON_CLICKED,                self.OnButton_new_veteran_game,    self)
 	self:AddCallback("btn_master",      ui_events.BUTTON_CLICKED,                self.OnButton_new_master_game,     self)
 	self:AddCallback("btn_spawn",       ui_events.BUTTON_CLICKED,                self.OnButton_load_spawn,          self)
+	self:AddCallback("btn_fp_freeplay", ui_events.BUTTON_CLICKED,                self.OnButton_freeplay_clicked,    self) -- Freeplay extras
 	self:AddCallback("btn_options",     ui_events.BUTTON_CLICKED,                self.OnButton_options_clicked,     self)
 	self:AddCallback("btn_load",        ui_events.BUTTON_CLICKED,                self.OnButton_load_clicked,        self)
 	self:AddCallback("btn_save",        ui_events.BUTTON_CLICKED,                self.OnButton_save_clicked,        self)
@@ -177,7 +178,18 @@ function main_menu:OnButton_new_master_game()
 	self:StartGame()
 end
 
+function main_menu:OnButton_freeplay_clicked() -- Freeplay extras: the "Freeplay" button (window: ui_fp_start.script)
+	if self.fp_dlg == nil then
+		self.fp_dlg = ui_fp_start.fp_start_dialog()
+		self.fp_dlg.owner = self
+	end
+	self:GetHolder():start_stop_menu(self.fp_dlg, true)
+	self:GetHolder():start_stop_menu(self, true)
+	self:Show(false)
+end
+
 function main_menu:StartGame()
+	fp_start.on_menu_start() -- Freeplay extras: drops an unused Freeplay request, a plain "New game" stays plain
 	local console = get_console()
 	if alife() ~= nil then
 		console:execute("disconnect")

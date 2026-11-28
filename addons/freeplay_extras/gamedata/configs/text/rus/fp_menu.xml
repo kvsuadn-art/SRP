@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+
+	<!-- Freeplay extras: main menu window -->
+	<string id="ui_mm_freeplay">
+		<text>Фриплей</text>
+	</string>
+	<string id="fp_menu_title">
+		<text>Фриплей: начало игры</text>
+	</string>
+	<string id="fp_menu_diff">
+		<text>Сложность</text>
+	</string>
+	<string id="fp_menu_opts">
+		<text>Опции (нажмите, чтобы включить или выключить)</text>
+	</string>
+	<string id="fp_menu_start">
+		<text>Начать</text>
+	</string>
+	<string id="fp_menu_back">
+		<text>Назад</text>
+	</string>
+	<string id="fp_menu_hint">
+		<text>Фриплей: игра без сюжета. Опции действуют с начала новой игры и сохраняются в ней.</text>
+	</string>
+	<string id="fp_menu_opt_wpnzone">
+		<text>Оружие в зонах «без оружия»</text>
+	</string>
+	<string id="fp_menu_opt_wpnzone_d">
+		<text>Оружие можно держать в руках на базах: зоны запрета оружия не прячут его. Удобно, чтобы проверять оружие, не выходя с базы.</text>
+	</string>
+</string_table>

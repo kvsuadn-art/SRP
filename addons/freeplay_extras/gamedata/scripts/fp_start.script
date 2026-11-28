@@ -1,0 +1,101 @@
+-- Copyright 2026 Eon (SRP Freeplay: Eon), Freeplay Extras 0.1.
+-- fp_start: the "Freeplay" button of the main menu - what the window chose and how it reaches the new game.
+-- ќписание на русском: кнопка Ђ‘риплейї главного меню Ч что выбрало окно и как это попадает в новую игру.
+--
+-- WHY A FILE. The Lua state of the main menu is not the Lua state of the game: the engine recreates it when a new game starts
+-- (test of b44-b50, fp_boot, log: boot ids differ, a module variable is lost, a file in savedgames\ arrives).
+--   menu:  ui_fp_start.script -> fp_start.write(...)  -> savedgames\fp_start.tmp   (+ fp_start_last.tmp = the same, for the next time)
+--   game:  freeplay_mode.on_new_game -> fp_start.on_new_game() reads and deletes fp_start.tmp
+-- A request that nobody consumed (the window was closed, the game was not started) must not leak into a plain "New game":
+-- main_menu:StartGame calls fp_start.on_menu_start(), which deletes the file unless the Freeplay window has just armed it.
+-- Format: text, one "key=value" per line:  freeplay=1, difficulty=gd_stalker, o_<option id>=0|1.
+
+local FILE, LAST = "fp_start.tmp", "fp_start_last.tmp"
+local armed = false
+
+-- Options of the window. info = the info portion that is given at the start of the new game when the option is on.
+-- name / descr: string ids (configs\text\<lang>\fp_menu.xml). Add a line here and a string pair; the window has 6 slots.
+options = {
+	{ id = "wpnzone", name = "fp_menu_opt_wpnzone", descr = "fp_menu_opt_wpnzone_d", info = "fp_allow_weapon_zones", default = false },
+}
+
+difficulties = { "gd_novice", "gd_stalker", "gd_veteran", "gd_master" }
+difficulty_names = { "ui_mm_novice", "ui_mm_stalker", "ui_mm_veteran", "ui_mm_master" }
+
+local function path(name)
+	return getFS():update_path("$game_saves$", name)
+end
+
+local function read_file(name)
+	local res = nil
+	pcall(function()
+		local f = io.open(path(name), "r")
+		if f == nil then return end
+		res = {}
+		for line in f:lines() do
+			local k, v = string.match(line, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+			if k then res[k] = v end
+		end
+		f:close()
+	end)
+	return res
+end
+
+local function remove_file(name)
+	pcall(function() os.remove(path(name)) end)
+end
+
+-- state of the window the last time: { difficulty = "gd_...", opt = { [id] = bool } }
+function last()
+	local t = read_file(LAST)
+	local res = { difficulty = "gd_stalker", opt = {} }
+	if t and t.difficulty then res.difficulty = t.difficulty end
+	for _, o in ipairs(options) do
+		local v = t and t["o_" .. o.id]
+		if v == nil then res.opt[o.id] = o.default else res.opt[o.id] = (v == "1") end
+	end
+	return res
+end
+
+-- menu side: the window chose; writes the request (and the memory for the next time) and arms it
+function write(difficulty, opt)
+	local lines = { "freeplay=1", "difficulty=" .. difficulty }
+	for _, o in ipairs(options) do
+		lines[#lines + 1] = "o_" .. o.id .. "=" .. (opt[o.id] and "1" or "0")
+	end
+	local text = table.concat(lines, "\n") .. "\n"
+	local ok, err = pcall(function()
+		for _, n in ipairs({ FILE, LAST }) do
+			local f = io.open(path(n), "w")
+			f:write(text)
+			f:close()
+		end
+	end)
+	armed = ok
+	fp_log.always("[fp_start] menu: request written: %s %s", tostring(ok), tostring(err or difficulty))
+	return ok
+end
+
+-- menu side: called by main_menu:StartGame of every new game
+function on_menu_start()
+	if not armed then remove_file(FILE) end
+	armed = false
+end
+
+-- game side: called once at the start of a new game. true = the Freeplay window asked for Freeplay
+function on_new_game()
+	local t = read_file(FILE)
+	if t == nil then return false end
+	remove_file(FILE)
+	if t.freeplay ~= "1" then return false end
+	freeplay_mode.enable()
+	local on = {}
+	for _, o in ipairs(options) do
+		if t["o_" .. o.id] == "1" then
+			if o.info then db.actor:give_info_portion(o.info) end
+			on[#on + 1] = o.id
+		end
+	end
+	fp_log.always("[fp_start] new game: Freeplay from the menu, difficulty=%s, options on: %s", tostring(t.difficulty), table.concat(on, ","))
+	return true
+end

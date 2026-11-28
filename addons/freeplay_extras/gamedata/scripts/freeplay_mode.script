@@ -24,7 +24,8 @@ end
 -- initialized: restrictors and NPCs initialize their logic on their own first update and must already see
 -- the mode flag, otherwise they would start in their story sections.
 function on_new_game()
-	fp_boot.on_new_game()  -- b44 test, see fp_boot.script
+	-- the Freeplay button of the main menu (fp_start.script) wins; without its request misc\freeplay.ltx [freeplay] enabled decides
+	if fp_start.on_new_game() then return end
 	local ini = ini_file("misc\\freeplay.ltx")
 	if utils.cfg_get_bool(ini, "freeplay", "enabled", nil, false, false) then
 		enable()

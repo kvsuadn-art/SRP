@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!-- Freeplay extras: window "Freeplay" of the main menu (scripts\ui_fp_start.script). Layout and textures as in ui_cheat_cs.xml. -->
+<window>
+	<background x="0" y="0" width="1024" height="768">
+		<auto_static x="0" y="0" width="1024" height="430"><texture x="0" y="0" width="1024" height="430">ui\ui_mm_window_back_crop</texture></auto_static>
+		<auto_static x="0" y="0" width="1024" height="768"><texture>ui_inGame2_back_01</texture></auto_static>
+		<auto_static x="275" y="425" width="128" height="256"><texture>ui\ui_mm_rug02</texture></auto_static>
+	</background>
+
+	<main_dialog>
+		<dialog x="380" y="124" width="603" height="519" stretch="1"><texture>ui_menu_options_dlg</texture></dialog>
+		<cap_title x="50" y="9" width="416" height="33"><text font="graffiti22" r="255" g="210" b="63">fp_menu_title</text></cap_title>
+		<frame x="61" y="118" width="517" height="353"><texture>ui_tablist_textbox</texture></frame>
+		<cap_diff x="61" y="50" width="300" height="22"><text font="letterica16" r="255" g="210" b="63">fp_menu_diff</text></cap_diff>
+		<cap_opts x="70" y="124" width="300" height="22"><text font="letterica16" r="255" g="210" b="63">fp_menu_opts</text></cap_opts>
+		<cap_hint x="70" y="400" width="500" height="64"><text font="letterica16" r="216" g="186" b="140" align="l" complex_mode="1"/></cap_hint>
+		<btn_diff_1 x="61" y="76" width="125" height="34"><text font="graffiti19" align="c"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_diff_1>
+		<btn_diff_2 x="191" y="76" width="125" height="34"><text font="graffiti19" align="c"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_diff_2>
+		<btn_diff_3 x="321" y="76" width="125" height="34"><text font="graffiti19" align="c"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_diff_3>
+		<btn_diff_4 x="451" y="76" width="125" height="34"><text font="graffiti19" align="c"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_diff_4>
+		<btn_opt_1 x="70" y="150" width="500" height="34"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_1>
+		<btn_opt_2 x="70" y="190" width="500" height="34"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_2>
+		<btn_opt_3 x="70" y="230" width="500" height="34"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_3>
+		<btn_opt_4 x="70" y="270" width="500" height="34"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_4>
+		<btn_opt_5 x="70" y="310" width="500" height="34"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_5>
+		<btn_opt_6 x="70" y="350" width="500" height="34"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_6>
+		<btn_start x="238" y="476" width="173" height="48"><text font="graffiti19" align="c">fp_menu_start</text><texture>ui_button_main02</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_start>
+		<btn_back x="413" y="476" width="173" height="48"><text font="graffiti19" align="c">fp_menu_back</text><texture>ui_button_main03</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_back>
+	</main_dialog>
+</window>

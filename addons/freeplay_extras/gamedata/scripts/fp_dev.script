@@ -67,7 +67,6 @@ end
 
 -- called from the main menu (addon copy of ui_main_menu.script)
 function on_menu_key(menu, dik)
-	fp_boot.on_menu_key(dik)  -- b46 test, see fp_boot.script
 	if dik == DIK_keys.DIK_F1 then
 		open_spawner(menu)
 	elseif dik == DIK_keys.DIK_F2 then
