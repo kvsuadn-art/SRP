@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="fp_join_csky_ask">
+		<text>I want to join Clear Sky.</text>
+	</string>
+	<string id="fp_join_csky_ok">
+		<text>Clear Sky needs people who know the Zone, and you've proven you're one of them. Welcome - you're one of us now.</text>
+	</string>
+</string_table>

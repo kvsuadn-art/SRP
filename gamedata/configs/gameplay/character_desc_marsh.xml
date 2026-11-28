@@ -24,6 +24,7 @@
 
 		<start_dialog>mar_csky_leader_hello_dialog</start_dialog>
 		<actor_dialog>mar_csky_leader_choose_dialog</actor_dialog>
+		<actor_dialog>mar_csky_leader_join_fp</actor_dialog>
 
 #include "gameplay\character_criticals_1.xml"
 

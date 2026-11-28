@@ -24,6 +24,7 @@
 
 		<start_dialog>mar_csky_leader_hello_dialog</start_dialog>
 		<actor_dialog>mar_csky_leader_choose_dialog</actor_dialog>
+		<actor_dialog>mar_csky_leader_join_fp</actor_dialog>
 		<actor_dialog>mar_capture_pumping_station_give</actor_dialog>
 		<actor_dialog>mar_capture_pumping_station_complete</actor_dialog>
 		<actor_dialog>mar_capture_church_give</actor_dialog>

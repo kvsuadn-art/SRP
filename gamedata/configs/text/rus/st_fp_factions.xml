@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="fp_join_csky_ask">
+		<text>Я хочу вступить в Чистое Небо.</text>
+	</string>
+	<string id="fp_join_csky_ok">
+		<text>Чистому Небу нужны те, кто знает Зону. Ты не раз это доказал. Добро пожаловать, теперь ты один из нас.</text>
+	</string>
+</string_table>

@@ -1172,4 +1172,18 @@
 			</phrase>
 		</phrase_list>
 	</dialog>
+	<dialog id="mar_csky_leader_join_fp">
+		<precondition>dialogs.actor_not_in_csky</precondition>
+		<has_info>srp_freeplay</has_info>
+		<phrase_list>
+			<phrase id="0">
+				<text>fp_join_csky_ask</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>fp_join_csky_ok</text>
+				<action>dialogs.actor_set_csky</action>
+			</phrase>
+		</phrase_list>
+	</dialog>
 </game_dialogs>

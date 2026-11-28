@@ -159,6 +159,20 @@ end
 
 --------------------------------------------------------------------------------
 
+function actor_in_csky()
+	return db.actor:character_community() == "actor_csky"
+end
+
+function actor_not_in_csky()
+	return db.actor:character_community() ~= "actor_csky"
+end
+
+function actor_set_csky()
+	sim_board.get_sim_board():set_actor_community("csky")
+end
+
+--------------------------------------------------------------------------------
+
 function actor_in_stalker()
 	return db.actor:character_community() == "actor_stalker"
 end
