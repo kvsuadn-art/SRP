@@ -267,6 +267,12 @@ function main()
 	return sections
 end
 
+local function scan_archives()
+	if getFS():exist("$game_config$", "spawn_extra.ltx") == nil then return false end
+	local ini = ini_file("spawn_extra.ltx")
+	return ini:section_exist("options") and ini:line_exist("options", "scan_archives") and ini:r_bool("options", "scan_archives") or false
+end
+
 function collect()
 	local fs = getFS()
 	local path, file, f
@@ -275,9 +281,15 @@ function collect()
 		f = fs:exist("$game_config$", path)
 		if f==nil then
 			log("collect_sections: incorrect path for file: '%s'", path)
-		elseif f.modif ~= 0 then
+		elseif f.modif ~= 0 or scan_archives() then
+			-- b37: files of .db archives have no modification time (modif == 0): the original refuses them.
+			-- spawn_extra.ltx [options] scan_archives = true tries to read them anyway (not verified in the game)
 			file = fs:r_open("$game_config$", path)
-			find_somewhat(file:r_stringZ(), path)
+			if file then
+				find_somewhat(file:r_stringZ(), path)
+			else
+				log("collect_sections: cannot open '%s'", path)
+			end
 		else
 		--	log("collect_sections: folder 'config(s)' don't full unpacked! Path not found: [%s]", path)
 			log("collect_sections: папка 'config(s)' распакована не полностью! Не найден путь: [%s]", path)

@@ -214,6 +214,19 @@ def main():
                             add("sound", "sounds/" + p + ".ogg", src + ":" + s["name"])
                     elif FILE_VAL.match(v):
                         pass  # ambiguous base dir, covered by ogf/omf checks below
+                if s["kv"].get("class", "").upper().startswith("WP_"):
+                    seen, stack, ok = set(), list(s["parents"]), False
+                    while stack:
+                        n = stack.pop()
+                        if n in seen:
+                            continue
+                        seen.add(n)
+                        if n.endswith("_immunities") or "immunities_sect" in all_secs.get(n, {}).get("kv", {}):
+                            ok = True
+                            break
+                        stack.extend(all_secs.get(n, {}).get("parents", []))
+                    if not ok and "immunities_sect" not in s["kv"]:
+                        add("immunities", s["name"], src + ":" + s["name"])
                 for p in s["parents"]:
                     if p not in all_secs:
                         add("parent", p, src + ":" + s["name"])
@@ -247,6 +260,9 @@ def main():
     missing = []
     for (kind, target), srcs in sorted(refs.items()):
         if kind == "hud-section":
+            continue
+        if kind == "immunities":
+            missing.append((kind, target, srcs))
             continue
         if kind == "particle":
             if target in known:

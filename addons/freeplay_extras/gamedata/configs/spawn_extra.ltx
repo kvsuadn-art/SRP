@@ -10,6 +10,14 @@
 ; A line is just the section name (no "="). A section that does not exist is skipped and written to the log.
 ; Items of the item groups without inv_weight are skipped by the scan itself (the engine crashes on them, e.g. mounted_weapon).
 
+; [options]
+;   scan_archives = true   also read configs that are inside the .db archives of the game (the original scan accepts only unpacked
+;                          files: archived files have no modification time). Experimental, not verified in the game; if the menu
+;                          gets empty or the game hangs, set it back to false and delete spawn_list.ltx.
+
+[options]
+scan_archives = false
+
 [exclude]
 mounted_weapon
 actor

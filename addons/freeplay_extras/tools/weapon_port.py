@@ -8,7 +8,7 @@ textures, sounds); core icons, names, descriptions and upgrade lists are kept.
 Writes: gamedata/configs/weapons/fp_wpn_sounds.ltx, fp_weapons_ermak.ltx, text/rus/fp_weapons.xml,
         copies models/animations/textures/sounds, docs/weapon_pack_manifest.md.
 Run again after changing WEAPONS; generated files are overwritten."""
-import argparse, glob, os, re, shutil, sys
+import re, argparse, glob, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from weapon_footprint import parse_ltx, chain, get, ogf_textures, CP
 
@@ -22,6 +22,11 @@ WEAPONS = {
 UPGRADES_OVERRIDE = {}
 KEEP_KEYS = ("inv_grid_x", "inv_grid_y", "inv_grid_width", "inv_grid_height", "upgrades", "installed_upgrades",
              "upgrade_scheme", "inv_name", "inv_name_short", "description", "scope_name")
+def fix_parents(text):
+    """weapons of this pack get identity_immunities as the first parent like every weapon of the base game
+    (the engine reads immunities_sect of a weapon: "Can't find variable immunities_sect in [wpn_aek971]", b36 log)"""
+    return re.sub(r"(?m)^(\[wpn_[\w-]+\]:)(weapon_probability)", r"\1identity_immunities,\2", text)
+
 BASE_PARENTS = {"weapon_probability", "default_weapon_params", "identity_immunities", "hud_base"}
 
 
@@ -206,7 +211,7 @@ def main():
         print("sections:", sorted(sections), "\nsound sets:", snd_secs, "\nfiles:", len(files), "notes:", notes); return
     os.makedirs(wdir, exist_ok=True)
     open(os.path.join(wdir, "fp_wpn_sounds.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(sblocks))
-    open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(blocks))
+    open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(fix_parents(head + "\r\n".join(blocks)))
     open(os.path.join(a.addon, "gamedata", "configs", "text", "rus", "fp_weapons.xml"), "w", encoding=CP, newline="").write("\r\n".join(tx) + "\r\n")
     # replace core blocks by pack blocks, file by file (core files are copied into the addon with the swap)
     repl_names = set(REPL) | {get(S, k, "hud") for k in REPL if get(S, k, "hud")}
@@ -236,7 +241,7 @@ def main():
     for lc in reversed(rest):
         rawb = rawcache.setdefault(S[lc]["file"], raw_blocks(os.path.join(a.src, S[lc]["file"])))[lc]
         blocks.insert(0, "\r\n".join(l.decode(CP) for l in rawb).rstrip() + "\r\n")
-    open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(blocks))
+    open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(fix_parents(head + "\r\n".join(blocks)))
     tot, md = 0, ["# Weapon pack manifest (generated)\n", "| file | size | what |", "|---|---|---|"]
     for rel, why in sorted(files.items()):
         dst = os.path.join(a.addon, "gamedata", rel)
