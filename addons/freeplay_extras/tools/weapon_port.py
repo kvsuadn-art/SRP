@@ -3,6 +3,8 @@
 """Port chosen weapons from the Ermak.Redemption pack into the addon.
 Core is never edited: new sections go to addon files, existing core sections stay as they are.
   python3 -I weapon_port.py --src <pack root> --addon <addon root> [--dry]
+Also REPLACES every core weapon section that has the same name in the pack (config block, models, anims,
+textures, sounds); core icons, names, descriptions and upgrade lists are kept.
 Writes: gamedata/configs/weapons/fp_wpn_sounds.ltx, fp_weapons_ermak.ltx, text/rus/fp_weapons.xml,
         copies models/animations/textures/sounds, docs/weapon_pack_manifest.md.
 Run again after changing WEAPONS; generated files are overwritten."""
@@ -18,6 +20,8 @@ WEAPONS = {
 }
 # pack groups missing in core -> use the groups of the core weapon with the same scheme
 UPGRADES_OVERRIDE = {"wpn_vepr": "up_gr_ab_wincheaster1300, up_gr_cd_wincheaster1300, up_gr_e_wincheaster1300, up_gr_f_wincheaster1300, up_gr_g_wincheaster1300"}
+KEEP_KEYS = ("inv_grid_x", "inv_grid_y", "inv_grid_width", "inv_grid_height", "upgrades", "installed_upgrades",
+             "upgrade_scheme", "inv_name", "inv_name_short", "description", "scope_name")
 BASE_PARENTS = {"weapon_probability", "default_weapon_params", "identity_immunities", "hud_base"}
 
 
@@ -39,6 +43,40 @@ def emit(secs, name, parents, f, drop=()):
     return "\r\n".join(out) + "\r\n"
 
 
+def raw_blocks(path):
+    """section name -> list of raw byte lines (header included), file order"""
+    res, cur = {}, None
+    for ln in open(path, "rb").read().split(b"\n"):
+        m = re.match(rb"^\s*\[([^\]]+)\]", ln)
+        if m:
+            cur = m.group(1).decode(CP); res[cur] = []
+        if cur:
+            res[cur].append(ln.rstrip(b"\r"))
+    return res
+
+
+def replace_in_file(core_path, pack_secs_raw, repl):
+    """core file bytes with blocks of `repl` swapped for pack blocks; KEEP_KEYS lines come from the core block"""
+    out, lines, i = [], open(core_path, "rb").read().split(b"\n"), 0
+    keyre = re.compile(rb"^\s*(" + b"|".join(k.encode() for k in KEEP_KEYS) + rb")\s*=")
+    blocks, cur = [], None
+    for ln in lines:
+        m = re.match(rb"^\s*\[([^\]]+)\]", ln)
+        if m or cur is None:
+            cur = [m.group(1).decode(CP) if m else None, []]; blocks.append(cur)
+        cur[1].append(ln)
+    for name, body in blocks:
+        if name in repl:
+            kept = [l.rstrip(b"\r") for l in body if keyre.match(l)]
+            new = [l for l in pack_secs_raw[name] if not keyre.match(l)]
+            while new and not new[-1].strip():
+                new.pop()
+            out += [l + b"\r\n" for l in new + kept] + [b"\r\n"]
+        else:
+            out.append(b"\n".join(body) + (b"\n" if body is not blocks[-1][1] else b""))
+    return b"".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True); ap.add_argument("--addon", required=True); ap.add_argument("--dry", action="store_true")
@@ -49,6 +87,24 @@ def main():
     blocks, snd_secs, sections = [], [], set()
     snd, texts, files, notes = set(), set(), {}, []
 
+    coreall = parse_ltx(os.path.join(a.addon, "..", "..", "gamedata"))
+    emitted = set()
+    # sections the core refers to as parents but does not define in the repo live in the base game: never redefine them
+    base_known = set()
+    for cf in glob.glob(os.path.join(a.addon, "..", "..", "gamedata", "configs", "**", "*.ltx"), recursive=True):
+        for ln in open(cf, encoding=CP, errors="replace"):
+            m = re.match(r"^\s*\[[^\]]+\]\s*:\s*([^;]+)", ln)
+            if m:
+                base_known.update(x.strip() for x in m.group(1).split(",") if x.strip())
+    base_known = {x for x in base_known if x not in coreall}
+
+    def need(c):
+        if c in coreall or c in base_known or c in BASE_PARENTS or c in allw or c in emitted or c in snd_secs or c not in S:
+            return
+        for p in S[c]["p"]:
+            need(p)
+        snd_secs.append(c)
+
     def add_file(rel, why):
         sp = os.path.join(a.src, rel)
         if os.path.isfile(sp):
@@ -56,7 +112,11 @@ def main():
         else:
             notes.append("MISSING in pack: %s (%s)" % (rel, why))
 
-    for w, flat in WEAPONS.items():
+    REPL = sorted(k for k in coreall if str(get(coreall, k, "class")).startswith("WP_") and k in S)
+    for k in REPL:
+        assert get(coreall, k, "class") == get(S, k, "class"), "class differs: " + k
+    allw = dict(WEAPONS); allw.update({k: None for k in REPL if k not in WEAPONS})
+    for w, flat in allw.items():
         hud = get(S, w, "hud") or (get(S, flat, "hud") if flat else None)
         for sec, fl in ((w, flat), (hud, flat + "_hud" if flat else None)):
             if not sec:
@@ -70,30 +130,29 @@ def main():
                     pass
             if sec == w and w in UPGRADES_OVERRIDE:
                 f["upgrades"] = UPGRADES_OVERRIDE[w]
-            blocks.append(emit(S, sec, parents, f))
+            if w in WEAPONS or (sec != w and sec not in coreall):
+                blocks.append(emit(S, sec, parents, f))
+                emitted.add(sec)
+            if w in WEAPONS:
+                for k in ("inv_name", "inv_name_short", "description"):
+                    if k in f:
+                        texts.add(f[k])
             sections.add(sec)
             # sound sets of parents
             for p in parents:
-                for c in chain(S, p):
-                    if c.endswith("_sounds") and c not in snd_secs:
-                        snd_secs.append(c)
-            for k in ("inv_name", "inv_name_short", "description"):
-                if k in f:
-                    texts.add(f[k])
+                need(p)
             for k, v in f.items():
                 if k.startswith("snd_") and v and not v.startswith("$"):
                     snd.add(v.split(",")[0].strip().replace("\\", "/"))
             if sec == w:
                 vis = (f.get("visual") or get(S, sec, "visual") or "").replace("\\", "/")
+                vis += "" if vis.endswith(".ogf") else ".ogf"
                 add_file("meshes/" + vis, w + " model")
             else:
                 hv = (f.get("item_visual") or f.get("visual") or get(S, sec, "item_visual") or get(S, sec, "visual") or "").replace("\\", "/")
+                hv += "" if hv.endswith(".ogf") else ".ogf"
                 add_file("meshes/" + hv, sec + " hud model")
     # sound parents also inherit sound fields
-    for c in list(snd_secs):
-        for x in chain(S, c):
-            if x not in snd_secs:
-                snd_secs.append(x)
     sblocks = []
     for c in snd_secs:
         sblocks.append(emit(S, c, S[c]["p"], dict(S[c]["f"])))
@@ -141,6 +200,24 @@ def main():
     open(os.path.join(wdir, "fp_wpn_sounds.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(sblocks))
     open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(blocks))
     open(os.path.join(a.addon, "gamedata", "configs", "text", "rus", "fp_weapons.xml"), "w", encoding=CP, newline="").write("\r\n".join(tx) + "\r\n")
+    # replace core blocks by pack blocks, file by file (core files are copied into the addon with the swap)
+    repl_names = set(REPL) | {get(S, k, "hud") for k in REPL if get(S, k, "hud")}
+    byfile, rawcache = {}, {}
+    for n in sorted(repl_names):
+        if n not in coreall:
+            notes.append("hud/section not in core, not replaced: " + n); continue
+        byfile.setdefault(coreall[n]["file"], set()).add(n)
+    for cf, names in sorted(byfile.items()):
+        pack_raw = {}
+        for n in names:
+            pf = S[n]["file"]
+            if pf not in rawcache:
+                rawcache[pf] = raw_blocks(os.path.join(a.src, pf))
+            pack_raw[n] = rawcache[pf][n]
+        data = replace_in_file(os.path.join(a.addon, "..", "..", "gamedata", cf), pack_raw, names)
+        dst = os.path.join(a.addon, "gamedata", cf)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        open(dst, "wb").write(data)
     tot, md = 0, ["# Weapon pack manifest (generated)\n", "| file | size | what |", "|---|---|---|"]
     for rel, why in sorted(files.items()):
         dst = os.path.join(a.addon, "gamedata", rel)

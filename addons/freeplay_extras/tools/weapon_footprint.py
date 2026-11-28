@@ -68,7 +68,7 @@ def ogf_textures(p):
     out = set()
     for m in re.finditer(rb"[A-Za-z0-9_\-\\/]{3,80}", data):
         s = m.group(0).decode("ascii", "replace").lower()
-        if s.startswith("wpn\\") or s.startswith("wpn/"):
+        if (s.startswith("wpn\\") or s.startswith("wpn/")) and not s.endswith("_lod"):
             out.add(s.replace("/", "\\"))
     return sorted(out)
 
