@@ -47,14 +47,19 @@
 				<next>3</next>
 				<next>4</next>
 				<next>5</next>
+				<next>6</next>
+				<next>7</next>
+				<next>8</next>
 			</phrase>
 			<phrase id="1">
 				<text>val_freedom_leader_join_main_1</text>
+				<dont_has_info>srp_freeplay</dont_has_info>
 				<dont_has_info>val_reward_for_destroy_killer_base</dont_has_info>
 			</phrase>
 			<phrase id="2">
 				<text>val_freedom_leader_join_main_2</text>
 				<dont_has_info>agru_open_story_door</dont_has_info>
+				<dont_has_info>srp_freeplay</dont_has_info>
 				<has_info>val_reward_for_destroy_killer_base</has_info>
 				<give_info>val_freedom_join_enemy_wait</give_info>
 			</phrase>
@@ -80,6 +85,30 @@
 				<precondition>dialogs.actor_not_in_bandit</precondition>
 				<has_info>val_reward_for_destroy_killer_base</has_info>
 				<has_info>agru_open_story_door</has_info>
+				<next>51</next>
+				<next>52</next>
+			</phrase>
+			<!-- Freeplay: phrases 3, 4, 5 without the story conditions (the destroyed killer base and agru_open_story_door; no OR in dialog xml).
+			     The killer base cannot be destroyed as a quest in Freeplay, so joining is the player's own choice right after the first talk. -->
+			<phrase id="6">
+				<text>val_freedom_leader_join_main_3</text>
+				<precondition>dialogs.actor_in_stalker</precondition>
+				<has_info>srp_freeplay</has_info>
+				<next>51</next>
+				<next>52</next>
+			</phrase>
+			<phrase id="7">
+				<text>val_freedom_leader_join_main_4</text>
+				<precondition>dialogs.actor_in_bandit</precondition>
+				<has_info>srp_freeplay</has_info>
+				<next>51</next>
+				<next>52</next>
+			</phrase>
+			<phrase id="8">
+				<text>val_freedom_leader_join_main_5</text>
+				<precondition>dialogs.actor_not_in_stalker</precondition>
+				<precondition>dialogs.actor_not_in_bandit</precondition>
+				<has_info>srp_freeplay</has_info>
 				<next>51</next>
 				<next>52</next>
 			</phrase>

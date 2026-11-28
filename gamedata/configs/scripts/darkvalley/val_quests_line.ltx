@@ -1,5 +1,5 @@
 [logic]
-active = sr_idle@temp
+active = {+srp_freeplay} sr_idle@fp_start, sr_idle@temp ; Freeplay: no story chain, the exits stay open
 
 [sr_idle@temp]
 on_info = {+gar_story_got_info_from_digger} sr_idle@start
@@ -83,3 +83,10 @@ on_signal = sound_end | sr_idle@join_freedom
 on_timer = 2000 | {+val_freedom_join_need_sound +agru_open_story_door !black_screen !is_faction_enemy_to_actor(freedom)} sr_idle@val_finish_quest_line %=play_sound(val_leader_join_freedom:freedom:val_freedom_leader_name)%
 
 [sr_idle@val_finish_quest_line]
+
+; Freeplay: the story chain above does not run (it starts from gar_story_got_info_from_digger). The level exits that the story
+; opens in the SOS scene are opened at once.
+[sr_idle@fp_start]
+on_info = sr_idle@fp_idle %=enable_level_changer(1127) =enable_level_changer(1128)%
+
+[sr_idle@fp_idle]
