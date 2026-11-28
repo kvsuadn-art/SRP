@@ -293,6 +293,29 @@ def main():
                 f.write(target + "\n")
         print("known baseline written: %d" % len(missing))
         return
+    # mandatory engine keys (tools/engine_weapon_keys.json, from xray-16) of the pack weapons, compared with a weapon of the same class
+    # that is known to work: a key the peer has but the new weapon lacks would be "Can't find variable <key> in [wpn_x]"
+    ek = os.path.join(HERE, "engine_weapon_keys.json")
+    if os.path.isfile(ek):
+        import json
+        sys.path.insert(0, HERE)
+        import weapon_fill as wf
+        eng = json.load(open(ek, encoding="utf8"))["class"]
+        WS = {}
+        for f in sorted(os.listdir(wf.W)):
+            if f.endswith(".ltx"):
+                for k, v in wf.parse(os.path.join(wf.W, f)).items():
+                    WS.setdefault(k, v)
+        peers = {"WP_AK74": "wpn_ak74", "WP_SHOTG": "wpn_spas12"}
+        for n, sec in wf.parse(wf.TARGET).items():
+            c = sec["kv"].get("class")
+            if c in peers and c in eng:
+                mine, ref = wf.resolve(WS, n), wf.resolve(WS, peers[c])
+                for k in eng[c]:
+                    if k in ref and k not in mine:
+                        missing.append(("engine-key", "%s: %s" % (n, k), {"addon:configs/weapons/fp_weapons_ermak.ltx:" + n}))
+        if any(m[0] == "engine-key" for m in missing):
+            rc = 1
     # lost files
     lock = {norm(x) for x in readlines(LOCK)}
     now = set(addon.keys())
