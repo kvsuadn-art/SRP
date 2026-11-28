@@ -14,9 +14,10 @@ from weapon_footprint import parse_ltx, chain, get, ogf_textures, CP
 WEAPONS = {
     "wpn_m1891": None, "wpn_m1891_pu": None,
     "wpn_aek971": None, "wpn_vepr": None,
-    "wpn_ak74u_up": "wpn_ak74u",   # flattened: does not inherit from core wpn_ak74u (core m1/minigame inherit it)
+    "wpn_ak74u_up": None,          # inherits core wpn_ak74u / wpn_ak74u_hud (less duplication)
 }
-DROP_UPGRADES = {"wpn_m1891", "wpn_m1891_pu", "wpn_aek971", "wpn_vepr"}
+# pack groups missing in core -> use the groups of the core weapon with the same scheme
+UPGRADES_OVERRIDE = {"wpn_vepr": "up_gr_ab_wincheaster1300, up_gr_cd_wincheaster1300, up_gr_e_wincheaster1300, up_gr_f_wincheaster1300, up_gr_g_wincheaster1300"}
 BASE_PARENTS = {"weapon_probability", "default_weapon_params", "identity_immunities", "hud_base"}
 
 
@@ -67,8 +68,9 @@ def main():
             for p in parents:
                 if p not in BASE_PARENTS and p not in S[w]["p"] + ["wpn_m1891", "wpn_m1891_hud"]:
                     pass
-            drop = ("upgrades", "installed_upgrades", "upgrade_scheme") if w in DROP_UPGRADES else ()
-            blocks.append(emit(S, sec, parents, f, drop))
+            if sec == w and w in UPGRADES_OVERRIDE:
+                f["upgrades"] = UPGRADES_OVERRIDE[w]
+            blocks.append(emit(S, sec, parents, f))
             sections.add(sec)
             # sound sets of parents
             for p in parents:
