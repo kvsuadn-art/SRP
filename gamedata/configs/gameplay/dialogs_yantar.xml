@@ -41,6 +41,7 @@
 		</phrase_list>
 	</dialog>
 	<dialog id="yan_scientist_about_strelok">
+		<dont_has_info>srp_freeplay</dont_has_info> <!-- Freeplay: starts the story chain of Yantar -->
 		<dont_has_info>yan_vzyal_quest_doc</dont_has_info>
 <!--	<dont_has_info>yan_otnesi_doc_saharavy</dont_has_info> -->
 <!--	<dont_has_info>yan_quest_levsha</dont_has_info> -->
@@ -77,6 +78,7 @@
 		</phrase_list>
 	</dialog>
 	<dialog id="yan_scientist_go_diggers">
+		<dont_has_info>srp_freeplay</dont_has_info> <!-- Freeplay: starts the story chain of Yantar -->
 		<dont_has_info>yan_quest_doc</dont_has_info>
 		<has_info>yan_vzyal_quest_doc</has_info>
 		<phrase_list>
@@ -92,6 +94,7 @@
 		</phrase_list>
 	</dialog>
 	<dialog id="yan_scientist_bring_documents">
+		<dont_has_info>srp_freeplay</dont_has_info> <!-- Freeplay: starts the story chain of Yantar -->
 <!--	<dont_has_info>yan_vzyal_quest_doc</dont_has_info> -->
 		<dont_has_info>yan_quest_levsha</dont_has_info>
 		<has_info>yan_otnesti_doc_saharavy</has_info>
@@ -174,6 +177,7 @@
 		</phrase_list>
 	</dialog>
 	<dialog id="yan_levsha_hello_dialog">
+		<dont_has_info>srp_freeplay</dont_has_info> <!-- Freeplay: starts the story chain of Yantar -->
 		<dont_has_info>yan_proriv_k_ystanovke_start</dont_has_info>
 		<phrase_list>
 			<phrase id="0">

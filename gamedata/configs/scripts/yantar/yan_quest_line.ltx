@@ -1,5 +1,5 @@
 [logic]
-active = sr_idle@yan_actor_go_base_science
+active = {+srp_freeplay} sr_idle@fp_start, sr_idle@yan_actor_go_base_science ; Freeplay: no story chain
 
 [sr_idle@yan_actor_go_base_science]
 on_info = {+yan_ready_actor_cut2} sr_idle@yan_quest_doc
@@ -31,3 +31,10 @@ on_info = {+yan_stop_spawn_cut6} sr_idle@yan_actor_go_to_red_forest
 on_info = {+yan_go_to_red_forest_cut6} sr_idle@stop %=give_inited_task(storyline:yan_actor_go_to_red_forest:stalker)%
 
 [sr_idle@stop]
+
+; Freeplay: the story chain (documents, Levsha, the installation, the waves) does not run. The level is put into the state
+; after the defence of the installation: the scene spawners and the scene NPC jobs stop (their suitable = {-yan_stop_spawn_cut6}).
+[sr_idle@fp_start]
+on_info = sr_idle@fp_idle %+yan_stop_spawn_cut6%
+
+[sr_idle@fp_idle]
