@@ -18,35 +18,55 @@ local file = nil
 
 local dlg = nil
 
+local function make_list(tmp)
+	local res = {}
+	for k,v in pairs(tmp) do
+		res[k] = {}
+		local t = res[k]
+		for i,s in pairs(v) do
+			t[#t+1] = {
+				section = s,
+				name = game.translate_string(fp_dev_util.r_string_ex(sys_ini, s, "inv_name", s))
+			}
+		end
+		table.sort(t, sort_main)
+	end
+	return res
+end
+
+-- the "Обновить" button: rescan system.ltx (and its includes), rewrite the cache spawn_list.ltx, apply spawn_extra.ltx
+function refresh_list()
+	local tmp = collect_sections.rescan()
+	local msg
+	if tmp == nil then
+		msg = "Спавн-меню: сканирование не нашло секций, список не изменён (см. лог: collect_sections)."
+	else
+		cheat_list = make_list(tmp)
+		local total = 0
+		for k,v in pairs(tmp) do total = total + #v end
+		msg = "Спавн-меню: список обновлён, секций: " .. total
+	end
+	dbglog("%s", msg)
+	if db.actor then news_manager.send_tip(db.actor, msg) end
+	return tmp ~= nil
+end
+
 -- owner: the main menu (opened from the menu, F1) or nil (opened in game, from the console item)
 -- tab: optional id of the tab to open ("tools", "teleport", ...)
 function start_menu(owner, tab)
 	gameIsOn = (level.present() and db.actor and db.actor:alive())
 	if cheat_list == nil then
-		cheat_list = {}
 		local tmp = collect_sections.main()
 		local total = 0
 		for k,v in pairs(tmp) do total = total + #v end
 		if total == 0 then
 			-- Freeplay: stub instead of an empty window (the scan found nothing, spawn_list.ltx was not made)
-			cheat_list = nil
 			local msg = "Спавн-меню: список секций пуст (см. лог: collect_sections). Если configs\\spawn_list.ltx уже есть - удалите его и откройте меню снова."
 			dbglog("%s", msg)
 			if db.actor then news_manager.send_tip(db.actor, msg) end
 			return
 		end
-		local t
-		for k,v in pairs(tmp) do
-			cheat_list[k] = {}
-			t = cheat_list[k]
-			for i,s in pairs(v) do
-				t[#t+1] = {
-					section = s,
-					name = game.translate_string(fp_dev_util.r_string_ex(sys_ini, s, "inv_name", s))
-				}
-			end
-			table.sort(t, sort_main)
-		end
+		cheat_list = make_list(tmp)
 	end
 	if dlg == nil then
 		dlg = ui_cheat_cs.cheat_menu()

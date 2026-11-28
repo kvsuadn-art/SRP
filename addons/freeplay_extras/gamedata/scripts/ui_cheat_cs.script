@@ -107,6 +107,9 @@ function cheat_menu:InitControls()
 	self.cap_amount = xml:InitStatic("main_dialog:cap_amount", dialog)
 	self.btn_time = xml:Init3tButton("main_dialog:btn_time", dialog)
 	self:Register(self.btn_time, "btn_time")
+	-- "Обновить": rescan system.ltx and rebuild the spawn list (only on the item / mob tabs)
+	self.btn_refresh = xml:Init3tButton("main_dialog:btn_refresh", dialog)
+	self:Register(self.btn_refresh, "btn_refresh")
 	self.cap_loc_wnd = nil
 	self:ShowDevPanels(nil)
 	
@@ -174,6 +177,7 @@ function cheat_menu:InitCallBacks()
 	self:AddCallback("list_pts",		ui_events.LIST_ITEM_CLICKED, 		self.OnPointClicked,		self)
 	self:AddCallback("list_pts",		ui_events.WINDOW_LBUTTON_DB_CLICK,	self.OnBtnSpawn,			self)
 	self:AddCallback("btn_time",		ui_events.BUTTON_CLICKED,			self.OnBtnTime,				self)
+	self:AddCallback("btn_refresh",		ui_events.BUTTON_CLICKED,			self.OnBtnRefresh,			self)
 end
 
 function cheat_menu:OnBtnClearText()
@@ -336,6 +340,10 @@ function cheat_menu:OnPointClicked()
 	self:ShowToolParam(self.tab_id == "tools" and self.pts_tbl[i + 1].key or nil)
 end
 
+function cheat_menu:OnBtnRefresh()
+	if ui_cheat_main.refresh_list() then self:OnTabChange() end
+end
+
 function cheat_menu:OnBtnTime()
 	fp_dev_tools.set_time_mult(time_mult(self))
 end
@@ -348,6 +356,7 @@ function cheat_menu:OnTabChange()
 	self.btn_spawn:SetText(dev and "Выполнить" or "Получить")
 	self.btn_spawn:Enable(dev and (db.actor ~= nil) or ui_cheat_main.gameIsOn)
 	if dev then self.btn_del:Enable(false) end
+	self.btn_refresh:Show(not dev)
 	self.edit_box:Enable(true)
 	
 	local x1, x2 = 0, 0

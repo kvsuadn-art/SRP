@@ -76,6 +76,7 @@ configs/models/capture/burer_captures.ltx
 configs/models/capture/izlom_captures.ltx
 configs/models/capture/zombi_captures.ltx
 configs/scripts/fp_freedom_commander.ltx
+configs/spawn_extra.ltx
 configs/spawn_list.ltx
 configs/system.ltx
 configs/text/cz/fp_extras.xml

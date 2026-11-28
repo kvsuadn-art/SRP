@@ -1,0 +1,20 @@
+; Freeplay extras: additions to the spawn menu (Dev menu, tabs weapons / items / mobs ...). Adaptation: Eon
+; The menu scans system.ltx and its #include files on its first start and keeps the result in configs\spawn_list.ltx.
+; The button "Обновить" in the menu scans again and rewrites that cache (after adding new configs, new mods, new sections).
+; This file is read every time the list is built on top of the cache, so editing it needs no rescan, only a menu restart
+; (or the button "Обновить").
+;
+; [exclude]        sections that must never be shown (one per line)
+; [add_<группа>]   sections that the scan of system.ltx cannot find (spawned by scripts, not in system.ltx, no inv_name/description ...),
+;                  one per line, the group is one of: weapons, ammo, addons, outfits, artefacts, mobs, npc, items, quest_items, others, cars, anomalies
+; A line is just the section name (no "="). A section that does not exist is skipped and written to the log.
+; Items of the item groups without inv_weight are skipped by the scan itself (the engine crashes on them, e.g. mounted_weapon).
+
+[exclude]
+mounted_weapon
+actor
+mp_actor
+custom_script_object
+
+;[add_items]
+;some_section_not_in_system_ltx

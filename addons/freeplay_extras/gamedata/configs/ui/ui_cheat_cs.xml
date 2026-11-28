@@ -152,6 +152,10 @@
 			<text font="letterica16" align="c">Применить</text>
 			<texture>ui_button_ordinary</texture>
 		</btn_time>
+		<btn_refresh x="458" y="445" width="112" height="29">
+			<text font="letterica16" align="c">Обновить</text>
+			<texture>ui_button_ordinary</texture>
+		</btn_refresh>
 		<sect_wnd x="68" y="448" width="110" height="20">
 			<text font="letterica16" a="130" r="130" g="130" b="130" align="l"/>
 		</sect_wnd>

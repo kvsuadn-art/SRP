@@ -6,7 +6,8 @@
 	Copyright         : naxac / naxac.spaces.ru /
 --]]
 -- Адаптация под SRP Freeplay: Eon (changes against the original: log through dbglog; r_*_ex helpers from fp_dev_util instead of
--- global ini_file patches; ver_prefix fixed to 'cs'; the spawn_list.ltx cache is NOT written when the scan found nothing)---------------------------------------------------------------------------------------
+-- global ini_file patches; ver_prefix fixed to 'cs'; the spawn_list.ltx cache is NOT written when the scan found nothing;
+-- b36: rescan() for the menu button "Обновить", configs\spawn_extra.ltx ([exclude], [add_<группа>]), items without inv_weight are skipped)---------------------------------------------------------------------------------------
 local ver_prefix = "cs"
 local sys_ini = system_ini()
 local log = function(fmt, ...)
@@ -142,6 +143,87 @@ local new_clsids = {
 }
 	
 
+-- groups whose entries are inventory items: the engine needs inv_weight for them (a W_MOUNTD or a S_ACTOR in the list is a fatal error)
+local need_weight = {weapons=true, addons=true, ammo=true, outfits=true, artefacts=true, items=true, quest_items=true}
+local function put(group, sect)
+	if need_weight[group] and not sys_ini:line_exist(sect, "inv_weight") then return false end
+	table.insert(sections[group], sect)
+	return true
+end
+
+-- configs\spawn_extra.ltx: what the scan of system.ltx cannot know about.
+--   [exclude]       one section per line: never shown
+--   [add_<группа>]  one section per line: shown in the group (weapons, ammo, addons, outfits, artefacts, mobs, npc, items, quest_items, others ...)
+-- Applied on top of the cache, so editing the file needs no rescan.
+local function apply_extras(tbl)
+	local fs = getFS()
+	if fs:exist("$game_config$", "spawn_extra.ltx") == nil then return end
+	local ini = ini_file("spawn_extra.ltx")
+	if ini:section_exist("exclude") then
+		local ex = {}
+		for i = 0, ini:line_count("exclude") - 1 do
+			local _, id = ini:r_line("exclude", i, "", "")
+			ex[id] = true
+		end
+		for g, list in pairs(tbl) do
+			local out = {}
+			for _, s in ipairs(list) do
+				if not ex[s] then out[#out + 1] = s end
+			end
+			tbl[g] = out
+		end
+	end
+	for g in pairs(tbl) do
+		local sec = "add_" .. g
+		if ini:section_exist(sec) then
+			local have = {}
+			for _, s in ipairs(tbl[g]) do have[s] = true end
+			for i = 0, ini:line_count(sec) - 1 do
+				local _, id = ini:r_line(sec, i, "", "")
+				if not sys_ini:section_exist(id) then
+					log("collect_sections: spawn_extra.ltx [%s]: section '%s' does not exist", sec, id)
+				elseif not have[id] then
+					tbl[g][#tbl[g] + 1] = id
+					have[id] = true
+				end
+			end
+		end
+	end
+end
+
+local function write_cache()
+	local fs = getFS()
+	local f2 = fs:update_path("$game_config$", "spawn_list.ltx")
+	if fs:exist("$game_config$", "spawn_list.ltx") == nil then
+		fs:file_copy(fs:update_path("$fs_root$", "fsgame.ltx"), f2)
+	end
+	if ver_prefix ~= 'soc' then f2 = string.gsub(f2, '\\', '//') end
+	local file = io.open(f2, "w")
+	if not file then log("collect_sections: cannot write spawn_list.ltx (%s)", f2) return false end
+	for k, v in pairs(sections) do
+		file:write("[", k, "]\n")
+		for i, s in pairs(v) do
+			file:write(s, "\n")
+		end
+		file:write("\n")
+	end
+	file:close(file)
+	return true
+end
+
+-- the menu button "Обновить": scan system.ltx again, rewrite the cache. Returns the table or nil when nothing was found.
+function rescan()
+	included = {"system.ltx"}
+	for k in pairs(classes) do sections[k] = {} end
+	this.collect()
+	local found = 0
+	for k, v in pairs(sections) do found = found + #v end
+	if found == 0 then return nil end
+	if io then write_cache() end
+	apply_extras(sections)
+	return sections
+end
+
 function main()
 	-- добавим в таблицу новые классы, если они есть
 	for k,t in pairs(new_clsids) do
@@ -159,27 +241,11 @@ function main()
 		local fs = getFS()
 		-- ini ещё нет, создаём
 		if fs:exist("$game_config$", "spawn_list.ltx")==nil then
-			local f1 = fs:update_path("$fs_root$", "fsgame.ltx")
-			local f2 = fs:update_path("$game_config$", "spawn_list.ltx")
-			fs:file_copy(f1, f2)
-			
 			this.collect()
-			
 			local found = 0
 			for k,v in pairs(sections) do found = found + #v end
 			if found == 0 then return sections end
-			if ver_prefix~='soc' then f2 = string.gsub(f2,'\\', '//') end
-			local file = io.open(f2,"w")
-			if file then
-				for k,v in pairs(sections) do
-					file:write("[",k,"]\n")
-					for i,s in pairs(v) do
-						file:write(s,"\n")
-					end
-					file:write("\n")
-				end
-				file:close(file)
-			end
+			write_cache()
 		else	-- ini есть, читаем из него
 			local spawn_ini = ini_file("spawn_list.ltx")
 			for k in pairs(classes) do
@@ -197,6 +263,7 @@ function main()
 		this.collect()
 	end
 	
+	apply_extras(sections)
 	return sections
 end
 
@@ -263,25 +330,21 @@ function check_section(sect)
 			
 			-- quest items
 			if fp_dev_util.r_bool_ex(sys_ini, sect, "quest_item", false)==true then
-				table.insert(sections.quest_items, sect)
-				return true
+				return put('quest_items', sect)
 			end
 			-- from table 'classes'
 			for k,v in pairs(classes) do
 				if v[cls] then
-					table.insert(sections[k], sect)
-					return true
+					return put(k, sect)
 				end
 			end
 			-- other items
-			table.insert(sections.items, sect)
-			return true
+			return put('items', sect)
 		else
 			-- from table 'classes'
 			for k,v in pairs(classes) do
 				if v[cls] then
-					table.insert(sections[k], sect)
-					return true
+					return put(k, sect)
 				end
 			end
 			-- others
