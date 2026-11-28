@@ -202,7 +202,7 @@ target = agr_q1_n
 name = st_agr_q1_n
 description = st_agr_q1_n_descr
 items = medkit_army, 2
-condlist = {=check_npc_name(agr_duty_commander) +agru_go_out_end_task_complete} true, false
+condlist = {+srp_freeplay =check_npc_name(agr_duty_commander)} true, {=check_npc_name(agr_duty_commander) +agru_go_out_end_task_complete} true, false
 treasure_cost = 700
 say_item_name = false
 
