@@ -26,38 +26,7 @@ function attach(m)
 end
 
 function on_update(delta)
-	if not is_enabled() or has_alife_info("fp_stash_done2") then
-		if mgr then mgr:reschedule(60000) end
-		return
-	end
-	if mgr then mgr:reschedule(5000) end
-	if db.actor == nil or alife() == nil then return end
-	for i = 0, ini:line_count("list") - 1 do
-		local _, name = ini:r_line("list", i, "", "")
-		local x, y, z, lv, gv = string.match(ini:r_string(name, "pos"),
-			"([%-%d%.]+)%s*,%s*([%-%d%.]+)%s*,%s*([%-%d%.]+)%s*,%s*(%d+)%s*,%s*(%d+)")
-		local se = nil
-		if ini:line_exist(name, "replaces") then
-			local old = alife():object(ini:r_string(name, "replaces"))
-			if old and old:section_name() == "inventory_box" then
-				-- all.spawn of the addon already has the box (OGSM way): a level object stays on the table, we only add the map spot
-				se = old
-				fp_log.always("%s", "[fp_stash] " .. name .. ": box from all.spawn id " .. old.id)
-			else
-				fp_log.always("%s", "[fp_stash] " .. name .. ": decoration " .. ini:r_string(name, "replaces") .. (old and " found, removed (old all.spawn)" or " NOT found"))
-				if old then alife():release(old, true) end
-			end
-		end
-		if se == nil then   -- fallback: original all.spawn (scripted box, may fall on the floor)
-			se = alife():create(ini:r_string(name, "section"), vector():set(tonumber(x), tonumber(y), tonumber(z)), tonumber(lv), tonumber(gv))
-			fp_log.always("%s", "[fp_stash] " .. name .. ": box " .. (se and ("created id " .. se.id) or "NOT created"))
-			if se and ini:line_exist(name, "angle") then
-				pcall(function() se.angle = vector():set(0, ini:r_float(name, "angle"), 0) end)
-			end
-		end
-		if se and level.map_has_object_spot(se.id, "treasure") == 0 then
-			level.map_add_object_spot_ser(se.id, "treasure", game.translate_string(ini:r_string(name, "title")))
-		end
-	end
-	db.actor:give_info_portion("fp_stash_done2")
+	-- The stash is a normal inventory_box of the level (addon all.spawn, mar_physic_object_0039): nothing to do at run time.
+	-- No map spot on purpose (a plain box to keep things in, not a hint). Kept as a module for the signal list.
+	if mgr then mgr:reschedule(600000) end
 end
