@@ -1,0 +1,614 @@
+{
+"core:#1. (Choose From This Folder First)/Feasible Stealth/gamedata/configs/creatures/m_stalker.ltx": {
+"sha": "6fe4c1072c1a852362d9b67ec6dd0f018f5c5e1d",
+"target": "configs/creatures/m_stalker.ltx"
+},
+"core:#1. (Choose From This Folder First)/No Enemy Map Spots/gamedata/scripts/sim_squad_generic.script": {
+"sha": "a7eba366f52d9f4fb22bde487adb71745032ee3d",
+"target": "scripts/sim_squad_generic.script"
+},
+"core:#1. (Choose From This Folder First)/No Intro Movies/gamedata/configs/ui/ui_movies.xml": {
+"sha": "7143ee61d99567dd8af133f51e398ced41a5c936",
+"target": "configs/ui/ui_movies.xml"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_beretta.ltx": {
+"sha": "655acd0f1158e852cdc10cdec379461958ad674b",
+"target": "configs/weapons/w_beretta.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_colt1911.ltx": {
+"sha": "0d4574e93619c69e91b68c189db8b13d7b03d019",
+"target": "configs/weapons/w_colt1911.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_desert_eagle.ltx": {
+"sha": "def558f930ed1c3ae771b237fc4a8888f1418493",
+"target": "configs/weapons/w_desert_eagle.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_fort.ltx": {
+"sha": "2febd7db6c8ff04a2c757528c504265002d621c6",
+"target": "configs/weapons/w_fort.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_hpsa.ltx": {
+"sha": "ac17edff0346f3725daecba580d2b714620ba172",
+"target": "configs/weapons/w_hpsa.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_pb.ltx": {
+"sha": "8e169e3db76a908c05578e0a8513be4eeb1c45ec",
+"target": "configs/weapons/w_pb.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_pm.ltx": {
+"sha": "5ed5147e32cb7daf813f9f59d79010f7561afe90",
+"target": "configs/weapons/w_pm.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_sig220.ltx": {
+"sha": "022ca543e424434218a2574cdf595de96fe027c7",
+"target": "configs/weapons/w_sig220.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_usp45.ltx": {
+"sha": "95faa3d22fd37b68c6d4fca549f49f538183955c",
+"target": "configs/weapons/w_usp45.ltx"
+},
+"core:#1. (Choose From This Folder First)/Restored Pistol Ironsights Aiming/gamedata/configs/weapons/w_walther.ltx": {
+"sha": "6022f1d411abd178609786d0a9fcd10edcf014da",
+"target": "configs/weapons/w_walther.ltx"
+},
+"core:#1. (Choose From This Folder First)/Smaller Inventory Grids/gamedata/configs/ui/actor_menu.xml": {
+"sha": "6fbf857f0531e835cc4afaa731681435624bd96c",
+"target": "configs/ui/actor_menu.xml"
+},
+"core:#1. (Choose From This Folder First)/Smaller Inventory Grids/gamedata/configs/ui/actor_menu_16.xml": {
+"sha": "b8288262349358bfe85a31d5aaca002c7e31ef55",
+"target": "configs/ui/actor_menu_16.xml"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/creatures/actor.ltx": {
+"sha": "a3e2974ec43adadc860b9048f21643f47d809561",
+"target": "configs/creatures/actor.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/creatures/damages.ltx": {
+"sha": null,
+"target": "configs/creatures/damages.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/creatures/immunities.ltx": {
+"sha": null,
+"target": "configs/creatures/immunities.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/creatures/m_stalker.ltx": {
+"sha": "6fe4c1072c1a852362d9b67ec6dd0f018f5c5e1d",
+"target": "configs/creatures/m_stalker.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/damage stats.txt": {
+"sha": null,
+"target": "configs/weapons/damage stats.txt"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/misfire stats.txt": {
+"sha": null,
+"target": "configs/weapons/misfire stats.txt"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_abakan_up.ltx": {
+"sha": "785a159209eec9e9db2ec4ebfe8a995a8e32753d",
+"target": "configs/weapons/upgrades/w_abakan_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_ak74_up.ltx": {
+"sha": "77c970d7fed1e748eaf81222b9a12985176d02fa",
+"target": "configs/weapons/upgrades/w_ak74_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_ak74u_up.ltx": {
+"sha": "c4b4816b9c1fcfc807bd9a21cfde8ed21deefc41",
+"target": "configs/weapons/upgrades/w_ak74u_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_beretta_up.ltx": {
+"sha": "47b7c59797b8159634354a2f9ec685833236799d",
+"target": "configs/weapons/upgrades/w_beretta_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_bm16_up.ltx": {
+"sha": "e7b89aa7a1fe6da8f7485ef099a39d01dd848523",
+"target": "configs/weapons/upgrades/w_bm16_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_colt1911_up.ltx": {
+"sha": "2aced1033bd59da39d06a824ac33667c833b84c5",
+"target": "configs/weapons/upgrades/w_colt1911_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_desert_eagle_up.ltx": {
+"sha": "7d20cb7711cb3600c50cee6c228954b869043748",
+"target": "configs/weapons/upgrades/w_desert_eagle_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_fn2000_up.ltx": {
+"sha": "40f9ca64d1f3666464cdc37bcccc2d6aad3b0088",
+"target": "configs/weapons/upgrades/w_fn2000_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_fort_up.ltx": {
+"sha": "6bab93bbc858dc759e1245c4fd7d9c5517ec86eb",
+"target": "configs/weapons/upgrades/w_fort_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_g36_up.ltx": {
+"sha": "72850ccb21a8d0538aceda571bfc5838e84c1036",
+"target": "configs/weapons/upgrades/w_g36_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_groza_up.ltx": {
+"sha": "2e4185e137c136d0a82513a37612fc81a1924fb3",
+"target": "configs/weapons/upgrades/w_groza_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_hpsa_up.ltx": {
+"sha": "9b7922e7474ad0bd649de7ebb1402bd8cb81d06c",
+"target": "configs/weapons/upgrades/w_hpsa_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_l85_up.ltx": {
+"sha": "cbe0ff3f6147d9bad4e58b174c4306296e34bfc2",
+"target": "configs/weapons/upgrades/w_l85_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_lr300_up.ltx": {
+"sha": "24874ebf1be08844537dcc430b1d97b9252c4d51",
+"target": "configs/weapons/upgrades/w_lr300_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_mp5_up.ltx": {
+"sha": "a01a32f8fc0f8bc31e1a6672be3693de09d69670",
+"target": "configs/weapons/upgrades/w_mp5_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_pb_up.ltx": {
+"sha": "dce002abbe3cee8c5dbef5298d6931dca811af75",
+"target": "configs/weapons/upgrades/w_pb_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_pkm_up.ltx": {
+"sha": "89a9ca5a3285a086a6ba5644cd8ca02f1c419055",
+"target": "configs/weapons/upgrades/w_pkm_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_pm_up.ltx": {
+"sha": "658b3d735933f55a21e0c9a284d778d5f2a03709",
+"target": "configs/weapons/upgrades/w_pm_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_sig220_up.ltx": {
+"sha": "032c41f39121262686a9dfc0bb25599dcf71caa9",
+"target": "configs/weapons/upgrades/w_sig220_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_sig550_up.ltx": {
+"sha": "a78613c807c43b179e6681b53a4215ee05923e58",
+"target": "configs/weapons/upgrades/w_sig550_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_spas12_up.ltx": {
+"sha": "d40c6aef65d108e7af9e46a7101c7dd14520ae76",
+"target": "configs/weapons/upgrades/w_spas12_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_svd_up.ltx": {
+"sha": "1dfbc76c51ce35bbaa9f53f0ea206c5fbf83428e",
+"target": "configs/weapons/upgrades/w_svd_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_svu_up.ltx": {
+"sha": "e033f143d4b34036068a83fa7b34ec716d210d5a",
+"target": "configs/weapons/upgrades/w_svu_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_toz34_up.ltx": {
+"sha": "93cb2113847a692fc6b8580d0ffd4825c015be6a",
+"target": "configs/weapons/upgrades/w_toz34_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_usp45_up.ltx": {
+"sha": "9065051cdcffaef254bf011736abe451991d2034",
+"target": "configs/weapons/upgrades/w_usp45_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_val_up.ltx": {
+"sha": "37cc3741acea3f2cad7a1b9959d3531d90bb6a8f",
+"target": "configs/weapons/upgrades/w_val_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_vintorez_up.ltx": {
+"sha": "603efec826378f2612229481e62306273fd7037f",
+"target": "configs/weapons/upgrades/w_vintorez_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_walther_up.ltx": {
+"sha": "f6a636b8100113c073b8451f4ac8c4c045fed9bf",
+"target": "configs/weapons/upgrades/w_walther_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/upgrades/w_wincheaster1300_up.ltx": {
+"sha": "2bdabfa13ec22abd31413a8ae87f6cd25f4f1929",
+"target": "configs/weapons/upgrades/w_wincheaster1300_up.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_abakan.ltx": {
+"sha": "185de61ce7138bc7f013cb237d3278d44dfe103e",
+"target": "configs/weapons/w_abakan.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_ak74.ltx": {
+"sha": "d1f45ddd6a6b9ed5bdb5c0df5e47d89d9062dded",
+"target": "configs/weapons/w_ak74.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_ak74u.ltx": {
+"sha": "c07ab6246434d2ec671ae1a511fff1a760539751",
+"target": "configs/weapons/w_ak74u.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_beretta.ltx": {
+"sha": "655acd0f1158e852cdc10cdec379461958ad674b",
+"target": "configs/weapons/w_beretta.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_bm16.ltx": {
+"sha": "da87483059eba42d51356fa0e84b17ca13b2f552",
+"target": "configs/weapons/w_bm16.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_colt1911.ltx": {
+"sha": "0d4574e93619c69e91b68c189db8b13d7b03d019",
+"target": "configs/weapons/w_colt1911.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_desert_eagle.ltx": {
+"sha": "def558f930ed1c3ae771b237fc4a8888f1418493",
+"target": "configs/weapons/w_desert_eagle.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_fn2000.ltx": {
+"sha": "87d869f24bb9db966e65b4aeec983895110706c2",
+"target": "configs/weapons/w_fn2000.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_fort.ltx": {
+"sha": "2febd7db6c8ff04a2c757528c504265002d621c6",
+"target": "configs/weapons/w_fort.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_g36.ltx": {
+"sha": "61a0f4d49ddc491fc1dd962aaa8b71120a497baf",
+"target": "configs/weapons/w_g36.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_gauss.ltx": {
+"sha": "e5bac858f3497f7ead79c8fdb8566544a592b53b",
+"target": "configs/weapons/w_gauss.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_groza.ltx": {
+"sha": "e6ed66f52dd1ce1229496a860c50e9687467c5f5",
+"target": "configs/weapons/w_groza.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_hpsa.ltx": {
+"sha": "ac17edff0346f3725daecba580d2b714620ba172",
+"target": "configs/weapons/w_hpsa.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_knife.ltx": {
+"sha": null,
+"target": "configs/weapons/w_knife.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_l85.ltx": {
+"sha": "1e77003de444ef69520d7984cfdbff0e41a2a622",
+"target": "configs/weapons/w_l85.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_lr300.ltx": {
+"sha": "899092ae80ab8d86acc62ce7e5ab4b3006b62908",
+"target": "configs/weapons/w_lr300.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_mp5.ltx": {
+"sha": "0cc4859b36d622e9cf8fe1a90e042608382cd674",
+"target": "configs/weapons/w_mp5.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_pb.ltx": {
+"sha": "8e169e3db76a908c05578e0a8513be4eeb1c45ec",
+"target": "configs/weapons/w_pb.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_pkm.ltx": {
+"sha": "746b7e1eeb9b48ce8b7d2cf2b5621736c4bd55b0",
+"target": "configs/weapons/w_pkm.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_pm.ltx": {
+"sha": "5ed5147e32cb7daf813f9f59d79010f7561afe90",
+"target": "configs/weapons/w_pm.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_rg6.ltx": {
+"sha": "f75be3ad8780a4408dc3cfbf7e38d604d5acb943",
+"target": "configs/weapons/w_rg6.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_rpg7.ltx": {
+"sha": "8f25623bb11fa338109e41a898edf03d1bd7af37",
+"target": "configs/weapons/w_rpg7.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_sig220.ltx": {
+"sha": "022ca543e424434218a2574cdf595de96fe027c7",
+"target": "configs/weapons/w_sig220.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_sig550.ltx": {
+"sha": "c345ee8f38b259f46fc24ccbf4fab0476f5c84cf",
+"target": "configs/weapons/w_sig550.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_spas12.ltx": {
+"sha": "cab1981905e5cee07b342b6fc20646b8d258b887",
+"target": "configs/weapons/w_spas12.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_svd.ltx": {
+"sha": "8d837f44341e1236a54d715cfa83eb3221037273",
+"target": "configs/weapons/w_svd.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_svu.ltx": {
+"sha": "a9a66d4d0fbfd7350c73a1d7c2a19b0e61f6c260",
+"target": "configs/weapons/w_svu.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_toz34.ltx": {
+"sha": "c9b525ea0119d0fa5a824da6f0243363c86c7797",
+"target": "configs/weapons/w_toz34.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_usp45.ltx": {
+"sha": "95faa3d22fd37b68c6d4fca549f49f538183955c",
+"target": "configs/weapons/w_usp45.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_val.ltx": {
+"sha": "6fb37d63e83fa5421a086835a83c9b4298107dd2",
+"target": "configs/weapons/w_val.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_vintorez.ltx": {
+"sha": "2f518885ad602919cdb63c018b6261d5efdfa84d",
+"target": "configs/weapons/w_vintorez.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_walther.ltx": {
+"sha": "6022f1d411abd178609786d0a9fcd10edcf014da",
+"target": "configs/weapons/w_walther.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/w_wincheaster1300.ltx": {
+"sha": "826b6ddf31649a2ad953f7b2cb1c104dccbd3310",
+"target": "configs/weapons/w_wincheaster1300.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/configs/weapons/weapons.ltx": {
+"sha": "acaeee7252c4fc8984ef1c9650fc79bbb2b944d8",
+"target": "configs/weapons/weapons.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Alternative Ballistics/gamedata/textures/ui/ui_icon_equipment.dds": {
+"sha": "118f78c117be4e79c90af8b16386a43b0b46a9e9",
+"target": "textures/ui/ui_icon_equipment.dds"
+},
+"core:#2. (Choose From This Folder Last)/Less Frequent Emissions/gamedata/scripts/xr_surge_hide.script": {
+"sha": "39db8fe80ab9c9b5837beb93b3aa009c6b792295",
+"target": "scripts/xr_surge_hide.script"
+},
+"core:#2. (Choose From This Folder Last)/Move Faster Through Water/gamedata/gamemtl.xr": {
+"sha": null,
+"target": "gamemtl.xr"
+},
+"core:#2. (Choose From This Folder Last)/No Emissions/gamedata/scripts/xr_surge_hide.script": {
+"sha": "39db8fe80ab9c9b5837beb93b3aa009c6b792295",
+"target": "scripts/xr_surge_hide.script"
+},
+"core:#2. (Choose From This Folder Last)/No Enemy Minimap Spots/gamedata/configs/ui/map_spots_relations.xml": {
+"sha": null,
+"target": "configs/ui/map_spots_relations.xml"
+},
+"core:#2. (Choose From This Folder Last)/No NPC Weapon Tossing Upon Death/gamedata/scripts/death_manager.script": {
+"sha": "d8598ca4a401367cc4daaa86075c1eba093ea6f3",
+"target": "scripts/death_manager.script"
+},
+"core:#2. (Choose From This Folder Last)/No Weapon Sway On Strafe/gamedata/anims/camera_effects/actor_move/strafe_left.anm": {
+"sha": null,
+"target": "anims/camera_effects/actor_move/strafe_left.anm"
+},
+"core:#2. (Choose From This Folder Last)/No Weapon Sway On Strafe/gamedata/anims/camera_effects/actor_move/strafe_right.anm": {
+"sha": null,
+"target": "anims/camera_effects/actor_move/strafe_right.anm"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/configs/scripts/escape/esc_prisoner_secret.ltx": {
+"sha": "918242c0a05ca897c9ba67209a613e35fb4784f4",
+"target": "configs/scripts/escape/esc_prisoner_secret.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/configs/scripts/escape/esc_quest_line.ltx": {
+"sha": "fb1a4ae04457d100f649dccc94b01ba4d57683ec",
+"target": "configs/scripts/escape/esc_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/configs/scripts/garbage/gar_digger_traitor_to_kill.ltx": {
+"sha": "bdba8c41a320421d2d2522aab7b33fe779edacd3",
+"target": "configs/scripts/garbage/gar_digger_traitor_to_kill.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/configs/scripts/garbage/gar_space_restrictor_bandit_sec_quest_line.ltx": {
+"sha": "69f513b33fd5eea31a9062b8dff6e1d026b7dca4",
+"target": "configs/scripts/garbage/gar_space_restrictor_bandit_sec_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/configs/scripts/garbage/gar_space_restrictor_digger_sec_quest_line.ltx": {
+"sha": null,
+"target": "configs/scripts/garbage/gar_space_restrictor_digger_sec_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/configs/scripts/military/mil_quest_line.ltx": {
+"sha": "e036ac19a2d3ab8c16dc8b619c0b51ff9148f813",
+"target": "configs/scripts/military/mil_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/scripts/bind_physic_object.script": {
+"sha": "30cba59e4cda7497bb7a033a2f33ca9579bf723e",
+"target": "scripts/bind_physic_object.script"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/scripts/dialogs_red_forest.script": {
+"sha": null,
+"target": "scripts/dialogs_red_forest.script"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Randomized Stashes/gamedata/scripts/treasure_manager.script": {
+"sha": "ba2a78cefb068384adef179bf01498b7a332d6c5",
+"target": "scripts/treasure_manager.script"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/configs/scripts/escape/esc_prisoner_secret.ltx": {
+"sha": "918242c0a05ca897c9ba67209a613e35fb4784f4",
+"target": "configs/scripts/escape/esc_prisoner_secret.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/configs/scripts/escape/esc_quest_line.ltx": {
+"sha": "fb1a4ae04457d100f649dccc94b01ba4d57683ec",
+"target": "configs/scripts/escape/esc_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/configs/scripts/garbage/gar_digger_traitor_to_kill.ltx": {
+"sha": "bdba8c41a320421d2d2522aab7b33fe779edacd3",
+"target": "configs/scripts/garbage/gar_digger_traitor_to_kill.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/configs/scripts/garbage/gar_space_restrictor_bandit_sec_quest_line.ltx": {
+"sha": "69f513b33fd5eea31a9062b8dff6e1d026b7dca4",
+"target": "configs/scripts/garbage/gar_space_restrictor_bandit_sec_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/configs/scripts/garbage/gar_space_restrictor_digger_sec_quest_line.ltx": {
+"sha": null,
+"target": "configs/scripts/garbage/gar_space_restrictor_digger_sec_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/configs/scripts/military/mil_quest_line.ltx": {
+"sha": "e036ac19a2d3ab8c16dc8b619c0b51ff9148f813",
+"target": "configs/scripts/military/mil_quest_line.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/scripts/bind_physic_object.script": {
+"sha": "30cba59e4cda7497bb7a033a2f33ca9579bf723e",
+"target": "scripts/bind_physic_object.script"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/scripts/dialogs_red_forest.script": {
+"sha": null,
+"target": "scripts/dialogs_red_forest.script"
+},
+"core:#2. (Choose From This Folder Last)/Prefilled Stashes/gamedata/scripts/treasure_manager.script": {
+"sha": "ba2a78cefb068384adef179bf01498b7a332d6c5",
+"target": "scripts/treasure_manager.script"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/cz/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/cz/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/eng/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/st_dialogs_agroprom.xml": {
+"sha": "7166fb2888cdd1297a1d784c56d593ff07320998",
+"target": "configs/text/eng/st_dialogs_agroprom.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/st_items_quest.xml": {
+"sha": "e1f1c3afa4a706e7702c3fa7f9308decec087790",
+"target": "configs/text/eng/st_items_quest.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/st_items_weapons.xml": {
+"sha": "aa9f1ce3a67481d37e960c5133c35fb873b175ed",
+"target": "configs/text/eng/st_items_weapons.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/st_quests_escape.xml": {
+"sha": "07ea786a1f2ff8e379f72f4b7ee5bfdc31cb0c04",
+"target": "configs/text/eng/st_quests_escape.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/st_quests_garbage.xml": {
+"sha": "d2d9df011af6e5c78b97e000553421d9bd60244b",
+"target": "configs/text/eng/st_quests_garbage.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/eng/st_quests_marsh.xml": {
+"sha": "e57ff9e5c49527f635b1c0090a5662b4ec908871",
+"target": "configs/text/eng/st_quests_marsh.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/fra/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/fra/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/ger/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/ger/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/hg/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/hg/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/ita/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/ita/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/pol/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/pol/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/rus/srp_strings.xml": {
+"sha": "942ea513f2435ea0e9df4fcc328d700958bf9914",
+"target": "configs/text/rus/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/rus/st_items_weapons.xml": {
+"sha": "18fa2a4bbeea1f59dcd5fe3dd094a7b08c620396",
+"target": "configs/text/rus/st_items_weapons.xml"
+},
+"core:#2. (Choose From This Folder Last)/Real Weapon Names/gamedata/configs/text/spa/srp_strings.xml": {
+"sha": "4be28ca5e99fdc8eca9874f68d109619a987a7bb",
+"target": "configs/text/spa/srp_strings.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reasonable Machine Gun Nest Lethality/gamedata/configs/weapons/w_mounted.ltx": {
+"sha": null,
+"target": "configs/weapons/w_mounted.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_agroprom.xml": {
+"sha": "2f2829459d183d22d79da159811d0c59e8820246",
+"target": "configs/gameplay/character_desc_agroprom.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_darkvalley.xml": {
+"sha": "d9372cd2f2f3f5154b6ae7671f2b96c3323e7622",
+"target": "configs/gameplay/character_desc_darkvalley.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_escape.xml": {
+"sha": "be5971e454658572c107caa264447f5a59bbdbb3",
+"target": "configs/gameplay/character_desc_escape.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_garbage.xml": {
+"sha": "73ae723261969d8c2fea04b91545914818bb8b53",
+"target": "configs/gameplay/character_desc_garbage.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_general.xml": {
+"sha": "a090245959bea2abf3cb2a43157d8a9fb59f442c",
+"target": "configs/gameplay/character_desc_general.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_katacomb.xml": {
+"sha": "a3d779f8b7c02e127a3e47ffd0aefdb4b84a8b34",
+"target": "configs/gameplay/character_desc_katacomb.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_limansk.xml": {
+"sha": "59ca28b5f28616fec0fd0215653876944e7024ba",
+"target": "configs/gameplay/character_desc_limansk.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_military.xml": {
+"sha": "bfebbb586cf0040b1929f47d5553433c098add48",
+"target": "configs/gameplay/character_desc_military.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_red_forest.xml": {
+"sha": "455abe8bc66b3410349bce4f4eb6a826de3afebf",
+"target": "configs/gameplay/character_desc_red_forest.xml"
+},
+"core:#2. (Choose From This Folder Last)/Reduced Grenade Spam/gamedata/configs/gameplay/character_desc_stancia_2.xml": {
+"sha": "296820d01cf6cf41adcc175b4a9271248bd22aa0",
+"target": "configs/gameplay/character_desc_stancia_2.xml"
+},
+"core:#2. (Choose From This Folder Last)/Show Only Ally Map Spots/gamedata/scripts/sim_squad_generic.script": {
+"sha": "a7eba366f52d9f4fb22bde487adb71745032ee3d",
+"target": "scripts/sim_squad_generic.script"
+},
+"core:#2. (Choose From This Folder Last)/Sleeping Bag + No Intro Movies/gamedata/configs/misc/items.ltx": {
+"sha": null,
+"target": "configs/misc/items.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Sleeping Bag + No Intro Movies/gamedata/configs/ui/ui_movies.xml": {
+"sha": "7143ee61d99567dd8af133f51e398ced41a5c936",
+"target": "configs/ui/ui_movies.xml"
+},
+"core:#2. (Choose From This Folder Last)/Sleeping Bag + No Intro Movies/gamedata/configs/ui/ui_sleep.xml": {
+"sha": null,
+"target": "configs/ui/ui_sleep.xml"
+},
+"core:#2. (Choose From This Folder Last)/Sleeping Bag + No Intro Movies/gamedata/scripts/atmsleep.script": {
+"sha": null,
+"target": "scripts/atmsleep.script"
+},
+"core:#2. (Choose From This Folder Last)/Sleeping Bag + No Intro Movies/gamedata/scripts/bind_stalker.script": {
+"sha": "bdd2215abde727b8b9cf771b9a965629bafde1b6",
+"target": "scripts/bind_stalker.script"
+},
+"core:#2. (Choose From This Folder Last)/Sleeping Bag + No Intro Movies/gamedata/textures/ui/atmsleep.dds": {
+"sha": null,
+"target": "textures/ui/atmsleep.dds"
+},
+"core:#2. (Choose From This Folder Last)/Smaller Crosshair/gamedata/configs/system.ltx": {
+"sha": "ad57edcfad5322f93c10ee7689213a78a1a6f30b",
+"target": "configs/system.ltx"
+},
+"core:#2. (Choose From This Folder Last)/Transparent Inventory + Smaller Inventory Grids/gamedata/configs/ui/actor_menu.xml": {
+"sha": "6fbf857f0531e835cc4afaa731681435624bd96c",
+"target": "configs/ui/actor_menu.xml"
+},
+"core:#2. (Choose From This Folder Last)/Transparent Inventory + Smaller Inventory Grids/gamedata/configs/ui/actor_menu_16.xml": {
+"sha": "b8288262349358bfe85a31d5aaca002c7e31ef55",
+"target": "configs/ui/actor_menu_16.xml"
+},
+"core:#2. (Choose From This Folder Last)/Transparent Inventory + Smaller Inventory Grids/gamedata/configs/ui/textures_descr/ui_ingame2_common.xml": {
+"sha": "498d6f87a54b137c2855281387899c9b483061ae",
+"target": "configs/ui/textures_descr/ui_ingame2_common.xml"
+},
+"core:#2. (Choose From This Folder Last)/Transparent Inventory + Smaller Inventory Grids/gamedata/textures/ui/ui_ingame2_back_add3_w.dds": {
+"sha": null,
+"target": "textures/ui/ui_ingame2_back_add3_w.dds"
+},
+"core:#2. (Choose From This Folder Last)/Transparent Inventory + Smaller Inventory Grids/gamedata/textures/ui/ui_ingame2_common.dds": {
+"sha": "62e846c7bf9a2db2cb1f0638f851a916601d2343",
+"target": "textures/ui/ui_ingame2_common.dds"
+},
+"core:#2. (Choose From This Folder Last)/Transparent Inventory + Smaller Inventory Grids/gamedata/textures/ui/ui_inventory2.dds": {
+"sha": null,
+"target": "textures/ui/ui_inventory2.dds"
+},
+"core:#2. (Choose From This Folder Last)/User Configuration Patch/gamedata/configs/user_settings.ltx": {
+"sha": null,
+"target": "configs/user_settings.ltx"
+},
+"core:#2. (Choose From This Folder Last)/User Configuration Patch/gamedata/scripts/_s.script": {
+"sha": null,
+"target": "scripts/_s.script"
+}
+}

@@ -19,17 +19,13 @@
 
 Feasible Stealth, Move Faster Through Water, No Enemy Map Spots, No Enemy Minimap Spots, No Intro Movies, No NPC Weapon Tossing Upon Death, No Weapon Sway On Strafe, Show Only Ally Map Spots, Smaller Inventory Grids, Transparent Inventory + Smaller Inventory Grids, User Configuration Patch, Smaller Player Icon (файлы `map_spots*.xml` в ядре без изменений), Improved LuaJIT Library и SweetFX (вне gamedata).
 
-## Перекрываются аддоном (опция тихо не действует)
+## Аддон и опции
 
-Аддон ставится последним и заменяет файлы целиком. Крэша нет, но эффект опции в этих файлах пропадает:
+Аддон совместим только с ядром, не с опциями: опции ставятся поверх ядра, аддон поверх всего. Файлы, которые заменяет аддон (оружие и `actor.ltx` для Alternative Ballistics, Restored Pistol Ironsights Aiming, Reasonable Machine Gun Nest Lethality; `character_desc_*` для Reduced Grenade Spam; `system.ltx` для Smaller Crosshair; русский `st_items_weapons.xml` для Real Weapon Names), опция не меняет: эффект пропадает, но ничего не ломается. Это принято, отдельных версий опций под аддон не делаем.
 
-- Alternative Ballistics: 65 файлов (оружие, апгрейды, `actor.ltx`, `ui_icon_equipment.dds`) — оружие и параметры из аддона.
-- Restored Pistol Ironsights Aiming: 10 файлов оружия. Reasonable Machine Gun Nest Lethality: `w_mounted.ltx`.
-- Real Weapon Names: `text/rus/st_items_weapons.xml` (в остальных языках работает).
-- Reduced Grenade Spam: `character_desc_{darkvalley,escape,agroprom,military,garbage}.xml`.
-- Smaller Crosshair: `configs/system.ltx` (в аддоне system.ltx с include'ами Freeplay).
+## Поддержка в актуальном состоянии
 
-Слияние правок опции в файлы аддона технически возможно (Reduced Grenade Spam сливается чисто; оружие даёт конфликты), но класть слитый файл в папку опции нельзя: он ссылается на предметы аддона, а опция может ставиться без него. Решение, если нужно: «Optional» внутри самого аддона (отдельные папки совместимости). Ждёт решения.
+Опции — полные копии файлов, поэтому любая правка файла ядра, который есть в опции, будет затёрта при её установке. `tools/check_optional.py` помнит, под какую версию файла ядра собрана каждая опция (`tools/optional_manifest.json`), и показывает опции, у которых файл ядра изменился (DRIFT): их надо слить заново (`git merge-file`: база = файл как был, ours = файл ядра сейчас, theirs = файл опции) и принять командой `--update`. Запускать перед сборкой.
 
 ## Замечание
 
