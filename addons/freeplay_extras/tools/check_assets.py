@@ -180,6 +180,18 @@ def main():
         rel = norm(rel)
         return rel in addon or rel in core or rel in base
 
+    # textures named inside the addon's particles.xr: every sprite chunk stores two zero-terminated strings in a row,
+    # the shader ("particles\\blend", "particles\\alpha_add" ...) and then the texture. A missing texture is only
+    # "Can't find texture" in the log at level load, so it is easy to overlook.
+    pxr = os.path.join(ADDON_GD, "particles.xr")
+    particle_tex = set()
+    if os.path.isfile(pxr):
+        import re
+        for m in re.finditer(rb"particles\\[A-Za-z0-9_]+\x00([\x20-\x7e]+)\x00", open(pxr, "rb").read()):
+            for t in norm(m.group(1).decode("latin1")).split(","):      # distortion sprites carry two textures: "a,b"
+                if len(t) >= 4 and not re.search(r"\.(tga|bmp)$", t):   # ("#", .tga/.bmp: editor leftovers, the base game has them too)
+                    particle_tex.add(t)
+
     refs = {}   # (kind, target) -> set(sources)
     def add(kind, target, src):
         refs.setdefault((kind, norm(target)), set()).add(src)
@@ -190,6 +202,9 @@ def main():
         if rel.startswith("configs/") and rel.endswith(".ltx"):
             for s in parse_ltx(full):
                 all_secs.setdefault(s["name"], s)
+
+    for t in sorted(particle_tex):
+        add("particle-texture", "textures/" + t + ".dds", "addon:particles.xr")
 
     for rel, full in addon.items():
         src = "addon:" + rel
