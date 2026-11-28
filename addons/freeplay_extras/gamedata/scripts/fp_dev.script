@@ -69,6 +69,10 @@ end
 function on_menu_key(menu, dik)
 	if dik == DIK_keys.DIK_F1 then
 		open_spawner(menu)
+	elseif dik == DIK_keys.DIK_F3 then
+		fp_boot.mark()
+	elseif dik == DIK_keys.DIK_F4 then
+		fp_boot.report("menu")
 	elseif dik == DIK_keys.DIK_F2 then
 		if level.present() and db.actor and db.actor:alive() then
 			get_console():execute("main_menu off")
