@@ -1,208 +1,218 @@
-[wpn_walther]:weapon_probability,default_weapon_params,wpn_walther_sounds
-GroupControlSection			= spawn_group
-$spawn					= "weapons\walther"
-$npc					= on
-$prefetch				= 8
-scheduled				= off
-cform					= skeleton
-class					= WP_PM
+[wpn_walther]:identity_immunities,weapon_probability,default_weapon_params
+GroupControlSection		= spawn_group
+discovery_dependency 		=
+$spawn                  	= "weapons\walther" ; option for Level Editor
+$npc			 	= on		    ; option for Level Editor
+$prefetch 			= 8
+scheduled         		= off               ; option for ALife Simulator
+cform             		= skeleton
+class                   	= WP_PM
+min_radius              	= 0
+max_radius              	= 50
+description			= st_wpn_walther_descr
 
-scopes 					= none
-parent_section  			= wpn_walther
+ef_weapon_type			= 5
 
-ef_main_weapon_type			= 0
-ef_weapon_type				= 5
+;---DOF-------------------------------------------------------------------------
+zoom_dof			= -1000, 1.0, 1000 
+reload_dof			= 0.0, 0.5, 5, 2.5
+;-------------------------------------------------------------------------------
 
-
-
-upgr_icon_x				= 1300
-upgr_icon_y				= 900
-upgr_icon_width				= 150
-upgr_icon_height 			= 100
-
-kill_msg_x				= 168
-kill_msg_y				= 178
-kill_msg_width				= 27
-kill_msg_height				= 23
-
-cost					= 1200
-weapon_class				= 
-inv_weight				= 0.69
-hud					= wpn_walther_hud
-visual					= dynamics\weapons\wpn_walter99\wpn_walter99.ogf
-
-
-ph_mass					= 1
-
-ammo_class				= ammo_9x19_fmj, ammo_9x19_pbp
-
-startup_ammo				= 90
-ammo_elapsed				= 16
-ammo_current				= 96
-ammo_limit				= 112
-ammo_mag_size				= 16
-
-fire_modes				= 1
-
-grenade_class				= ammo_vog-25
-
-launch_speed				= 0
-hand_dependence				= 1
-single_handed				= 1
-
-hit_power 				= 0.41
-;hit_impulse	 		 	= 10
-hit_type 				= fire_wound
-fire_distance 				= 1000
-bullet_speed		 		= 360
-rpm 					= 200
-rpm_empty_click 	 		= 120
-
-use_aim_bullet				= false
-time_to_aim				= 3.0
-
-misfire_probability			= 0.005
-misfire_start_condition			= 0.6
-misfire_end_condition			= 0.1
-misfire_start_prob	 		= 0.006
-misfire_end_prob	 		= 0.06
-condition_shot_dec			= 0.0005
-condition_queue_shot_dec		= 0.0005
-
-zoom_dof				= 0.5, 1.0, 180
-reload_dof				= 0, 0.5, 5, 1.7
-
-fire_dispersion_base			= 0.24
-fire_dispersion_condition_factor	= 2.5
-control_inertion_factor			= 1.0
-crosshair_inertion 			= 2.40
-
-cam_return				= 0
-cam_relax_speed				= 0;8
-cam_relax_speed_ai			= 360
-cam_dispersion				= 0;1.0
-cam_dispersion_inc			= 0.75
-cam_dispersion_frac			= 1.0
-cam_max_angle				= 5.0
-cam_max_angle_horz			= 5.0
-cam_step_angle_horz			= 0.5
-
-zoom_cam_relax_speed			= 10
-zoom_cam_relax_speed_ai			= 120.75
-zoom_cam_dispersion			= 2.3
-zoom_cam_dispersion_inc			= 0.75
-zoom_cam_dispersion_frac		= 0.7
-zoom_cam_max_angle			= 5.0
-zoom_cam_max_angle_horz			= 10.0
-zoom_cam_step_angle_horz		= 1.5
-
-PDM_disp_base 				= 1.0
-PDM_disp_vel_factor 			= 1.1
-PDM_disp_accel_factor 			= 1.1
-PDM_disp_crouch	 			= 1.0
-PDM_disp_crouch_no_acc 			= 1.0
-
-min_radius				= 0
-max_radius				= 35
-
-holder_range_modifier			= 1.00
-holder_fov_modifier			= 1.00
-
-slot					= 1
-animation_slot				= 1
-
-position                		= -0.021, -0.085,0
-orientation             		= 0,0,0
-
-fire_point				= 0,0.133,0.161
-fire_point2				= 0,0.133,0.161
-
-flame_particles		 		= weapons\generic_weapon03
-smoke_particles        			=; amik\weapons\smoke_particles\smoke_particles_00
-silencer_smoke_particles 		= amik\weapons\smoke_particles\silencer_smoke_particles_02
-
-shell_point		 		= 0,0.133,0.047
-shell_dir		 		= 0,0,0.4
-shell_particles	 			= weapons\9x19
-
-light_disabled				= false
-light_color		 		= 0.6, 0.5, 0.3
-light_range		 		= 3.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 		= 0.2
-
-scope_status				= 0
-silencer_status				= 2
-grenade_launcher_status			= 0
-
-zoom_enabled				= true
-zoom_rotate_time			= 0.15
-scope_zoom_factor			= 73.3
-
-scope_x					= 47
-scope_y					= 0
-
-grenade_launcher_name			= wpn_addon_grenade_launcher
-grenade_launcher_x			= 126
-grenade_launcher_y			= 24
-
-silencer_name				= wpn_addon_silencer
-silencer_x                  		= 59
-silencer_y                  		= -14
-
-silencer_hit_power 			= 0.39
-;silencer_hit_impulse	 		= 10
-silencer_fire_distance 			= 500
-silencer_bullet_speed	 		= 290
-
-silencer_light_color				= 0.6, 0.5, 0.3
-silencer_light_range				= 0.01
-silencer_light_var_color			= 0.05
-silencer_light_var_range			= 0.5
-silencer_light_time 				= 0.2
-description					= st_wpn_walther_descr
 upgrades                = up_gr_ab_walther, up_gr_cd_walther, up_gr_e_walther, up_gr_f_walther, up_gr_g_walther, up_gr_h_walther
 installed_upgrades      =
 upgrade_scheme          = upgrade_scheme_u10a
-inv_name				= st_wpn_walther
+
+;--- scope weapons -------------------------------------------------------------
+holder_range_modifier	= 1.0 ; во сколько раз увеличивается eye_range
+holder_fov_modifier	= 1.0 ; во сколько раз увеличивается eye_fov
+;-------------------------------------------------------------------------------
+
+cost				= 1200
+
+ammo_limit		 	= 120
+ammo_current		 	= 96
+ammo_elapsed		 	= 16
+
+ammo_mag_size		 	= 16
+ammo_class		 	= ammo_9x19_fmj, ammo_9x19_pbp
+
+hand_dependence		 	= 1
+single_handed			= 1
+
+slot 			 	= 1
+animation_slot			= 1 ; type of the animation that will be used
+default_to_ruck			= false
+sprint_allowed			= true
+control_inertion_factor	= 1
+
+inv_name			= st_wpn_walther
 inv_name_short			= st_wpn_walther
+inv_weight			= 0.69
+
 inv_grid_width			= 1
 inv_grid_height			= 1
-inv_grid_x				= 19
-inv_grid_y				= 5
+inv_grid_x			= 19
+inv_grid_y			= 5
+
+kill_msg_x			= 168
+kill_msg_y			= 178
+kill_msg_width			= 27
+kill_msg_height			= 23
+
+;-------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base	= 0.4 ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+
+;отдача
+cam_relax_speed         = 8   ;скорость возврата в исходное положение
+cam_relax_speed_ai      = 360
+cam_dispersion          = 0.5 ;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc	= 0.5 ;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac	= 1.0 ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle		= 5.0 ;максимальный угол отдачи
+cam_max_angle_horz	= 5.0 ;(degree) maximum shot horizontal degree
+cam_step_angle_horz	= 0.5 ;(degree) size of step camera moved in horizontal position while shooting
+
+fire_dispersion_condition_factor = 5	  ;увеличение дисперсии в процентах при максимальном износе
+misfire_probability 		 = 0.002  ;вероятность осечки при максимальном износе
+condition_shot_dec 	         = 0.0005 ;увеличение износа при каждом выстреле
+
+;-------------------------------------------------------------------------------
+; ttc
+hit_power           		= 0.5, 0.5, 0.5, 0.5
+hit_impulse	 		= 75
+hit_type 			= fire_wound
+
+hit_probability_gd_novice	= 0.80
+hit_probability_gd_stalker	= 0.80
+hit_probability_gd_veteran	= 0.80
+hit_probability_gd_master	= 0.80
+
+PDM_disp_base 			= 1.0
+PDM_disp_vel_factor 		= 0.8
+PDM_disp_accel_factor 		= 0.8
+PDM_disp_crouch	 		= 1.0
+PDM_disp_crouch_no_acc 		= 1.0
+
+use_aim_bullet			= true ;Поддерживается ли первая суппер пуля
+time_to_aim			= 1.0
+
+fire_distance           	= 50
+bullet_speed		 	= 200
+rpm                     	= 300
+rpm_empty_click 	 	= 300
+; end ttc
+
+silencer_hit_power      	= 0.55
+silencer_hit_impulse	 	= 105
+silencer_fire_distance  	= 100
+silencer_bullet_speed		= 280
+
+;-------------------------------------------------------------------------------
+hud                     	= wpn_walther_hud
+visual                  	= dynamics\weapons\wpn_walter99\wpn_walter99.ogf
+
+position                	= -0.021, -0.085, 0.0
+orientation             	= 0, 0, 0
+
+fire_point              	= 0.0, 0.133, 0.161
+
+;--STRAP PARAMETERS-----------------------------------------------------------------
+;strap_position         	= -0.1,-0.45,0.2 ; position (offset) and orientation of the weapon when it is strapped
+;strap_orientation      	= 1.57,0,0	 ; (3rd person view)
+;strap_bone0			= bip01_spine2
+;strap_bone1			= bip01_spine1
+
+flame_particles		 	= weapons\generic_weapon03
+smoke_particles        		= amik\weapons\smoke_particles\smoke_particles_00
+
+shell_point		 	= 0.0, 0.133, 0.047
+shell_dir		 	= 0.0, 0.0, 0.4
+shell_particles	 		= weapons\9x19
+
+;-------------------------------------------------------------------------------
+;startup_ammo           	= 90
+
+light_color		 	= 0.6,0.5,0.3
+light_range		 	= 3.0
+light_var_color		 	= 0.05
+light_var_range		 	= 0.5
+light_time 		 	= 0.2
+
+ph_mass			 	= 1
+;cost			 	= 350
+
+;addons
+scope_status			= 0
+silencer_status			= 2
+grenade_launcher_status		= 0
+
+zoom_enabled			= true
+zoom_rotate_time		= 0.25
+scope_zoom_factor	    	= 55
+
+;звуки
+snd_draw				= weapons\walther\walther_draw
+snd_holster				= weapons\pistol_holster
+snd_shoot				= weapons\walther\walther_shoot
+snd_shoot1				= weapons\walther\walther_shoot1 
+snd_empty				= weapons\walther\walther_empty
+snd_reload				= weapons\walther\walther_reload
+snd_close				= weapons\walther\walther_close
+snd_silncer_shot			= weapons\walther\walther_shot_sil
+snd_bore				= $no_sound
+snd_bore1				= $no_sound
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; silencer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+silencer_name  			= wpn_addon_silencer ; section name for the attachable silencer
+silencer_x 			= 39		     ; offset in inventory icon
+silencer_y 			= -14
+
+;params when silencer is attached
+;similar to corresponding params without prefix silencer_
+
+silencer_smoke_particles 	= amik\weapons\smoke_particles\silencer_smoke_particles_02
+
+silencer_light_color		= 0.6,0.5,0.3
+silencer_light_range		= 0.01
+silencer_light_var_color	= 0.05
+silencer_light_var_range	= 0.5
+silencer_light_time 		= 0.2
 
 [wpn_walther_hud]:hud_base
 zoom_hide_crosshair			= true
 item_visual				= dynamics\weapons\wpn_walter99\wpn_walter99_hud.ogf
-attach_place_idx				= 0
+attach_place_idx			= 0
 
 hands_position				= -0.031,-0.17,0
-hands_orientation				= -0.5,1.,1.15
+hands_orientation			= -0.5,1.,1.15
 
 hands_position_16x9			= -0.031,-0.17,0
 hands_orientation_16x9			= -0.5,1.,1.15
 
 item_position				= 0.000746,-0.000321,0.003479
-item_orientation				= 1.239378,-0.134046,-2.052052
+item_orientation			= 1.239378,-0.134046,-2.052052
 
 aim_hud_offset_pos 			= -0.0963,0.05305,-0.1
-aim_hud_offset_rot 				= 0.00385,0.01105,-0.033
+aim_hud_offset_rot 			= 0.00385,0.01105,-0.033
 
-aim_hud_offset_pos_16x9 			= -0.0963,0.05305,-0.1
-aim_hud_offset_rot_16x9 			= 0.00385,0.01105,-0.033
+aim_hud_offset_pos_16x9 		= -0.0963,0.05305,-0.1
+aim_hud_offset_rot_16x9 		= 0.00385,0.01105,-0.033
 
 shell_point				= 0,0,0
-shell_bone              			= gilza
+shell_bone              		= gilza
 
 fire_point				= 0,0,0
-fire_bone               				= muzzle
+fire_bone               		= muzzle
 
 anm_show				= p99_draw
 anm_show_empty				= p99_draw, opened
-anm_hide            				= p99_holster
+anm_hide            			= p99_holster
 anm_hide_empty				= p99_holster, opened
-anm_idle            				= p99_idle
+anm_idle            			= p99_idle
 anm_idle_empty      			= p99_idle, opened
 anm_shots				= p99_shoot, shoot
 anm_shot_l				= p99_shoot, shoot_last
@@ -224,13 +234,12 @@ gl_hud_offset_rot			= 0,0,0
 
 lean_hud_offset_pos			= 0,0,0
 lean_hud_offset_rot			= 0,0,0
-;-----------------------------------------------------------------------------
-; Уникальные
-;-----------------------------------------------------------------------------
+
+
 
 [wpn_walther_up2]:wpn_walther
-$spawn                  		= "weapons\walther_up2"	
-upgrades                = up_gr_ab_walther, up_gr_cd_walther, up_gr_e_walther, up_gr_f_walther, up_gr_g_walther, up_gr_h_walther
-installed_upgrades      = up_a_walther, up_c_walther, up_ac_walther, up_e_walther, up_f_walther, up_h_walther
-upgrade_scheme          = upgrade_scheme_u10a
+$spawn                  = "weapons\walther_up2" ; option for Level Editor
 
+upgrades           = up_gr_ab_walther, up_gr_cd_walther, up_gr_e_walther, up_gr_f_walther, up_gr_g_walther, up_gr_h_walther
+installed_upgrades = up_a_walther, up_c_walther, up_ac_walther, up_e_walther, up_f_walther, up_h_walther
+upgrade_scheme     = upgrade_scheme_u10a

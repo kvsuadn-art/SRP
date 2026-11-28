@@ -162,8 +162,8 @@
    1
   ],
   "to": [
-   3,
-   37
+   10,
+   24
   ],
   "sections": [
    "mutant_controller_hand"
@@ -179,8 +179,8 @@
    1
   ],
   "to": [
-   4,
-   37
+   8,
+   26
   ],
   "sections": [
    "mutant_pseudogigant_nail"
@@ -196,8 +196,8 @@
    1
   ],
   "to": [
-   5,
-   37
+   8,
+   24
   ],
   "sections": [
    "document",

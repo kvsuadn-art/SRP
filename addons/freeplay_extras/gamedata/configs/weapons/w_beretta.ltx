@@ -1,169 +1,181 @@
-[wpn_beretta]:weapon_probability,default_weapon_params,wpn_beretta_sounds
-GroupControlSection			= spawn_group
-$spawn					= "weapons\beretta"
-$npc					= on
-$prefetch				= 8
-scheduled				= off
-cform					= skeleton
-class					= WP_PM
+[wpn_beretta]:identity_immunities,weapon_probability,default_weapon_params
+GroupControlSection		= spawn_group
+discovery_dependency 		=
+$spawn                  	= "weapons\beretta" ; option for Level Editor
+$npc			 	= on		    ; option for Level Editor
+$prefetch 			= 8
+scheduled         		= off               ; option for ALife Simulator
+cform             		= skeleton
+class                   	= WP_PM
+min_radius              	= 0
+max_radius              	= 50
+description			= st_wpn_beretta_descr
 
-scopes 					= none
-parent_section  			= wpn_beretta
+ef_weapon_type			= 5
 
-ef_main_weapon_type			= 0
-ef_weapon_type				= 5
+;---DOF-------------------------------------------------------------------------
+zoom_dof			= -1000, 1.0, 1000
+reload_dof		        = 0.0, 0.5, 5, 2.5
 
-
-
-upgr_icon_x				= 1300
-upgr_icon_y				= 700
-upgr_icon_width				= 150
-upgr_icon_height 			= 100
-
-kill_msg_x				= 200
-kill_msg_y				= 153
-kill_msg_width				= 37
-kill_msg_height				= 24
-
-cost					= 750
-weapon_class				= 
-inv_weight				= 0.95
-hud 					= wpn_beretta_hud
-visual					= dynamics\weapons\wpn_beretta92fs\wpn_beretta92fs.ogf
-
-
-ph_mass					= 1
-
-ammo_class				= ammo_9x19_fmj, ammo_9x19_pbp
-
-startup_ammo				= 90
-ammo_current				= 90
-ammo_elapsed		 		= 15
-ammo_limit				= 105
-ammo_mag_size				= 15
-
-fire_modes				= 1
-
-grenade_class				= 
-
-launch_speed				= 0
-hand_dependence				= 1
-single_handed				= 1
-
-hit_power 				= 0.42
-;hit_impulse				= 10
-hit_type 				= fire_wound
-fire_distance 				= 1000
-bullet_speed				= 380
-rpm 					= 200
-rpm_empty_click 	 		= 120
-
-use_aim_bullet				= false
-time_to_aim				= 1.0
-
-misfire_probability			= 0.005
-misfire_start_condition			= 0.6
-misfire_end_condition			= 0.1
-misfire_start_prob	 		= 0.0085
-misfire_end_prob			= 0.085
-condition_shot_dec			= 0.0005
-condition_queue_shot_dec		= 0.00055
-
-zoom_dof				= -1000, 1.0, 1000
-reload_dof				= 0, 0.5, 5, 1.7
-
-fire_dispersion_base			= 0.21
-fire_dispersion_condition_factor	= 2.5
-control_inertion_factor			= 1.0
-crosshair_inertion 			= 3.5
-
-cam_return				= 0
-cam_relax_speed				= 0;8
-cam_relax_speed_ai			= 360
-cam_dispersion				= 0;1.0
-cam_dispersion_inc			= 0.9
-cam_dispersion_frac			= 1.0
-cam_max_angle				= 5.0
-cam_max_angle_horz			= 5.0
-cam_step_angle_horz			= 0.6
-
-zoom_cam_relax_speed			= 10
-zoom_cam_relax_speed_ai			= 120.75
-zoom_cam_dispersion			= 1.5
-zoom_cam_dispersion_inc			= 0.75
-zoom_cam_dispersion_frac		= 0.7
-zoom_cam_max_angle			= 5.0
-zoom_cam_max_angle_horz			= 10.0
-zoom_cam_step_angle_horz		= 1.5
-
-PDM_disp_base 				= 1.0
-PDM_disp_vel_factor 			= 1.1
-PDM_disp_accel_factor 			= 1.1
-PDM_disp_crouch	 			= 1.0
-PDM_disp_crouch_no_acc 			= 1.0
-
-min_radius				= 0
-max_radius				= 35
-
-holder_range_modifier			= 1.00
-holder_fov_modifier			= 1.00
-
-slot					= 1
-animation_slot				= 1
-
-position				= -0.021, -0.085, 0
-orientation 				= 0, 0, 0
-
-fire_point				= 0, 0.133, 0.161
-fire_point2				= 0, 0.133, 0.161
-
-flame_particles		 		= weapons\generic_weapon03
-smoke_particles        			=; amik\weapons\smoke_particles\smoke_particles_00
-silencer_smoke_particles 		= amik\weapons\smoke_particles\silencer_smoke_particles_02
-
-shell_point		 		= 0, 0.133, 0.047
-shell_dir		 		= 0, 0, 0.4
-shell_particles	 			= weapons\9x19
-
-light_disabled				= false
-light_color		 		= 0.6, 0.5, 0.3
-light_range		 		= 3.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 		= 0.2
-
-scope_status				= 0
-silencer_status				= 2
-grenade_launcher_status			= 0
-
-zoom_enabled				= true
-zoom_rotate_time			= 0.15
-scope_zoom_factor			= 73.3
-
-silencer_name				= wpn_addon_silencer
-silencer_x                  		= 70
-silencer_y                  		= -17
-
-silencer_hit_power 			= 0.41
-;silencer_hit_impulse	 		= 10
-silencer_fire_distance 			= 500
-silencer_bullet_speed	 		= 290
-
-silencer_light_color			= 0.6, 0.5, 0.3
-silencer_light_range			= 0.01
-silencer_light_var_color		= 0.05
-silencer_light_var_range		= 0.5
-silencer_light_time 			= 0.2
-description					= st_wpn_beretta_descr
 upgrades                = up_gr_ab_beretta, up_gr_cd_beretta, up_gr_e_beretta, up_gr_f_beretta, up_gr_g_beretta, up_gr_h_beretta
 installed_upgrades      =
 upgrade_scheme          = upgrade_scheme_u10a
-inv_name				= st_wpn_beretta
+
+;--- scope weapons -------------------------------------------------------------
+holder_range_modifier	= 1.0 ; во сколько раз увеличивается eye_range
+holder_fov_modifier	= 1.0 ; во сколько раз увеличивается eye_fov
+;-------------------------------------------------------------------------------
+
+cost				= 900
+
+ammo_limit		 	= 120
+ammo_current		 	= 96
+ammo_elapsed		 	= 15
+
+ammo_mag_size		 	= 15
+ammo_class		 	= ammo_9x19_fmj, ammo_9x19_pbp
+
+hand_dependence		 	= 1
+single_handed			= 1
+
+slot 			 	= 1
+animation_slot			= 1 ; type of the animation that will be used
+default_to_ruck			= false
+sprint_allowed			= true
+control_inertion_factor	= 1
+
+inv_name			= st_wpn_beretta
 inv_name_short			= st_wpn_beretta
+inv_weight			= 1.0
+
 inv_grid_width			= 2
 inv_grid_height			= 1
-inv_grid_x				= 12
-inv_grid_y				= 8
+inv_grid_x			= 12
+inv_grid_y			= 8
+
+kill_msg_x			= 200
+kill_msg_y			= 153
+kill_msg_width			= 37
+kill_msg_height			= 24
+
+;-------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base	= 0.4 ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+
+;отдача
+cam_relax_speed         = 8   ;скорость возврата в исходное положение
+cam_relax_speed_ai      = 360
+cam_dispersion          = 0.6 ;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc	= 0.6 ;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac	= 1.0 ;ствол будет подыматься на cam_dispersion*cam_dispersion_frac +- cam_dispersion*(1-cam_dispersion_frac)
+cam_max_angle		= 5.0 ;максимальный угол отдачи
+cam_max_angle_horz	= 5.0 ;(degree) maximum shot horizontal degree
+cam_step_angle_horz	= 0.6 ;(degree) size of step camera moved in horizontal position while shooting
+
+fire_dispersion_condition_factor = 5	  ;увеличение дисперсии в процентах при максимальном износе
+misfire_probability 		 = 0.005  ;вероятность осечки при максимальном износе
+condition_shot_dec 		 = 0.0005 ;увеличение износа при каждом выстреле
+
+;-------------------------------------------------------------------------------
+; ttc
+hit_power           		= 0.5, 0.5, 0.5, 0.5
+hit_impulse	 		= 75
+hit_type 		        = fire_wound
+
+hit_probability_gd_novice	= 0.80
+hit_probability_gd_stalker	= 0.80
+hit_probability_gd_veteran	= 0.80
+hit_probability_gd_master	= 0.80
+
+PDM_disp_base 			= 1.0
+PDM_disp_vel_factor 		= 0.3
+PDM_disp_accel_factor 		= 0.3
+PDM_disp_crouch	 		= 1.0
+PDM_disp_crouch_no_acc 		= 1.0
+
+use_aim_bullet			= true ;Поддерживается ли первая суппер пуля
+time_to_aim			= 1.0
+
+fire_distance           	= 50
+bullet_speed		 	= 150
+rpm                     	= 270
+rpm_empty_click 	 	= 200
+; end ttc
+
+silencer_hit_power      	= 0.52
+silencer_hit_impulse	 	= 105
+silencer_fire_distance  	= 100
+silencer_bullet_speed		= 240
+
+hud                     	= wpn_beretta_hud
+visual                  	= dynamics\weapons\wpn_beretta92fs\wpn_beretta92fs.ogf
+
+position                	= -0.021, -0.085, 0.0
+orientation             	= 0, 0, 0
+
+fire_point              	= 0.0, 0.133, 0.161
+
+;--STRAP PARAMETERS-----------------------------------------------------------------
+;strap_position         	= -0.1,-0.45,0.2 ; position (offset) and orientation of the weapon when it is strapped
+;strap_orientation      	= 1.57,0,0	 ; (3rd person view)
+;strap_bone0			= bip01_spine2
+;strap_bone1		        = bip01_spine1
+
+
+flame_particles		 	= weapons\generic_weapon03
+smoke_particles        		= amik\weapons\smoke_particles\smoke_particles_00
+
+shell_point		 	= 0.0, 0.133, 0.047
+shell_dir		 	= 0.0, 0.0, 0.4
+shell_particles	 		= weapons\9x19
+
+;-------------------------------------------------------------------------------
+;startup_ammo           	= 90
+
+light_color		 	= 0.6,0.5,0.3
+light_range		 	= 3.0
+light_var_color		 	= 0.05
+light_var_range		 	= 0.5
+light_time 		 	= 0.2
+
+ph_mass			 	= 1
+
+;addons
+scope_status			= 0
+silencer_status			= 0
+grenade_launcher_status	= 0
+
+zoom_enabled				= true
+zoom_rotate_time			= 0.25
+scope_zoom_factor	    		= 55
+
+;звуки
+snd_draw					= weapons\beretta\beretta_draw
+snd_holster					= weapons\pistol_holster
+snd_shoot					= weapons\beretta\beretta_shoot
+snd_empty					= weapons\beretta\beretta_empty
+snd_reload					= weapons\beretta\beretta_reload
+snd_close					= weapons\beretta\beretta_close
+snd_silncer_shot				= weapons\beretta\beretta_shot_sil
+snd_close					= weapons\generic_close
+snd_bore					= $no_sound
+snd_bore1					= $no_sound
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; silencer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+silencer_name  				= wpn_addon_silencer ; section name for the attachable silencer
+silencer_x 				= 65		     ; offset in inventory icon
+silencer_y 				= -17
+
+silencer_smoke_particles 		= amik\weapons\smoke_particles\silencer_smoke_particles_02
+
+silencer_light_color		= 0.6,0.5,0.3
+silencer_light_range		= 0.01
+silencer_light_var_color	= 0.05
+silencer_light_var_range	= 0.5
+silencer_light_time 		= 0.2
 
 [wpn_beretta_hud]:hud_base
 zoom_hide_crosshair			= true
@@ -217,36 +229,15 @@ gl_hud_offset_rot			= 0,0,0
 
 lean_hud_offset_pos			= 0,0,0
 lean_hud_offset_rot			= 0,0,0
-;-----------------------------------------------------------------------------
-; курки
-;-----------------------------------------------------------------------------
 
-[wpn_beretta_sk1]:wpn_beretta
-hud					= wpn_beretta_sk1_hud
-visual 					= dynamics\weapons\wpn_beretta92fs\wpn_beretta92fs_sk1.ogf
-
-scopes 					= none
-parent_section  			= wpn_beretta_sk1
-
-inv_grid_x				= 4
-inv_grid_y				= 27
-
-upgr_icon_x				= 1150
-upgr_icon_y				= 800
-
-silencer_x                  		= 71
-silencer_y                  		= -17
-
-
-[wpn_beretta_minigame]:wpn_beretta_sk1
-ammo_limit      			= 100
-;ammo_mag_size   			= 10
-ammo_class      			= ammo_minigame
-fire_modes      			= 1
-$spawn          			= "weapons\wpn_beretta_minigame"
-cost            			= 0
-quest_item 				= true
-upgrades                = up_gr_ab_beretta, up_gr_cd_beretta, up_gr_e_beretta, up_gr_f_beretta, up_gr_g_beretta, up_gr_h_beretta
-installed_upgrades      = up_b_beretta,up_d_beretta,up_bd_beretta
-upgrade_scheme          = upgrade_scheme_u10a
-
+[wpn_beretta_minigame]:wpn_beretta ;new weapon for minigame "Shooting"
+ammo_limit      = 100
+;ammo_mag_size  = 10
+ammo_class      = ammo_minigame
+fire_modes      = 1
+$spawn          = "weapons\wpn_beretta_minigame"
+cost            = 0
+quest_item 	= true
+upgrades           = up_gr_ab_beretta, up_gr_cd_beretta, up_gr_e_beretta, up_gr_f_beretta, up_gr_g_beretta, up_gr_h_beretta
+installed_upgrades = up_b_beretta,up_d_beretta,up_bd_beretta
+upgrade_scheme     = upgrade_scheme_u10a

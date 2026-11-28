@@ -19,7 +19,7 @@ WEAPONS = {
     "wpn_ak74u_up": None,          # inherits core wpn_ak74u / wpn_ak74u_hud (less duplication)
 }
 # pack groups missing in core -> use the groups of the core weapon with the same scheme
-UPGRADES_OVERRIDE = {"wpn_vepr": "up_gr_ab_wincheaster1300, up_gr_cd_wincheaster1300, up_gr_e_wincheaster1300, up_gr_f_wincheaster1300, up_gr_g_wincheaster1300"}
+UPGRADES_OVERRIDE = {}
 KEEP_KEYS = ("inv_grid_x", "inv_grid_y", "inv_grid_width", "inv_grid_height", "upgrades", "installed_upgrades",
              "upgrade_scheme", "inv_name", "inv_name_short", "description", "scope_name")
 BASE_PARENTS = {"weapon_probability", "default_weapon_params", "identity_immunities", "hud_base"}
@@ -82,6 +82,7 @@ def replace_in_file(core_path, pack_secs_raw, repl, pre=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True); ap.add_argument("--addon", required=True); ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--replace-core", action="store_true", help="also swap same-named core weapons for the pack ones (NOT the default: the base weapon pack is Last-Raid, see lr_import.py)")
     a = ap.parse_args()
     S = parse_ltx(a.src)
     core = parse_ltx(os.path.join(os.path.dirname(a.addon.rstrip("/")), "..", "gamedata"))
@@ -119,7 +120,7 @@ def main():
         else:
             notes.append("MISSING in pack: %s (%s)" % (rel, why))
 
-    REPL = sorted(k for k in coreall if str(get(coreall, k, "class")).startswith("WP_") and k in S)
+    REPL = sorted(k for k in coreall if str(get(coreall, k, "class")).startswith("WP_") and k in S) if a.replace_core else []
     for k in REPL:
         assert get(coreall, k, "class") == get(S, k, "class"), "class differs: " + k
     allw = dict(WEAPONS); allw.update({k: None for k in REPL if k not in WEAPONS})
