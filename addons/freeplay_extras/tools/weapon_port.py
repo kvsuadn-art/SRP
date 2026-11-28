@@ -252,6 +252,9 @@ def main():
     md += ["", "Total: %.1f MB in %d files." % (tot / 2**20, len(files)), ""] + ["- " + n for n in notes]
     open(os.path.join(a.addon, "docs", "weapon_pack_manifest.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
     print("sections:", sorted(sections), "\nfiles %d, %.1f MB" % (len(files), tot / 2**20)); [print(n) for n in notes]
+    if not a.dry:
+        import weapon_fill   # keys that the pack takes from its own default_weapon_params (hit_impulse ...)
+        weapon_fill.run(os.path.join(a.src, "configs"))
 
 
 if __name__ == "__main__":
