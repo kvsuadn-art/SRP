@@ -18,6 +18,14 @@ local file = nil
 
 local dlg = nil
 
+-- display name: fp_n_<section> (fp_names.xml: spawner-only names) first, then inv_name, then the section id
+local function item_name(s)
+	local k = "fp_n_"..s
+	local t = game.translate_string(k)
+	if t ~= k then return t end
+	return game.translate_string(fp_dev_util.r_string_ex(sys_ini, s, "inv_name", s))
+end
+
 local function make_list(tmp)
 	local res = {}
 	for k,v in pairs(tmp) do
@@ -26,7 +34,7 @@ local function make_list(tmp)
 		for i,s in pairs(v) do
 			t[#t+1] = {
 				section = s,
-				name = game.translate_string(fp_dev_util.r_string_ex(sys_ini, s, "inv_name", s))
+				name = item_name(s)
 			}
 		end
 		table.sort(t, sort_main)
