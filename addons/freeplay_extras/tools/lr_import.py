@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from weapon_footprint import parse_ltx
 
 CELL = 50
-TREES = ["configs/weapons", "meshes/dynamics/weapons", "textures/wpn", "sounds/weapons"]
+TREES = ["configs/weapons", "meshes/dynamics/weapons", "textures/wpn", "sounds/weapons",
+         "meshes/dynamics/devices/dev_binoculars", "meshes/dynamics/devices/dev_bolt"]   # items of w_binoc.ltx / w_bolt.ltx live outside weapons/
 SKIP_NAMES = {"thumbs.db", "desktop.ini", ".ds_store"}   # *.db is an ARCHIVE extension for X-Ray: Thumbs.db crashes CLocatorAPI::LoadArchive
 SKIP_EXT = {".thm", ".db", ".bak", ".tmp"}      # .thm are editor-only files
 FILES = ["configs/text/rus/st_items_weapons.xml"]
