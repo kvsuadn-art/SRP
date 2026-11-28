@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Port chosen weapons from the Ermak.Redemption pack into the addon.
+Core is never edited: new sections go to addon files, existing core sections stay as they are.
+  python3 -I weapon_port.py --src <pack root> --addon <addon root> [--dry]
+Writes: gamedata/configs/weapons/fp_wpn_sounds.ltx, fp_weapons_ermak.ltx, text/rus/fp_weapons.xml,
+        copies models/animations/textures/sounds, docs/weapon_pack_manifest.md.
+Run again after changing WEAPONS; generated files are overwritten."""
+import argparse, glob, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from weapon_footprint import parse_ltx, chain, get, ogf_textures, CP
+
+# section -> (hud section, flatten_from_parent)
+WEAPONS = {
+    "wpn_m1891": None, "wpn_m1891_pu": None,
+    "wpn_aek971": None, "wpn_vepr": None,
+    "wpn_ak74u_up": "wpn_ak74u",   # flattened: does not inherit from core wpn_ak74u (core m1/minigame inherit it)
+}
+DROP_UPGRADES = {"wpn_m1891", "wpn_m1891_pu", "wpn_aek971", "wpn_vepr"}
+BASE_PARENTS = {"weapon_probability", "default_weapon_params", "identity_immunities", "hud_base"}
+
+
+def fields(secs, name, flat_from=None):
+    own = dict(secs[name]["f"])
+    if flat_from:
+        base = dict(secs[flat_from]["f"]); base.update(own); own = base
+    return own
+
+
+def emit(secs, name, parents, f, drop=()):
+    out = ["[%s]%s" % (name, (":" + ",".join(parents)) if parents else "")]
+    for k, v in f.items():
+        if k in drop:
+            continue
+        if k.startswith("$") and not v.startswith('"'):
+            v = '"%s"' % v
+        out.append("%s = %s" % (k, v))
+    return "\r\n".join(out) + "\r\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", required=True); ap.add_argument("--addon", required=True); ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    S = parse_ltx(a.src)
+    core = parse_ltx(os.path.join(os.path.dirname(a.addon.rstrip("/")), "..", "gamedata"))
+    wdir = os.path.join(a.addon, "gamedata", "configs", "weapons")
+    blocks, snd_secs, sections = [], [], set()
+    snd, texts, files, notes = set(), set(), {}, []
+
+    def add_file(rel, why):
+        sp = os.path.join(a.src, rel)
+        if os.path.isfile(sp):
+            files[rel] = why
+        else:
+            notes.append("MISSING in pack: %s (%s)" % (rel, why))
+
+    for w, flat in WEAPONS.items():
+        hud = get(S, w, "hud") or (get(S, flat, "hud") if flat else None)
+        for sec, fl in ((w, flat), (hud, flat + "_hud" if flat else None)):
+            if not sec:
+                continue
+            if fl and fl not in S:
+                fl = None
+            f = fields(S, sec, fl)
+            parents = list(S[fl]["p"]) if fl else list(S[sec]["p"])
+            for p in parents:
+                if p not in BASE_PARENTS and p not in S[w]["p"] + ["wpn_m1891", "wpn_m1891_hud"]:
+                    pass
+            drop = ("upgrades", "installed_upgrades", "upgrade_scheme") if w in DROP_UPGRADES else ()
+            blocks.append(emit(S, sec, parents, f, drop))
+            sections.add(sec)
+            # sound sets of parents
+            for p in parents:
+                for c in chain(S, p):
+                    if c.endswith("_sounds") and c not in snd_secs:
+                        snd_secs.append(c)
+            for k in ("inv_name", "inv_name_short", "description"):
+                if k in f:
+                    texts.add(f[k])
+            for k, v in f.items():
+                if k.startswith("snd_") and v and not v.startswith("$"):
+                    snd.add(v.split(",")[0].strip().replace("\\", "/"))
+            if sec == w:
+                vis = (f.get("visual") or get(S, sec, "visual") or "").replace("\\", "/")
+                add_file("meshes/" + vis, w + " model")
+            else:
+                hv = (f.get("item_visual") or f.get("visual") or get(S, sec, "item_visual") or get(S, sec, "visual") or "").replace("\\", "/")
+                add_file("meshes/" + hv, sec + " hud model")
+    # sound parents also inherit sound fields
+    for c in list(snd_secs):
+        for x in chain(S, c):
+            if x not in snd_secs:
+                snd_secs.append(x)
+    sblocks = []
+    for c in snd_secs:
+        sblocks.append(emit(S, c, S[c]["p"], dict(S[c]["f"])))
+        for k, v in S[c]["f"].items():
+            if k.startswith("snd_") and v and not v.startswith("$"):
+                snd.add(v.split(",")[0].strip().replace("\\", "/"))
+    # animations and textures from the models
+    for rel in list(files):
+        if not rel.endswith(".ogf"):
+            continue
+        data = open(os.path.join(a.src, rel), "rb").read()
+        for m in re.finditer(rb"dynamics\\weapons\\[a-z0-9_\-]+\\[a-z0-9_\-]+", data, re.I):
+            add_file("meshes/" + m.group(0).decode().replace("\\", "/") + ".omf", "animation of " + os.path.basename(rel))
+        for t in ogf_textures(os.path.join(a.src, rel)):
+            for suf in ("", "_bump", "_bump#"):
+                tp = "textures/" + t.replace("\\", "/") + suf + ".dds"
+                if os.path.isfile(os.path.join(a.src, tp)):
+                    files[tp] = "texture of " + os.path.basename(rel)
+    sndidx = [os.path.relpath(x, a.src) for x in glob.glob(os.path.join(a.src, "sounds", "**", "*.ogg"), recursive=True)]
+    for sn in sorted(snd):
+        d, b = os.path.split(sn)
+        cands = [x for x in sndidx if re.fullmatch(re.escape(("sounds/" + sn).lower()) + r"[0-9]*\.ogg", x.lower().replace("\\", "/"))]
+        cands = [os.path.join(a.src, x) for x in cands]
+        if not cands:
+            notes.append("MISSING sound: " + sn)
+        for c in cands:
+            files[os.path.relpath(c, a.src).replace("\\", "/")] = "sound"
+    # text strings (raw blocks, cp1251)
+    xml = {}
+    for p in glob.glob(os.path.join(a.src, "configs", "text", "rus", "*.xml")):
+        t = open(p, encoding=CP, errors="replace").read()
+        for m in re.finditer(r'<string\s+id="([^"]+)">.*?</string>', t, re.S):
+            xml.setdefault(m.group(1), m.group(0))
+    tx = ['<?xml version="1.0" encoding="windows-1251" ?>', "<!-- Weapon names from Ermak.Redemption (STWP_CS). Adaptation SRP Freeplay: Eon -->", "<string_table>"]
+    for t in sorted(texts):
+        if t in xml:
+            tx.append("\t" + re.sub(r"\r?\n\s*", "\r\n\t\t", xml[t]).replace("\r\n\t\t</string>", "\r\n\t</string>"))
+        else:
+            notes.append("MISSING text id: " + t)
+    tx.append("</string_table>")
+    head = "; GENERATED by tools/weapon_port.py from Ermak.Redemption (STWP_CS). Do not edit by hand.\r\n\r\n"
+    if a.dry:
+        print("sections:", sorted(sections), "\nsound sets:", snd_secs, "\nfiles:", len(files), "notes:", notes); return
+    os.makedirs(wdir, exist_ok=True)
+    open(os.path.join(wdir, "fp_wpn_sounds.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(sblocks))
+    open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(blocks))
+    open(os.path.join(a.addon, "gamedata", "configs", "text", "rus", "fp_weapons.xml"), "w", encoding=CP, newline="").write("\r\n".join(tx) + "\r\n")
+    tot, md = 0, ["# Weapon pack manifest (generated)\n", "| file | size | what |", "|---|---|---|"]
+    for rel, why in sorted(files.items()):
+        dst = os.path.join(a.addon, "gamedata", rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(os.path.join(a.src, rel), dst)
+        sz = os.path.getsize(dst); tot += sz
+        md.append("| %s | %.2f MB | %s |" % (rel, sz / 2**20, why))
+    md += ["", "Total: %.1f MB in %d files." % (tot / 2**20, len(files)), ""] + ["- " + n for n in notes]
+    open(os.path.join(a.addon, "docs", "weapon_pack_manifest.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
+    print("sections:", sorted(sections), "\nfiles %d, %.1f MB" % (len(files), tot / 2**20)); [print(n) for n in notes]
+
+
+if __name__ == "__main__":
+    main()
