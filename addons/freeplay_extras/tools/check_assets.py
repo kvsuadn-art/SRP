@@ -209,6 +209,8 @@ def main():
         elif rel.endswith(".ogf"):
             tex, omf = ogf_refs(full)
             for t in tex:
+                if not t.strip():
+                    continue
                 t = t.replace("\\", "/")
                 add("texture", "textures/" + t + ".dds", src)
             for o in omf:
@@ -223,7 +225,11 @@ def main():
         elif rel.endswith(".xml") and rel.startswith("configs/ui/"):
             txt = open(full, encoding="cp1251", errors="replace").read()
             for m in re.finditer(r'<(?:texture|file_name)>\s*([\w\-./\\]+)\s*</', txt) :
-                add("xml-texture", "textures/" + m.group(1) + ".dds", src)
+                n = m.group(1).replace("\\", "/")
+                if exists("textures/" + n + ".dds") or "/" in n:
+                    add("xml-texture", "textures/" + n + ".dds", src)
+                else:
+                    add("xml-texture", "textures/ui/" + n + ".dds", src)
             for m in re.finditer(r'<file\s+name="([\w\-./\\]+)"', txt):
                 add("xml-texture", "textures/" + m.group(1) + ".dds", src)
 
