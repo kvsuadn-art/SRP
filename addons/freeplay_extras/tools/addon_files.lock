@@ -549,6 +549,7 @@ scripts/fp_log.script
 scripts/fp_mattress.script
 scripts/fp_medals.script
 scripts/fp_mutants.script
+scripts/fp_news_signal.script
 scripts/fp_quests.script
 scripts/fp_satiety.script
 scripts/fp_skills.script

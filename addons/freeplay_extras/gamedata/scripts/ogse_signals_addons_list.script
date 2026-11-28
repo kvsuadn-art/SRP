@@ -28,4 +28,5 @@ addons = {
 	"fp_stash", "ogsm_cleaner", "fp_hud",
 	"ogsm_rare_items_manager",
 	"fp_fatigue",
+	"fp_news_signal",
 }

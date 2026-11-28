@@ -1,0 +1,18 @@
+-- Copyright 2026 Eon (SRP Freeplay: Eon), Freeplay Extras 0.1.
+-- Freeplay extras (b62): drives the core module fp_news (option "News") from the ogse_signals scheduled queue.
+-- The core calls fp_news.on_update() on every frame of actor_binder:update; with this module attached it does nothing
+-- (external = true) and fp_news.tick() runs once in a few seconds. The news logic itself stays in the core file.
+
+local mgr = nil
+local PERIOD = 5000 -- ms of real time between two checks; the news themselves come every 20-40 game minutes
+
+function attach(m)
+	mgr = m
+	fp_news.external = true
+	m:subscribe({ script_name = "fp_news_signal.on_update", signal = "on_update", fun = on_update })
+end
+
+function on_update()
+	fp_news.tick()
+	if mgr then mgr:reschedule(PERIOD) end
+end

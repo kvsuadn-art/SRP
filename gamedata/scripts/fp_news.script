@@ -42,8 +42,16 @@ function show_news()
 	end
 end
 
--- called from actor_binder:update; a cheap check of the info and of the game time
+-- Without the addon the news are driven from actor_binder:update (every frame, a cheap check). With the Freeplay Extras addon
+-- fp_news_signal.script sets external = true and calls tick() from the scheduled on_update signal every few seconds instead.
+external = false
+
 function on_update()
+	if external then return end
+	tick()
+end
+
+function tick()
 	local a = db.actor
 	if a == nil or not a:has_info(INFO) then return end
 	local t = now()
