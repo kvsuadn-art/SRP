@@ -791,5 +791,7 @@ end
 -- Freeplay: skip the Marsh intro scenes (misc\freeplay.ltx [freeplay] skip_intro, default on); used in mar_intro_zone/mar_intro_camera
 function fp_skip_intro()
 	local ini = ini_file("misc\\freeplay.ltx")
-	return utils.cfg_get_bool(ini, "freeplay", "skip_intro", nil, false, true)
+	local r = utils.cfg_get_bool(ini, "freeplay", "skip_intro", nil, false, true)
+	if fp_log then fp_log.always("[fp_intro] fp_skip_intro -> %s", tostring(r)) end
+	return r
 end
