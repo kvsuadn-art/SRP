@@ -151,7 +151,7 @@ on_info = {+agr_actor_on_agroprom} sr_idle@end_section %=enable_level_changer(31
 
 [sr_idle@fp_scene_1_spawn]
 ; skip_intro (misc\freeplay.ltx): no scenes 1 and 2, the player is put where he would wake up; what scene 2 ends with is done here
-on_info = {+mar_intro_start =fp_skip_intro} sr_idle@expansion_0_main %+mar_intro_scene_1_end +mar_intro_scene_2_end +mar_intro_scene_2_cameff_end =teleport_actor(mar_intro_scene_2_actor_walk:mar_intro_scene_2_actor_look) =update_weather(true) =freeplay_give_start_equipment =freeplay_prepare_world =enable_level_changer(311) =enable_level_changer(312) =enable_level_changer(313) =start_sim%
+on_info = {+mar_intro_start +fp_skip_intro} sr_idle@expansion_0_main %+mar_intro_scene_1_end +mar_intro_scene_2_end +mar_intro_scene_2_cameff_end =teleport_actor(mar_intro_scene_2_actor_walk:mar_intro_scene_2_actor_look) =update_weather(true) =freeplay_give_start_equipment =freeplay_prepare_world =enable_level_changer(311) =enable_level_changer(312) =enable_level_changer(313) =start_sim%
 on_info2 = {+mar_intro_start} sr_idle@fp_scene_1_time %=disable_ui =spawn_object(mar_intro_lebedev_1:mar_intro_scene_1_lebedev:0:249.3) =spawn_object(mar_intro_kalancha:mar_intro_scene_1_kalancha:0:163.0) =spawn_object(mar_intro_actor:mar_intro_scene_1_actor:0:0.0)%
 
 [sr_idle@fp_scene_1_time]

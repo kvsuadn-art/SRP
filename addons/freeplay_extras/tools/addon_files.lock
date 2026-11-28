@@ -77,10 +77,6 @@ configs/models/capture/burer_captures.ltx
 configs/models/capture/izlom_captures.ltx
 configs/models/capture/zombi_captures.ltx
 configs/scripts/fp_freedom_commander.ltx
-configs/scripts/marsh/mar_intro_camera.ltx
-configs/scripts/marsh/mar_intro_lebedev_1.ltx
-configs/scripts/marsh/mar_intro_lebedev_2.ltx
-configs/scripts/marsh/mar_intro_zone.ltx
 configs/spawn_extra.ltx
 configs/spawn_list.ltx
 configs/system.ltx

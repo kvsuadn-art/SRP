@@ -1,6 +1,6 @@
 [logic]
 ; Freeplay with skip_intro: the scene is not played, the NPC removes itself
-active = {+srp_freeplay =fp_skip_intro} remark@fp_scene_1_skip, remark@scene_1_talk_2_wait
+active = {+srp_freeplay +fp_skip_intro} remark@fp_scene_1_skip, remark@scene_1_talk_2_wait
 
 [remark@fp_scene_1_skip]
 on_info = {+srp_freeplay} nil %=destroy_object%
