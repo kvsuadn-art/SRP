@@ -22,7 +22,7 @@ meet = no_meet
 [walker@wait_leader]
 path_walk = gar_smart_terrain_3_5_bandit_leader_walk
 path_look = gar_smart_terrain_3_5_bandit_leader_look
-on_info = {+gar_bandit_join_enemy_wait +agru_open_story_door +gar_quest_destroy_flea_market_done !is_faction_enemy_to_actor(bandit)} walker@main_leader %=play_sound(gar_bandit_leader_join_message:bandit:gar_bandit_leader_name) +gar_bandit_join_invited%
+on_info = {+srp_freeplay +gar_bandit_join_enemy_wait +gar_quest_destroy_flea_market_done !is_faction_enemy_to_actor(bandit)} walker@main_leader %=play_sound(gar_bandit_leader_join_message:bandit:gar_bandit_leader_name) +gar_bandit_join_invited%, {+gar_bandit_join_enemy_wait +agru_open_story_door +gar_quest_destroy_flea_market_done !is_faction_enemy_to_actor(bandit)} walker@main_leader %=play_sound(gar_bandit_leader_join_message:bandit:gar_bandit_leader_name) +gar_bandit_join_invited% ; Freeplay: join offer without the story flag
 combat_ignore_cond = true
 meet = meet@a
 
