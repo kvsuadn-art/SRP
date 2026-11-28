@@ -776,5 +776,73 @@
    "skill_book_vintorez",
    "skill_book_gauss"
   ]
+ },
+ {
+  "name": "wpn_m1891",
+  "src": "ermak",
+  "from": [
+   34,
+   4,
+   6,
+   2
+  ],
+  "to": [
+   0,
+   41
+  ],
+  "sections": [
+   "wpn_m1891"
+  ]
+ },
+ {
+  "name": "wpn_aek971",
+  "src": "ermak",
+  "from": [
+   20,
+   0,
+   5,
+   2
+  ],
+  "to": [
+   6,
+   41
+  ],
+  "sections": [
+   "wpn_aek971"
+  ]
+ },
+ {
+  "name": "wpn_vepr",
+  "src": "ermak",
+  "from": [
+   25,
+   38,
+   5,
+   2
+  ],
+  "to": [
+   11,
+   41
+  ],
+  "sections": [
+   "wpn_vepr"
+  ]
+ },
+ {
+  "name": "wpn_ak74u_up",
+  "src": "ermak",
+  "from": [
+   5,
+   25,
+   5,
+   2
+  ],
+  "to": [
+   0,
+   43
+  ],
+  "sections": [
+   "wpn_ak74u_up"
+  ]
  }
 ]

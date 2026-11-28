@@ -18,6 +18,8 @@ from PIL import Image
 CELL = 50
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MISC = os.path.join(ROOT, "gamedata", "configs", "misc")
+WEAPONS = os.path.join(ROOT, "gamedata", "configs", "weapons")
+DIRS = [MISC, WEAPONS]   # where sections with inv_grid_* live (misc/*.ltx, weapons/fp_weapons_ermak.ltx ...)
 
 
 def drawn(im, x, y, w, h):
@@ -27,10 +29,7 @@ def drawn(im, x, y, w, h):
 
 def set_grid(section, cell):
     x, y, w, h = cell
-    for fn in os.listdir(MISC):
-        if not fn.endswith(".ltx"):
-            continue
-        p = os.path.join(MISC, fn)
+    for fn, p in [(f, os.path.join(d, f)) for d in DIRS for f in sorted(os.listdir(d)) if f.endswith(".ltx")]:
         raw = open(p, "rb").read()
         text = raw.decode("cp1251")
         m = re.search(r"(?m)^\[" + re.escape(section) + r"\][^\r\n]*\r?\n", text)
@@ -60,10 +59,16 @@ def main():
     ap.add_argument("--ermak", help="UI atlas of Ermak.Redemption (4096x4096, same 50 px cells); needed for entries with src ermak")
     ap.add_argument("--map", default=os.path.join(ROOT, "tools", "icon_port.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "gamedata", "textures", "ui", "ui_icon_equipment.dds"))
+    ap.add_argument("--height", type=int, default=0, help="grow the atlas to this height in px (width stays; existing cells keep their coordinates; new area is transparent). Multiple of 50 is NOT needed.")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     base = Image.open(a.base).convert("RGBA")
+    if a.height and a.height > base.height:
+        big = Image.new("RGBA", (base.width, a.height), (0, 0, 0, 0))
+        big.paste(base, (0, 0))
+        base = big
+        print("atlas grown to %dx%d (%d x %d cells)" % (base.width, base.height, base.width // CELL, base.height // CELL))
     src = {"ogsm": Image.open(a.ogsm).convert("RGBA"), "sgm": Image.open(a.sgm).convert("RGBA")}
     if a.ermak:
         src["ermak"] = Image.open(a.ermak).convert("RGBA")

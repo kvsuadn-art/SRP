@@ -57,9 +57,11 @@ def main():
         if not a.dry:
             d = os.path.join(dst_root, f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copyfile(os.path.join(a.src, f), d)
     print("files copied:", n)
+    if not a.dry:
+        apply_patches(dst_root)
     pack = Image.open(os.path.join(a.src, "textures", "ui", "ui_icon_equipment.dds")).convert("RGBA")
     mine = Image.open(atlas).convert("RGBA")
-    assert pack.size == mine.size, (pack.size, mine.size)
+    assert pack.width == mine.width and pack.height <= mine.height, (pack.size, mine.size)   # addon atlas may be taller (grown by icon_port --height)
     for x, y, w, h in set(cells.values()):
         box = (x * CELL, y * CELL, (x + w) * CELL, (y + h) * CELL)
         mine.paste(pack.crop(box), box[:2])
@@ -67,6 +69,15 @@ def main():
         mine.save(atlas, pixel_format="DXT3")
     print("atlas patched:", len(set(cells.values())), "cell groups")
 
+
+# Fixes of known bugs of the pack itself, re-applied after every copy (the copy overwrites the files):
+PATCHES = [("configs/weapons/w_wincheaster1300.ltx", b"= weapons\\toz34_shoot_both", b"= weapons\\toz34\\toz34_shoot_both")]
+def apply_patches(dst_root):
+    for rel, old, new in PATCHES:
+        p = os.path.join(dst_root, rel)
+        raw = open(p, "rb").read()
+        if old in raw:
+            open(p, "wb").write(raw.replace(old, new)); print("patched:", rel)
 
 if __name__ == "__main__":
     main()
