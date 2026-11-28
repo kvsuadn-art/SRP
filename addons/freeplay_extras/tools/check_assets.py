@@ -35,6 +35,7 @@ CORE_GD = os.path.join(REPO, "gamedata")
 LOCK = os.path.join(HERE, "addon_files.lock")
 KNOWN = os.path.join(HERE, "assets_known.txt")
 BASEF = os.path.join(HERE, "base_files.txt")
+BASES = os.path.join(HERE, "base_sections.txt")   # from dump_base_game.ps1
 
 def norm(p):
     return p.replace("\\", "/").strip().strip('"').lower()
@@ -166,6 +167,7 @@ def main():
     addon = walk(ADDON_GD)
     base = {norm(x) for x in readlines(BASEF)}
     known = {norm(x) for x in readlines(KNOWN)}
+    base_secs = set(readlines(BASES))
 
     def exists(rel):
         rel = norm(rel)
@@ -192,7 +194,7 @@ def main():
                         t = v if v.lower().endswith(".ogf") else v + ".ogf"
                         add("model", "meshes/" + t, src + ":" + s["name"])
                     elif kl == "hud" and v and "weapon" in rel.replace("\\", "/") or kl == "hud" and re.match(r"^\w+$", v or ""):
-                        if v and v not in all_secs:
+                        if v and v not in all_secs and v not in base_secs:
                             add("hud-section", v, src + ":" + s["name"])
                     elif SND_KEY.match(kl) and v:
                         # "path, volume, ..." ; only plain paths with a backslash are files
@@ -230,7 +232,7 @@ def main():
         if kind == "hud-section":
             continue
         if kind == "parent":
-            if target in all_secs:
+            if target in all_secs or target in base_secs:
                 continue
             missing.append((kind, target, srcs))
             continue
