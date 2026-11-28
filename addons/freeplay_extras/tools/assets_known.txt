@@ -51,3 +51,13 @@ textures/amik/weapons/data/shell_smoke_particles/shell_smoke_r_0.dds
 textures/amik/weapons/data/smoke_particles/flame_smoke_05.dds
 textures/amik/weapons/pistol/data/weapon_sparks_00.dds
 textures/pfx/pfx_dist5.dds
+# b54: textures of the original main menu (ui_mainmenu2.xml of the original game), used by ui_fp_start*.xml like by ui_mm_main.xml
+textures/ui/ui_ingame2_back_mmw10_l.dds
+textures/ui/ui_ingame2_back_mmw10_r.dds
+textures/ui/ui_menu2_backgraund.dds
+textures/ui/ui_menu2_fog_01.dds
+textures/ui/ui_menu2_fog_02.dds
+textures/ui/ui_menu2_move_e.dds
+textures/ui/ui_menu2_ray_01.dds
+textures/ui/ui_menu2_ray_02.dds
+textures/ui/ui_mm2_back_video.dds
