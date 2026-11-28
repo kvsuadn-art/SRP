@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # Freeplay extras: which config keys the ENGINE reads without a default (pSettings->r_xxx(section, "key") – a missing key is a fatal
-# "Can't find variable <key> in [<section>]"), per weapon class. Source: OpenXRay/xray-16 (Shadow of Chernobyl / Call of Pripyat
-# engine, public). ASSUMPTION: the engine of this game (SRP, built from "priquel" sources, closed) reads the same mandatory keys plus
-# a few Clear Sky ones that xray-16 does not know (discovery_dependency, hit_probability_gd_* ...). So the result is a LOWER bound.
-#   git clone --depth 1 https://github.com/OpenXRay/xray-16.git
-#   python3 -I tools/engine_keys.py --src xray-16/src/xrGame --out tools/engine_weapon_keys.json
+# "Can't find variable <key> in [<section>]"), per weapon class. Source: https://github.com/v2v3v4/xray-csky (Clear Sky engine, public).
+# ASSUMPTION: the engine of this game (SRP, "priquel" sources) reads the same mandatory keys; it is a modified build (it also wants
+# immunities_sect of a weapon, which the xray-csky code does not read), so the result is a LOWER bound. OpenXRay/xray-16 is SoC/CoP and
+# misses CS keys such as PDM_disp_*, min_radius, max_radius, zoom_rotate_time.
+#   git clone --depth 1 https://github.com/v2v3v4/xray-csky.git
+#   python3 -I tools/engine_keys.py --src xray-csky/engine/xrGame --out tools/engine_weapon_keys.json
 # Output: {"class": {"WP_AK74": [..keys..]}, "files": {"Weapon.cpp": [..]}}; the class -> source files map is CLASS_FILES below.
 # Adaptation for SRP Freeplay: Eon
 import argparse, json, os, re
