@@ -42,6 +42,7 @@ configs/misc/fp_items.ltx
 configs/misc/fp_keep_items.ltx
 configs/misc/fp_log.ltx
 configs/misc/fp_loot.ltx
+configs/misc/fp_loot_levels.ltx
 configs/misc/fp_medals.ltx
 configs/misc/fp_medals_items.ltx
 configs/misc/fp_monster_items.ltx

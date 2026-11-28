@@ -172,10 +172,6 @@ local INFO_CORPSES = "fp_loot_corpses"
 local BODY_SECTION = "sim_default_stalker_1"
 local task_level = { mar = "marsh", esc = "escape", gar = "garbage", val = "darkvalley", agr = "agroprom" }
 
-function attach(m)
-	m:subscribe({ script_name = "ogsm_bring_items.ensure_flashes", signal = "on_net_spawn", fun = ensure_flashes })
-end
-
 -- section -> level for every flash drive of the upgrade tasks (the level comes from the prefix of the task name)
 function flash_levels()
 	local res, order = {}, {}
@@ -218,84 +214,218 @@ local function put_in_corpse(section, c)
 	fp_log.write("[fp_loot] %s: corpse %s on %s (%.1f, %.1f, %.1f), item %s", section, body.id, c[4], c[1].x, c[1].y, c[1].z, item and item.id or "nil")
 end
 
--- spots that are not taken yet (a spot is taken by a corpse placed earlier in the same pass)
-local function free_spots()
-	local free = {}
-	for i = 1, #coords do free[i] = i end
-	return free
+-- ---------------------------------------------------------------------------------------------------------------
+-- Placement by level (b51). Every item of corpse_items() is given a level once per game (assign_all: flash drives = the level
+-- of their task, books = the levels where the weapon is carried, from misc\fp_loot_levels.ltx, documents = any level by the
+-- number of spots). The corpses of a level are made on the first entry to that level, a few per tick (on_update), so a
+-- level that is never visited costs nothing and the start does not freeze. State: fp_store frame "fp_loot" (the level of every item
+-- + the visited levels). Saves of older builds (info fp_loot_flashes): everything was placed at the start, all levels count as visited.
+-- Размещение по уровням (b51): каждому предмету один раз за игру назначается уровень, трупы уровня создаются при первом входе на него,
+-- по несколько за тик. Состояние: кадр fp_loot в fp_store. Старые сохранения: всё размещено при старте, все уровни считаются посещёнными.
+-- ---------------------------------------------------------------------------------------------------------------
+local LEVELS = { "marsh", "escape", "garbage", "darkvalley", "agroprom", "red_forest", "military", "yantar" }   -- the levels with spots
+local PER_TICK = 2
+local POW = { 1, 2, 4, 8, 16, 32, 64, 128 }
+local mgr = nil
+local assign = nil          -- section -> level name (nil = not assigned yet)
+local visited = {}          -- level name -> true
+local queue = {}            -- { section, spot } waiting to be made
+
+local function level_index(name)
+	for i, l in ipairs(LEVELS) do
+		if l == name then return i end
+	end
+	return nil
 end
 
-local function take_spot(free, level)
-	local cand = {}
-	for k, i in ipairs(free) do
-		if level == nil or level == "any" or coords[i][4] == level then cand[#cand + 1] = k end
+local function spots_of(level)
+	local res = {}
+	for i = 1, #coords do
+		if coords[i][4] == level then res[#res + 1] = i end
 	end
-	if #cand == 0 then
-		for k in ipairs(free) do cand[#cand + 1] = k end
-	end
-	if #cand == 0 then
-		-- all spots are taken (more items than spots): start a new round, spots are shared only as the last resort
-		for i = 1, #coords do free[i] = i end
-		for k in ipairs(free) do cand[#cand + 1] = k end
-	end
-	local k = cand[math.random(#cand)]
-	local c = coords[free[k]]
-	table.remove(free, k)
-	return c
+	return res
 end
 
--- once per game (also for saves made before the module): a dead stalker with the flash drive in the pocket per flash
-function ensure_flashes()
+local function pick(weights)
+	-- weights: level -> weight (>0); weighted random level or nil
+	local sum = 0
+	for _, w in pairs(weights) do sum = sum + w end
+	if sum <= 0 then return nil end
+	local r = math.random() * sum
+	for _, l in ipairs(LEVELS) do
+		local w = weights[l]
+		if w then
+			r = r - w
+			if r <= 0 then return l end
+		end
+	end
+	for l in pairs(weights) do return l end
+end
+
+local function book_weights()
+	local res = {}
+	local ini = ini_file("misc\\fp_loot_levels.ltx")
+	if not ini:section_exist("book_levels") then return res end
+	for i = 0, ini:line_count("book_levels") - 1 do
+		local _, book, val = ini:r_line("book_levels", i, "", "")
+		local w = {}
+		for lvl, num in string.gmatch(val or "", "([%w_]+)%s*:%s*([%d%.]+)") do
+			if level_index(lvl) then w[lvl] = tonumber(num) end
+		end
+		res[book] = w
+	end
+	return res
+end
+
+-- the level of every item, once per game
+local function assign_all()
+	local t0 = time_global()
+	assign = {}
+	local cap, any = {}, {}
+	for _, l in ipairs(LEVELS) do
+		cap[l] = #spots_of(l)
+		any[l] = cap[l]
+	end
+	local level_of, flash_order = flash_levels()
+	local bw = book_weights()
+	local is_flash = {}
+	for _, s in ipairs(flash_order) do is_flash[s] = true end
+	local rest = {}
+	for _, s in ipairs(doc_list) do rest[#rest + 1] = s end
+	for _, s in ipairs(fp_skills.book_list()) do rest[#rest + 1] = s end
+	for i = #rest, 2, -1 do          -- shuffle: no section is favoured when a level runs out of spots
+		local j = math.random(i)
+		rest[i], rest[j] = rest[j], rest[i]
+	end
+	local order = {}
+	for _, s in ipairs(flash_order) do order[#order + 1] = s end      -- flash drives first: their level matters for the tasks
+	for _, s in ipairs(rest) do order[#order + 1] = s end
+	for _, s in ipairs(order) do
+		local w = {}
+		if is_flash[s] and level_index(level_of[s]) then
+			w[level_of[s]] = 1
+		elseif bw[s] then
+			for l, v in pairs(bw[s]) do w[l] = v end
+		else
+			for l, v in pairs(any) do w[l] = v end
+		end
+		for l in pairs(w) do
+			if cap[l] <= 0 then w[l] = nil end
+		end
+		local lvl = pick(w)
+		if lvl == nil then                           -- the wanted levels are full: any level with a free spot
+			local free = {}
+			for l, c in pairs(cap) do
+				if c > 0 then free[l] = c end
+			end
+			lvl = pick(free)
+		end
+		if lvl then
+			assign[s] = lvl
+			cap[lvl] = cap[lvl] - 1
+		else
+			fp_log.always("%s", "[fp_loot] no free spot for " .. s)
+		end
+	end
+	local n = 0
+	for _ in pairs(assign) do n = n + 1 end
+	fp_log.always("[fp_loot] assigned %d items to levels in %d ms", n, time_global() - t0)
+end
+
+-- one level on entry: the corpses are queued, on_update makes them
+local function on_level_enter()
 	if not (has_alife_info("srp_freeplay") or has_alife_info("fp_loot")) then return end
 	if not db.actor or not alife() then return end
-	-- the usual case (everything has been placed once): leave before anything is built
-	if has_alife_info(INFO_FLASHES) and has_alife_info(INFO_CORPSES) then return end
-	local free = free_spots()
-	if has_alife_info(INFO_FLASHES) and not has_alife_info(INFO_CORPSES) then
-		-- old save: the spots that already hold a corpse with an item are not free
-		for _, h in ipairs(flash_holders()) do
-			for k = #free, 1, -1 do
-				if coords[free[k]][1]:distance_to(h.pos) < 3 then table.remove(free, k) end
-			end
-		end
+	local lvl = level.name()
+	if visited[lvl] then return end                  -- the usual case: nothing to do
+	if assign == nil and has_alife_info(INFO_FLASHES) then
+		-- save of an older build: everything was placed at the start
+		for _, l in ipairs(LEVELS) do visited[l] = true end
+		fp_log.always("%s", "[fp_loot] older save: all levels count as visited")
+		return
 	end
-	if not has_alife_info(INFO_FLASHES) then
+	if not level_index(lvl) then return end          -- no spots on this level (limansk, underground ...)
+	if assign == nil then
+		assign_all()
 		db.actor:give_info_portion(INFO_FLASHES)
-		local level_of, order = flash_levels()
-		for _, section in ipairs(order) do
-			local c = take_spot(free, level_of[section])
-			if c then put_in_corpse(section, c) end
-		end
 	end
-	ensure_loot(free)
+	visited[lvl] = true
+	local sp = spots_of(lvl)
+	for i = #sp, 2, -1 do
+		local j = math.random(i)
+		sp[i], sp[j] = sp[j], sp[i]
+	end
+	local list = {}
+	for section, l in pairs(assign) do
+		if l == lvl then list[#list + 1] = section end
+	end
+	table.sort(list)
+	for k, section in ipairs(list) do
+		local spot = sp[k]
+		if spot then queue[#queue + 1] = { section = section, spot = spot } end
+	end
+	fp_log.always("[fp_loot] level %s: %d corpses queued (%d spots)", lvl, #queue, #sp)
+	if mgr then mgr:reschedule(500) end
 end
 
--- documents and skill books, also once per game. In saves where they already lie on the ground (older builds placed
--- them at the spots) the ones lying on the ground are released and put into corpses; the ones somebody holds stay.
-function ensure_loot(free)
-	if has_alife_info(INFO_CORPSES) then return end
-	db.actor:give_info_portion(INFO_CORPSES)
-	local sim = alife()
-	local want = {}
-	for _, s in ipairs(doc_list) do want[s] = true end
-	for _, s in ipairs(fp_skills.book_list()) do want[s] = true end
-	if has_alife_info(INFO_SPAWNED) then
-		for id = 1, 65534 do
-			local o = sim:object(id)
-			if o ~= nil then
-				local s = o:section_name()
-				if want[s] then
-					if o.parent_id == 65535 then sim:release(o, true) else want[s] = nil end
-				end
-			end
-		end
+local function on_update()
+	if #queue == 0 then
+		if mgr then mgr:reschedule(3000) end
+		return
 	end
-	free = free or free_spots()
-	for section in pairs(want) do
-		local c = take_spot(free, "any")
-		if c then put_in_corpse(section, c) end
+	local t0 = time_global()
+	for _ = 1, PER_TICK do
+		local q = table.remove(queue, 1)
+		if q == nil then break end
+		put_in_corpse(q.section, coords[q.spot])
+	end
+	if #queue == 0 then fp_log.always("%s", "[fp_loot] level queue done") end
+	if mgr then mgr:reschedule(#queue > 0 and 300 or 3000) end
+end
+
+-- savegame frame: u8 assigned, u16 mask of visited levels, u8 n, n * (u16 h16(section), u8 level index)
+local function frame_save(packet)
+	packet:w_u8(assign and 1 or 0)
+	local mask = 0
+	for i, l in ipairs(LEVELS) do
+		if visited[l] then mask = mask + POW[i] end
+	end
+	packet:w_u16(mask)
+	local items = {}
+	if assign then
+		for s, l in pairs(assign) do items[#items + 1] = { fp_store.h16(s), level_index(l) or 0 } end
+	end
+	packet:w_u8(#items)
+	for _, it in ipairs(items) do
+		packet:w_u16(it[1])
+		packet:w_u8(it[2])
 	end
 end
+
+local function frame_load(reader, version)
+	local has = reader:r_u8() == 1
+	local mask = reader:r_u16()
+	visited = {}
+	for i, l in ipairs(LEVELS) do
+		if math.floor(mask / POW[i]) % 2 == 1 then visited[l] = true end
+	end
+	local n = reader:r_u8()
+	local by_hash = fp_store.h16_map(corpse_items(), "fp_loot")
+	assign = has and {} or nil
+	for _ = 1, n do
+		local h, li = reader:r_u16(), reader:r_u8()
+		if assign and by_hash[h] and LEVELS[li] then assign[by_hash[h]] = LEVELS[li] end
+	end
+	queue = {}
+end
+
+function attach(m)
+	mgr = m
+	m:subscribe({ script_name = "ogsm_bring_items.on_level_enter", signal = "on_net_spawn", fun = on_level_enter })
+	m:subscribe({ script_name = "ogsm_bring_items.on_update", signal = "on_update", fun = on_update })
+	fp_store.register({ name = "fp_loot", version = 1, save = frame_save, load = frame_load })
+end
+
 
 -- every section that fp_loot puts into corpses: flash drives, documents, skill books
 function corpse_items()
