@@ -1,5 +1,5 @@
 [logic]
-active = remark@start_wait
+active = {+srp_freeplay} remark@fp_wait, remark@start_wait ; Freeplay: no intro scene
 
 [remark@start_wait]
 anim = guard
@@ -64,3 +64,10 @@ combat_ignore_cond = true
 combat_ignore_keep_when_attacked = true
 meet = no_meet
 on_signal = sound_end | %=destroy_object%
+
+; Freeplay: the story scene of this leader (disable_ui, teleport, the objective talk) does not run: nobody would give the UI back.
+; The leader just stands at the base.
+[remark@fp_wait]
+anim = guard
+meet = no_meet
+combat_ignore_cond = true

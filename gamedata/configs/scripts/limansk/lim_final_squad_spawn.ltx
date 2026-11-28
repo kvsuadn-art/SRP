@@ -1,5 +1,5 @@
 [logic]
-active = sr_idle@spawn
+active = {+srp_freeplay} sr_idle@fp_start, sr_idle@spawn ; Freeplay: no story squads, the population of the world after the story at once
 
 [sr_idle@spawn]
 on_info = sr_idle@check_actor %=create_squad(lim_allyes_recon_squad:lim_smart_terrain_10)%
@@ -85,3 +85,8 @@ on_info = sr_idle@cooldown %=create_squad(lim_freeplay_7_monolith_1:lim_smart_te
 
 [sr_idle@monolith_respawn_2]
 on_info = sr_idle@cooldown %=create_squad(lim_freeplay_7_monolith_2:lim_smart_terrain_7)%
+
+; Freeplay: the story squads (the recon squad and the final squads of the Clear Sky) are not created; the level gets the population that
+; the story gives after its end (sections freeplay_* below, the same ones that follow stc_final_movie).
+[sr_idle@fp_start]
+on_info = sr_idle@freeplay_freedom %=clear_smart_terrain(lim_smart_terrain_2)%

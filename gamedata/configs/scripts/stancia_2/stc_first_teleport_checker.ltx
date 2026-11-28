@@ -1,5 +1,5 @@
 [logic]
-active = sr_idle@actor_inside_check
+active = {+srp_freeplay} sr_idle@fp_idle, sr_idle@actor_inside_check ; Freeplay: the final fight does not start
 
 [sr_idle@actor_inside_check]
 on_actor_inside = sr_idle@actor_inside_check_1_effect %=stc_create_some_monolith_stalkers(stc_first_teleport_monolith_spawn_1:stc_monolith_stalker_teleport_1:3:6) +stc_first_teleport_monolith_spawn_1 =give_inited_task(storyline:stc_follow_to_teleport_1:csky)%
@@ -38,3 +38,5 @@ on_info = {=actor_in_zone(stc_roof_actor_checker) -stc_strelok_can_run_3} %+stc_
 on_info2 = {=actor_in_zone(stc_second_teleport_spawn_zone_1) -stc_second_teleport_spawn_2} %=stc_create_some_monolith_stalkers(stc_second_teleport_monolith_spawn_1_1:stc_monolith_stalker_teleport_4:4:6) +stc_second_teleport_spawn_2%
 on_info3 = {=actor_in_zone(stc_second_teleport_spawn_zone_2) -stc_second_teleport_spawn_3} %=stc_create_some_monolith_stalkers(stc_second_teleport_monolith_spawn_1_2:stc_monolith_stalker_teleport_4:3:6) +stc_second_teleport_spawn_3%
 on_info4 = {=actor_in_zone(stc_actor_teleport_2_check) -stc_second_teleport_actor_out} %+stc_second_teleport_actor_out%
+
+[sr_idle@fp_idle]
