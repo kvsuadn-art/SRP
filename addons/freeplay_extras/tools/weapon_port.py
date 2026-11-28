@@ -55,7 +55,7 @@ def raw_blocks(path):
     return res
 
 
-def replace_in_file(core_path, pack_secs_raw, repl):
+def replace_in_file(core_path, pack_secs_raw, repl, pre=None):
     """core file bytes with blocks of `repl` swapped for pack blocks; KEEP_KEYS lines come from the core block"""
     out, lines, i = [], open(core_path, "rb").read().split(b"\n"), 0
     keyre = re.compile(rb"^\s*(" + b"|".join(k.encode() for k in KEEP_KEYS) + rb")\s*=")
@@ -66,6 +66,8 @@ def replace_in_file(core_path, pack_secs_raw, repl):
             cur = [m.group(1).decode(CP) if m else None, []]; blocks.append(cur)
         cur[1].append(ln)
     for name, body in blocks:
+        for pb in (pre or {}).get(name, []):
+            out += [l + b"\r\n" for l in pb] + [b"\r\n"]
         if name in repl:
             kept = [l.rstrip(b"\r") for l in body if keyre.match(l)]
             new = [l for l in pack_secs_raw[name] if not keyre.match(l)]
@@ -98,12 +100,17 @@ def main():
                 base_known.update(x.strip() for x in m.group(1).split(",") if x.strip())
     base_known = {x for x in base_known if x not in coreall}
 
+    late = []   # pack-only sections that inherit (directly or not) a core/replaced weapon: must come after it
+
+    def is_late(c):
+        return c in S and any(p in coreall or p in allw or is_late(p) for p in S[c]["p"])
+
     def need(c):
-        if c in coreall or c in base_known or c in BASE_PARENTS or c in allw or c in emitted or c in snd_secs or c not in S:
+        if c in coreall or c in base_known or c in BASE_PARENTS or c in allw or c in emitted or c in snd_secs or c in late or c not in S:
             return
         for p in S[c]["p"]:
             need(p)
-        snd_secs.append(c)
+        (late if is_late(c) else snd_secs).append(c)
 
     def add_file(rel, why):
         sp = os.path.join(a.src, rel)
@@ -202,7 +209,7 @@ def main():
     open(os.path.join(a.addon, "gamedata", "configs", "text", "rus", "fp_weapons.xml"), "w", encoding=CP, newline="").write("\r\n".join(tx) + "\r\n")
     # replace core blocks by pack blocks, file by file (core files are copied into the addon with the swap)
     repl_names = set(REPL) | {get(S, k, "hud") for k in REPL if get(S, k, "hud")}
-    byfile, rawcache = {}, {}
+    byfile, rawcache, used_late = {}, {}, set()
     for n in sorted(repl_names):
         if n not in coreall:
             notes.append("hud/section not in core, not replaced: " + n); continue
@@ -214,10 +221,21 @@ def main():
             if pf not in rawcache:
                 rawcache[pf] = raw_blocks(os.path.join(a.src, pf))
             pack_raw[n] = rawcache[pf][n]
-        data = replace_in_file(os.path.join(a.addon, "..", "..", "gamedata", cf), pack_raw, names)
+        pre = {}
+        for n in sorted(names):
+            for lc in late:
+                if lc not in used_late and any(lc in chain(S, pp) for pp in S[n]["p"]):
+                    pre.setdefault(n, []).append(rawcache.setdefault(S[lc]["file"], raw_blocks(os.path.join(a.src, S[lc]["file"])))[lc])
+                    used_late.add(lc)
+        data = replace_in_file(os.path.join(a.addon, "..", "..", "gamedata", cf), pack_raw, names, pre)
         dst = os.path.join(a.addon, "gamedata", cf)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, "wb").write(data)
+    rest = [lc for lc in late if lc not in used_late]
+    for lc in reversed(rest):
+        rawb = rawcache.setdefault(S[lc]["file"], raw_blocks(os.path.join(a.src, S[lc]["file"])))[lc]
+        blocks.insert(0, "\r\n".join(l.decode(CP) for l in rawb).rstrip() + "\r\n")
+    open(os.path.join(wdir, "fp_weapons_ermak.ltx"), "w", encoding=CP, newline="").write(head + "\r\n".join(blocks))
     tot, md = 0, ["# Weapon pack manifest (generated)\n", "| file | size | what |", "|---|---|---|"]
     for rel, why in sorted(files.items()):
         dst = os.path.join(a.addon, "gamedata", rel)
