@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # Freeplay extras: which config keys the ENGINE reads without a default (pSettings->r_xxx(section, "key") – a missing key is a fatal
 # "Can't find variable <key> in [<section>]"), per weapon class. Source: https://github.com/v2v3v4/xray-csky (Clear Sky engine, public).
-# ASSUMPTION: the engine of this game (SRP, "priquel" sources) reads the same mandatory keys; it is a modified build (it also wants
-# immunities_sect of a weapon, which the xray-csky code does not read), so the result is a LOWER bound. OpenXRay/xray-16 is SoC/CoP and
-# misses CS keys such as PDM_disp_*, min_radius, max_radius, zoom_rotate_time.
+# SRP is the original Clear Sky engine (mod = fixed scripts/configs over the original game), so xray-csky (vanilla CS source) is the
+# right reference. Known difference: the retail exe also asked for immunities_sect of a weapon ("Can't find variable immunities_sect in
+# [wpn_aek971]", b36 log), which the xray-csky weapon code does not read - the source is a port of some CS build, not necessarily
+# the exact exe of the game, so the result stays a LOWER bound. (OpenXRay/xray-16 is SoC/CoP and misses PDM_disp_*, min_radius,
+# max_radius, zoom_rotate_time.)
 #   git clone --depth 1 https://github.com/v2v3v4/xray-csky.git
 #   python3 -I tools/engine_keys.py --src xray-csky/engine/xrGame --out tools/engine_weapon_keys.json
 # Output: {"class": {"WP_AK74": [..keys..]}, "files": {"Weapon.cpp": [..]}}; the class -> source files map is CLASS_FILES below.
