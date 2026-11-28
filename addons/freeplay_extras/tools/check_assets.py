@@ -35,6 +35,7 @@ CORE_GD = os.path.join(REPO, "gamedata")
 LOCK = os.path.join(HERE, "addon_files.lock")
 KNOWN = os.path.join(HERE, "assets_known.txt")
 BASEF = os.path.join(HERE, "base_files.txt")
+BASEP = os.path.join(HERE, "base_particles.txt")   # from: particles_merge.py --list <base particles.xr>
 BASES = os.path.join(HERE, "base_sections.txt")   # from dump_base_game.ps1
 
 def norm(p):
@@ -168,6 +169,12 @@ def main():
     base = {norm(x) for x in readlines(BASEF)}
     known = {norm(x) for x in readlines(KNOWN)}
     base_secs = set(readlines(BASES))
+    # particle names: the addon's own particles.xr (if any) wins over the base list
+    pnames = {l[2:].strip().lower() for l in readlines(BASEP)}
+    if os.path.isfile(os.path.join(ADDON_GD, "particles.xr")):
+        import subprocess
+        out = subprocess.run([sys.executable, "-I", os.path.join(HERE, "particles_merge.py"), "--list", os.path.join(ADDON_GD, "particles.xr")], capture_output=True, text=True).stdout
+        pnames = {l[2:].strip().lower() for l in out.splitlines() if l[:2] in ("E ", "G ")}
 
     def exists(rel):
         rel = norm(rel)
@@ -196,6 +203,10 @@ def main():
                     elif kl == "hud" and v and "weapon" in rel.replace("\\", "/") or kl == "hud" and re.match(r"^\w+$", v or ""):
                         if v and v not in all_secs and v not in base_secs:
                             add("hud-section", v, src + ":" + s["name"])
+                    elif "particles" in kl and v and pnames and "\\" in v:
+                        for nm in re.split(r"[,\s]+", v):
+                            if nm and nm.lower() not in pnames:
+                                add("particle", nm, src + ":" + s["name"] + " " + k)
                     elif SND_KEY.match(kl) and v:
                         # "path, volume, ..." ; only plain paths with a backslash are files
                         p = v.split(",")[0].strip()
@@ -236,6 +247,9 @@ def main():
     missing = []
     for (kind, target), srcs in sorted(refs.items()):
         if kind == "hud-section":
+            continue
+        if kind == "particle":
+            missing.append((kind, target, srcs))
             continue
         if kind == "parent":
             if target in all_secs or target in base_secs:
