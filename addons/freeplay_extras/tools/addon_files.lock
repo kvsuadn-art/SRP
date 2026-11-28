@@ -115,6 +115,7 @@ configs/ui/textures_descr/ui_button_sleep.xml
 configs/ui/ui_cheat_cs.xml
 configs/ui/ui_custom_msgs.xml
 configs/ui/ui_fp_start.xml
+configs/ui/ui_fp_start_16.xml
 configs/ui/ui_mm_main.xml
 configs/ui/ui_mm_main_16.xml
 configs/ui/ui_sleep_dialog.xml

@@ -5,23 +5,14 @@
 	<string id="ui_mm_freeplay">
 		<text>Freeplay</text>
 	</string>
-	<string id="fp_menu_title">
-		<text>Freeplay: new game</text>
-	</string>
-	<string id="fp_menu_diff">
-		<text>Difficulty</text>
-	</string>
 	<string id="fp_menu_opts">
-		<text>Options (click to switch on or off)</text>
-	</string>
-	<string id="fp_menu_start">
-		<text>Start</text>
+		<text>Freeplay options</text>
 	</string>
 	<string id="fp_menu_back">
 		<text>Back</text>
 	</string>
 	<string id="fp_menu_hint">
-		<text>Freeplay: the game without the story. The options apply from the start of a new game and are kept in it.</text>
+		<text>Choose the options and the difficulty. Click an option to switch it on or off; its description appears here.</text>
 	</string>
 	<string id="fp_menu_opt_wpnzone">
 		<text>Weapons in no-weapon zones</text>

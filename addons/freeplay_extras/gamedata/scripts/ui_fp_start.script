@@ -1,17 +1,17 @@
 -- Copyright 2026 Eon (SRP Freeplay: Eon), Freeplay Extras 0.1.
--- Window "Freeplay" of the main menu: difficulty + options, then the new game starts in Freeplay mode.
--- Описание на русском: окно «Фриплей» главного меню: сложность и опции, затем новая игра стартует в режиме Фриплея.
--- Opened by main_menu:OnButton_freeplay_clicked (addon copy of ui_main_menu.script); layout: configs\ui\ui_fp_start.xml; data and the
--- hand-over to the game: fp_start.script. The buttons are plain 3t buttons whose text shows the state (no check boxes: nothing to bind).
+-- The Freeplay page of the main menu: the same menu as "New game" (difficulty list, same background and "shniaga" menu), plus a
+-- panel on the right with the Freeplay options (texture of the sleep dialog) and the description of the option last clicked.
+-- Clicking a difficulty starts a new game in Freeplay mode with the options chosen. Layout: configs\ui\ui_fp_start.xml (+ _16).
+-- Opened by main_menu:OnButton_freeplay_clicked (addon copy of ui_main_menu.script); data and the hand-over: fp_start.script.
+-- The engine opens the second page of the menu only for a button named btn_new_game, so this page is a window of its own that
+-- builds a menu from its own xml (the list of difficulties is its "menu_main").
+-- Описание на русском: страница «Фриплей» главного меню: то же меню, что у «Новой игры» (список сложностей, тот же фон), справа панель
+-- опций Фриплея. Нажатие на сложность запускает новую игру во Фриплее с выбранными опциями.
 
 class "fp_start_dialog" (CUIScriptWnd)
 
 function fp_start_dialog:__init() super()
 	local st = fp_start.last()
-	self.diff = 2
-	for i, d in ipairs(fp_start.difficulties) do
-		if d == st.difficulty then self.diff = i end
-	end
 	self.opt = st.opt
 	self:InitControls()
 	self:InitCallBacks()
@@ -27,56 +27,38 @@ function fp_start_dialog:InitControls()
 	local xml = CScriptXmlInit()
 	xml:ParseFile("ui_fp_start.xml")
 	xml:InitStatic("background", self)
-	local dialog = xml:InitStatic("main_dialog:dialog", self)
-	xml:InitStatic("main_dialog:cap_title", dialog)
-	xml:InitFrame("main_dialog:frame", dialog)
-	xml:InitStatic("main_dialog:cap_diff", dialog)
-	xml:InitStatic("main_dialog:cap_opts", dialog)
-	self.hint = xml:InitStatic("main_dialog:cap_hint", dialog)
-	self.diff_btn = {}
-	for i = 1, #fp_start.difficulties do
-		local b = xml:Init3tButton("main_dialog:btn_diff_" .. i, dialog)
-		self:Register(b, "btn_diff_" .. i)
-		self.diff_btn[i] = b
-	end
+	self.shniaga = xml:InitMMShniaga("shniaga_wnd", self)
+	xml:InitStatic("panel_opts", self)
+	xml:InitStatic("panel_hint", self)
+	xml:InitStatic("cap_opts", self)
+	self.hint = xml:InitStatic("hint", self)
 	self.opt_btn = {}
 	for i = 1, #fp_start.options do
-		local b = xml:Init3tButton("main_dialog:btn_opt_" .. i, dialog)
+		local b = xml:Init3tButton("options:btn_opt_" .. i, self)
 		self:Register(b, "btn_opt_" .. i)
 		self.opt_btn[i] = b
 	end
-	local b = xml:Init3tButton("main_dialog:btn_start", dialog)
-	self:Register(b, "btn_start")
-	b = xml:Init3tButton("main_dialog:btn_back", dialog)
-	self:Register(b, "btn_back")
 end
 
 function fp_start_dialog:InitCallBacks()
-	for i = 1, #fp_start.difficulties do
-		self:AddCallback("btn_diff_" .. i, ui_events.BUTTON_CLICKED, function() self:OnDiff(i) end, self)
+	for i, d in ipairs({ "btn_novice", "btn_stalker", "btn_veteran", "btn_master" }) do
+		self:AddCallback(d, ui_events.BUTTON_CLICKED, function() self:OnDifficulty(i) end, self)
 	end
+	self:AddCallback("btn_fp_back", ui_events.BUTTON_CLICKED, self.OnBack, self)
 	for i = 1, #fp_start.options do
 		self:AddCallback("btn_opt_" .. i, ui_events.BUTTON_CLICKED, function() self:OnOpt(i) end, self)
 	end
-	self:AddCallback("btn_start", ui_events.BUTTON_CLICKED, self.OnStart, self)
-	self:AddCallback("btn_back", ui_events.BUTTON_CLICKED, self.OnBack, self)
+end
+
+function fp_start_dialog:Show(f)
+	self.shniaga:SetVisibleMagnifier(f)
 end
 
 function fp_start_dialog:Refresh()
-	for i, id in ipairs(fp_start.difficulty_names) do
-		local t = game.translate_string(id)
-		if i == self.diff then t = "> " .. t .. " <" end
-		self.diff_btn[i]:SetText(t)
-	end
 	for i, o in ipairs(fp_start.options) do
 		local mark = self.opt[o.id] and "[x]  " or "[    ]  "
 		self.opt_btn[i]:SetText(mark .. game.translate_string(o.name))
 	end
-end
-
-function fp_start_dialog:OnDiff(i)
-	self.diff = i
-	self:Refresh()
 end
 
 function fp_start_dialog:OnOpt(i)
@@ -86,8 +68,8 @@ function fp_start_dialog:OnOpt(i)
 	self:Refresh()
 end
 
-function fp_start_dialog:OnStart()
-	local diff = fp_start.difficulties[self.diff]
+function fp_start_dialog:OnDifficulty(i)
+	local diff = fp_start.difficulties[i]
 	if not fp_start.write(diff, self.opt) then
 		self.hint:SetText("ERROR: the request file could not be written (see the log)")
 		return

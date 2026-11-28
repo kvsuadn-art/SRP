@@ -5,23 +5,14 @@
 	<string id="ui_mm_freeplay">
 		<text>Фриплей</text>
 	</string>
-	<string id="fp_menu_title">
-		<text>Фриплей: начало игры</text>
-	</string>
-	<string id="fp_menu_diff">
-		<text>Сложность</text>
-	</string>
 	<string id="fp_menu_opts">
-		<text>Опции (нажмите, чтобы включить или выключить)</text>
-	</string>
-	<string id="fp_menu_start">
-		<text>Начать</text>
+		<text>Опции Фриплея</text>
 	</string>
 	<string id="fp_menu_back">
 		<text>Назад</text>
 	</string>
 	<string id="fp_menu_hint">
-		<text>Фриплей: игра без сюжета. Опции действуют с начала новой игры и сохраняются в ней.</text>
+		<text>Выберите опции и уровень сложности. Нажмите на опцию, чтобы включить или выключить её; здесь появится описание.</text>
 	</string>
 	<string id="fp_menu_opt_wpnzone">
 		<text>Оружие в зонах «без оружия»</text>
