@@ -1,3 +1,8 @@
+-- Freeplay extras (b39): copy of the core sr_no_weapon.script. The only change: the dev switch "Оружие в зонах без оружия"
+-- (info fp_allow_weapon_zones, tool in the dev menu) lets the weapon stay drawn inside the no-weapon zones of the bases,
+-- so that spawned weapons can be tested without leaving the base. Without the info everything works as in the core file.
+-- Адаптация под SRP Freeplay: Eon
+
 local state_inside = 1
 local state_outside = 2
 
@@ -5,9 +10,14 @@ local state_outside = 2
 
 class "action_no_weapon"
 
+local function allowed()
+	return db.actor ~= nil and db.actor:has_info("fp_allow_weapon_zones")
+end
+
 function action_no_weapon:__init(zone, st)
 	self.zone = zone
 	self.st = st
+	self.hidden = false   -- this zone currently holds one hide_weapon() of the counter in bind_stalker
 end
 
 function action_no_weapon:reset_scheme()
@@ -26,6 +36,21 @@ function action_no_weapon:update()
 		end
 	else
 		self:switch_state(actor)
+		self:sync()
+	end
+end
+
+-- the switch can be turned on or off while the actor stands inside the zone
+function action_no_weapon:sync()
+	if self.state ~= state_inside then return end
+	if allowed() then
+		if self.hidden then
+			self.hidden = false
+			bind_stalker.restore_weapon()
+		end
+	elseif not self.hidden then
+		self.hidden = true
+		bind_stalker.hide_weapon()
 	end
 end
 
@@ -43,12 +68,18 @@ end
 
 function action_no_weapon:zone_enter()
 	self.state = state_inside
-	bind_stalker.hide_weapon()
+	if not allowed() and not self.hidden then
+		self.hidden = true
+		bind_stalker.hide_weapon()
+	end
 end
 
 function action_no_weapon:zone_leave()
 	self.state = state_outside
-	bind_stalker.restore_weapon()
+	if self.hidden then
+		self.hidden = false
+		bind_stalker.restore_weapon()
+	end
 end
 
 --------------------------------------------------------------------------------
