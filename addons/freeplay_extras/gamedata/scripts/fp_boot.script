@@ -3,7 +3,8 @@
 -- so they can only travel as a Lua variable of this module. That works only if the Lua state is not recreated between
 -- the menu and the start of a new game. This file measures it; nothing here changes the game.
 --
--- In the main menu:  F7 = remember a marker,  F8 = print the state to the log.
+-- In the main menu: the FIRST key press of any kind remembers a marker and prints the state; later, Tab prints it again.
+-- (No dedicated key: F-keys are rebindable by the player and used by SRP, so this test listens to whatever key is pressed.)
 -- At the start of a new game the state is printed again (freeplay_mode.on_new_game).
 -- Compare the "boot" ids: the same id in the menu and in the game = the Lua state survived.
 -- The log lines start with "[fp_boot]".
@@ -32,6 +33,17 @@ end
 
 function report(where)
 	fp_log.always("[fp_boot] %s: boot=%s marker=%s", where, id(), tostring(pending))
+end
+
+local marked = false
+function on_menu_key(dik)
+	if not marked then
+		marked = true
+		mark()
+		report("menu")
+	elseif dik == DIK_keys.DIK_TAB then
+		report("menu")
+	end
 end
 
 function on_new_game()
