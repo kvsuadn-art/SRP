@@ -10,6 +10,12 @@
 -- main_menu:StartGame calls fp_start.on_menu_start(), which deletes the file unless the Freeplay window has just armed it.
 -- Format: text, one "key=value" per line:  freeplay=1, difficulty=gd_stalker, o_<option id>=0|1.
 
+-- log through the addon logger when it is installed, plain error_log otherwise (this script lives in the core)
+local function log(fmt, ...)
+	local msg = string.format(fmt, ...)
+	if fp_log then fp_log.always("%s", msg) else error_log(msg) end
+end
+
 local FILE, LAST = "fp_start.tmp", "fp_start_last.tmp"
 local armed = false
 
@@ -74,7 +80,7 @@ function write(difficulty, opt)
 		end
 	end)
 	armed = ok
-	fp_log.always("[fp_start] menu: request written: %s %s", tostring(ok), tostring(err or difficulty))
+	log("[fp_start] menu: request written: %s %s", tostring(ok), tostring(err or difficulty))
 	return ok
 end
 
@@ -84,7 +90,7 @@ function on_menu_open()
 	armed = false
 	if read_file(FILE) ~= nil then
 		remove_file(FILE)
-		fp_log.always("%s", "[fp_start] menu opened: old request file deleted")
+		log("%s", "[fp_start] menu opened: old request file deleted")
 	end
 end
 
@@ -108,6 +114,6 @@ function on_new_game()
 			on[#on + 1] = o.id
 		end
 	end
-	fp_log.always("[fp_start] new game: Freeplay from the menu, difficulty=%s, options on: %s", tostring(t.difficulty), table.concat(on, ","))
+	log("[fp_start] new game: Freeplay from the menu, difficulty=%s, options on: %s", tostring(t.difficulty), table.concat(on, ","))
 	return true
 end

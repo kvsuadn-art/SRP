@@ -17,12 +17,19 @@ function enable()
 	if not has_alife_info(INFO) then
 		db.actor:give_info_portion(INFO)
 	end
+	-- skip the Marsh intro scenes (read by scripts\marsh\mar_intro_*.ltx)
+	local ini = ini_file("misc\\freeplay.ltx")
+	if utils.cfg_get_bool(ini, "freeplay", "skip_intro", nil, false, true) and not has_alife_info("fp_skip_intro") then
+		db.actor:give_info_portion("fp_skip_intro")
+	end
 end
 
 -- Called once per new game from bind_stalker, in actor_binder:net_spawn, i.e. before any object's logic is
 -- initialized: restrictors and NPCs initialize their logic on their own first update and must already see
 -- the mode flag, otherwise they would start in their story sections.
 function on_new_game()
+	-- the Freeplay button of the main menu (fp_start.script) wins; without its request misc\freeplay.ltx [freeplay] enabled decides
+	if fp_start.on_new_game() then return end
 	local ini = ini_file("misc\\freeplay.ltx")
 	if utils.cfg_get_bool(ini, "freeplay", "enabled", nil, false, false) then
 		enable()
