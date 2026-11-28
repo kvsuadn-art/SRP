@@ -11,6 +11,6 @@ on_info = {+agru_teleport_complete} sr_idle@end %=enable_level_changer(1026) =di
 
 [sr_idle@end]
 
-; Freeplay: both underground entrances stay open
+; Freeplay: both underground entrances stay open; 1028 is shut by the story blockpost scene (duty_blokpost_leader), which does not run
 [sr_idle@fp_open]
-on_info = sr_idle@end %=enable_level_changer(1025) =enable_level_changer(1026)%
+on_info = sr_idle@end %=enable_level_changer(1025) =enable_level_changer(1026) =enable_level_changer(1028)%

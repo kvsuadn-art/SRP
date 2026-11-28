@@ -1327,6 +1327,93 @@
 			</phrase>
 		</phrase_list>
 	</dialog>
+	<!-- Freeplay: copy of agr_leader_join_duty with srp_freeplay instead of the story flag agru_open_story_door (no OR in dialog xml).
+	     Listed in the actor_dialog of the Duty commander next to the original. -->
+	<dialog id="agr_leader_join_duty_fp">
+		<has_info>agr_duty_first_join</has_info>
+		<has_info>srp_freeplay</has_info>
+		<precondition>dialogs.actor_not_in_dolg</precondition>
+		<phrase_list>
+			<phrase id="66666666">
+				<text>agr_leader_join_duty_66666666</text>
+			</phrase>
+			<phrase id="33">
+				<text>agr_leader_join_duty_33</text>
+				<dont_has_info>srp_freeplay</dont_has_info>
+			</phrase>
+			<phrase id="55">
+				<text>agr_leader_join_duty_55</text>
+				<precondition>dialogs.actor_in_bandit</precondition>
+				<has_info>srp_freeplay</has_info>
+				<next>444</next>
+				<next>445</next>
+			</phrase>
+			<phrase id="77">
+				<text>agr_leader_join_duty_77</text>
+				<precondition>dialogs.actor_in_dolg</precondition>
+			</phrase>
+			<phrase id="66">
+				<text>agr_leader_join_duty_66</text>
+				<precondition>dialogs.actor_not_in_bandit</precondition>
+				<precondition>dialogs.actor_not_in_stalker</precondition>
+				<has_info>srp_freeplay</has_info>
+				<next>444</next>
+				<next>445</next>
+			</phrase>
+			<phrase id="44">
+				<text>agr_leader_join_duty_44</text>
+				<precondition>dialogs.actor_in_stalker</precondition>
+				<has_info>srp_freeplay</has_info>
+				<next>444</next>
+				<next>445</next>
+			</phrase>
+			<phrase id="445">
+				<text>agr_leader_join_duty_44444</text>
+			</phrase>
+			<phrase id="44444">
+				<text>agr_leader_join_duty_44444</text>
+				<next>444444</next>
+			</phrase>
+			<phrase id="444444">
+				<text>agr_leader_join_duty_444444</text>
+				<next>4444444</next>
+			</phrase>
+			<phrase id="4444444">
+				<text>agr_leader_join_duty_4444444</text>
+				<next>44444444</next>
+			</phrase>
+			<phrase id="444">
+				<text>agr_leader_join_duty_444</text>
+				<next>4444</next>
+			</phrase>
+			<phrase id="4444">
+				<text>agr_leader_join_duty_4444</text>
+				<next>44444</next>
+				<next>44445</next>
+			</phrase>
+			<phrase id="0">
+				<text>agr_leader_join_duty_0</text>
+				<precondition>dialogs.actor_not_in_dolg</precondition>
+				<next>33</next>
+				<next>44</next>
+				<next>55</next>
+				<next>66</next>
+			</phrase>
+			<phrase id="44445">
+				<text>agr_leader_join_duty_44445</text>
+				<next>44444444</next>
+			</phrase>
+			<phrase id="44444444">
+				<text>agr_leader_join_duty_44444444</text>
+				<action>dialogs.actor_set_dolg</action>
+				<action>dialogs_agroprom.transfer_items_dolg</action>
+				<next>444444444</next>
+			</phrase>
+			<phrase id="444444444">
+				<text>agr_leader_join_duty_444444444</text>
+			</phrase>
+		</phrase_list>
+	</dialog>
 <!--
 	<dialog id="agr_dialog_go_to_leader">
 		<phrase_list>

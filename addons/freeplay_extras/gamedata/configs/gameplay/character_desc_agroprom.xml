@@ -88,6 +88,7 @@
 		<start_dialog>agr_leader_hello_dialog</start_dialog>
 		<actor_dialog>agr_leader_first_join</actor_dialog>
 		<actor_dialog>agr_leader_join_duty</actor_dialog>
+		<actor_dialog>agr_leader_join_duty_fp</actor_dialog>
 		<actor_dialog>agr_leader_about_dolg</actor_dialog>
 		<actor_dialog>agr_leader_about_zone</actor_dialog>
 		<actor_dialog>treasure_dialog</actor_dialog>
