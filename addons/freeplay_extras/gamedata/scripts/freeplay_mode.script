@@ -14,11 +14,20 @@ function is_freeplay()
 	return has_alife_info(INFO)
 end
 
+-- Freeplay does not issue storyline tasks (the story chains are not run), EXCEPT the side quests listed in
+-- misc\freeplay.ltx [storyline_tasks_allowed]: their dialogs and logic work in Freeplay, so their PDA tasks must too.
+-- Used by xr_effects.give_inited_task and task_manager.select_task. section = the task section of tm_*.ltx.
+function task_allowed(section)
+	if section == nil then return false end
+	local ini = ini_file("misc\\freeplay.ltx")
+	return ini:line_exist("storyline_tasks_allowed", tostring(section))
+end
+
 function enable()
 	if not has_alife_info(INFO) then
 		db.actor:give_info_portion(INFO)
 	end
-	-- skip the Marsh intro scenes: the info portion is read by the addon copies of scripts\marsh\mar_intro_*.ltx
+	-- skip the Marsh intro scenes (read by scripts\marsh\mar_intro_*.ltx)
 	local ini = ini_file("misc\\freeplay.ltx")
 	if utils.cfg_get_bool(ini, "freeplay", "skip_intro", nil, false, true) and not has_alife_info("fp_skip_intro") then
 		db.actor:give_info_portion("fp_skip_intro")

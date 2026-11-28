@@ -385,7 +385,7 @@ end
 function CRandomTask:select_task(type, obj, faction)
 
 	-- Freeplay: do not issue storyline tasks. Callers must handle a nil result.
-	if type == "storyline" and freeplay_mode.is_freeplay() then
+	if type == "storyline" and freeplay_mode.is_freeplay() and not freeplay_mode.task_allowed(obj) then
 		return nil
 	end
 

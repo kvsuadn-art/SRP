@@ -75,8 +75,8 @@
 
 - `bind_stalker` — выставляет режим в `actor_binder:net_spawn` *до* инициализации логики объектов; вызовы новостей и флешек.
 - `xr_conditions` — условия `is_freeplay`, `actor_rank_ge(N)`.
-- `xr_effects` — эффекты `freeplay_give_start_equipment`, `freeplay_prepare_world`; сюжетные задания не выдаются.
-- `task_manager` — в режиме Фриплей `storyline`-задания не выдаются (`nil`), вызывающий код это учитывает.
+- `xr_effects` — эффекты `freeplay_give_start_equipment`, `freeplay_prepare_world`; сюжетные задания не выдаются (кроме разрешённых списком, см. `task_manager`).
+- `task_manager` — в режиме Фриплей `storyline`-задания не выдаются (`nil`), вызывающий код это учитывает. Исключение: побочные квесты из списка `[storyline_tasks_allowed]` в `freeplay.ltx` (Свалка, Кордон; список пополняется по уровням), их задания в КПК выдаются как обычно.
 - `xr_motivator` — хук «Деньги с трупов».
 - `xr_surge_hide` — выбросы на всех локациях без сюжетных условий.
 - `guiders_table` — проводники работают без прохождения сюжета.
