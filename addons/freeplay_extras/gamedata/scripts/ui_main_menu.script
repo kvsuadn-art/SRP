@@ -13,6 +13,7 @@ function main_menu:__init() super()
 	if _s ~= nil then
 		_s.execute_user_settings()
 	end
+	fp_start.on_menu_open() -- Freeplay extras: a request file left by an earlier run is deleted when the menu opens
 	self.mbox_mode = 0
 	self:InitControls()
 	self:InitCallBacks()

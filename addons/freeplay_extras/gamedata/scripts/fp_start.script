@@ -64,8 +64,10 @@ function write(difficulty, opt)
 		lines[#lines + 1] = "o_" .. o.id .. "=" .. (opt[o.id] and "1" or "0")
 	end
 	local text = table.concat(lines, "\n") .. "\n"
+	remove_file(FILE)                  -- an old file is deleted first, then the new one is created (never an overwrite in place)
 	local ok, err = pcall(function()
 		for _, n in ipairs({ FILE, LAST }) do
+			if n == LAST then remove_file(LAST) end
 			local f = io.open(path(n), "w")
 			f:write(text)
 			f:close()
@@ -74,6 +76,16 @@ function write(difficulty, opt)
 	armed = ok
 	fp_log.always("[fp_start] menu: request written: %s %s", tostring(ok), tostring(err or difficulty))
 	return ok
+end
+
+-- menu side: called when the main menu is created (main_menu:__init): a request file that an earlier run left behind
+-- (crash, window closed by killing the game) is deleted, nothing carries over
+function on_menu_open()
+	armed = false
+	if read_file(FILE) ~= nil then
+		remove_file(FILE)
+		fp_log.always("%s", "[fp_start] menu opened: old request file deleted")
+	end
 end
 
 -- menu side: called by main_menu:StartGame of every new game
