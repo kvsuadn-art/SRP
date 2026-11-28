@@ -787,3 +787,9 @@ end
 function actor_is_talking()
 	return pda.dialog_closed == false
 end
+
+-- Freeplay: skip the Marsh intro scenes (misc\freeplay.ltx [freeplay] skip_intro, default on); used in mar_intro_zone/mar_intro_camera
+function fp_skip_intro()
+	local ini = ini_file("misc\\freeplay.ltx")
+	return utils.cfg_get_bool(ini, "freeplay", "skip_intro", nil, false, true)
+end

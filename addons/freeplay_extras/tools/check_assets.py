@@ -189,7 +189,8 @@ def main():
         import re
         for m in re.finditer(rb"particles\\[A-Za-z0-9_]+\x00([\x20-\x7e]+)\x00", open(pxr, "rb").read()):
             for t in norm(m.group(1).decode("latin1")).split(","):      # distortion sprites carry two textures: "a,b"
-                if len(t) >= 4 and not re.search(r"\.(tga|bmp)$", t):   # ("#", .tga/.bmp: editor leftovers, the base game has them too)
+                t = re.sub(r"\.(tga|bmp)$", "", t)       # the engine strips the extension of the stored name
+                if len(t) >= 4:                         # ("#" is an editor placeholder)
                     particle_tex.add(t)
 
     refs = {}   # (kind, target) -> set(sources)

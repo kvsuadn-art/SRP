@@ -2,7 +2,9 @@
 active = sr_idle
 
 [sr_idle]
-on_info = {+mar_intro_start} sr_cutscene
+; Freeplay with skip_intro: no cutscene (see mar_intro_zone.ltx)
+on_info = {+mar_intro_start +srp_freeplay =fp_skip_intro} nil
+on_info2 = {+mar_intro_start} sr_cutscene
 
 [sr_cutscene]
 point = mar_intro_scene_2_actor_walk

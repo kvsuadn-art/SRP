@@ -36,15 +36,24 @@ function on_update(delta)
 		local _, name = ini:r_line("list", i, "", "")
 		local x, y, z, lv, gv = string.match(ini:r_string(name, "pos"),
 			"([%-%d%.]+)%s*,%s*([%-%d%.]+)%s*,%s*([%-%d%.]+)%s*,%s*(%d+)%s*,%s*(%d+)")
+		local se = nil
 		if ini:line_exist(name, "replaces") then
 			local old = alife():object(ini:r_string(name, "replaces"))
-			fp_log.always("%s", "[fp_stash] " .. name .. ": decoration " .. ini:r_string(name, "replaces") .. (old and " found, removed" or " NOT found"))
-			if old then alife():release(old, true) end
+			if old and old:section_name() == "inventory_box" then
+				-- all.spawn of the addon already has the box (OGSM way): a level object stays on the table, we only add the map spot
+				se = old
+				fp_log.always("%s", "[fp_stash] " .. name .. ": box from all.spawn id " .. old.id)
+			else
+				fp_log.always("%s", "[fp_stash] " .. name .. ": decoration " .. ini:r_string(name, "replaces") .. (old and " found, removed (old all.spawn)" or " NOT found"))
+				if old then alife():release(old, true) end
+			end
 		end
-		local se = alife():create(ini:r_string(name, "section"), vector():set(tonumber(x), tonumber(y), tonumber(z)), tonumber(lv), tonumber(gv))
-		fp_log.always("%s", "[fp_stash] " .. name .. ": box " .. (se and ("created id " .. se.id) or "NOT created"))
-		if se and ini:line_exist(name, "angle") then
-			pcall(function() se.angle = vector():set(0, ini:r_float(name, "angle"), 0) end)
+		if se == nil then   -- fallback: original all.spawn (scripted box, may fall on the floor)
+			se = alife():create(ini:r_string(name, "section"), vector():set(tonumber(x), tonumber(y), tonumber(z)), tonumber(lv), tonumber(gv))
+			fp_log.always("%s", "[fp_stash] " .. name .. ": box " .. (se and ("created id " .. se.id) or "NOT created"))
+			if se and ini:line_exist(name, "angle") then
+				pcall(function() se.angle = vector():set(0, ini:r_float(name, "angle"), 0) end)
+			end
 		end
 		if se and level.map_has_object_spot(se.id, "treasure") == 0 then
 			level.map_add_object_spot_ser(se.id, "treasure", game.translate_string(ini:r_string(name, "title")))

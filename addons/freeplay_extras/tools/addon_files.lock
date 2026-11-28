@@ -972,6 +972,7 @@ sounds/weapons/whine_1.ogg
 sounds/weapons/whine_2.ogg
 sounds/weapons/whine_3.ogg
 sounds/weapons/whine_4.ogg
+spawns/all.spawn
 textures/act/act_arm_1_exo.dds
 textures/act/act_arm_2_exo.dds
 textures/act/act_arm_clsky.dds
@@ -1146,6 +1147,7 @@ textures/glow/glow_blue.dds
 textures/glow/glow_ghost.dds
 textures/pfx/pfx_dist_lens_base.dds
 textures/pfx/pfx_shells2.dds
+textures/pfx/pfx_sparks1.dds
 textures/pfx/pfx_sparks2.dds
 textures/pfx/r_pop/shells/12ga.dds
 textures/pfx/r_pop/shells/12ga.thm
