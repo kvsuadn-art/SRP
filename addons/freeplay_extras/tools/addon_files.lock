@@ -553,6 +553,7 @@ scripts/ogsm_packet.script
 scripts/ogsm_rare_items_dialogs.script
 scripts/ogsm_rare_items_manager.script
 scripts/ogsm_rt_manager.script
+scripts/sr_no_weapon.script
 scripts/ui_cheat_cs.script
 scripts/ui_cheat_main.script
 scripts/ui_main_menu.script

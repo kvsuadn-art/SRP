@@ -35,6 +35,7 @@
 	<info_portion id="fp_sleep"/>
 	<info_portion id="fp_items"/>
 	<info_portion id="fp_items_off"/>
+	<info_portion id="fp_allow_weapon_zones"/>
 	<info_portion id="fp_stash"/>
 	<info_portion id="fp_stash_done"/>
 	<info_portion id="fp_stash_done2"/>
