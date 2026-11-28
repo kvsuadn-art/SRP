@@ -1,6 +1,6 @@
 -- Copyright 2026 Eon (SRP Freeplay: Eon), Freeplay Extras 0.1.
 -- The Freeplay page of the main menu: the same menu as "New game" (difficulty list, same background and "shniaga" menu), plus a
--- panel on the right with the Freeplay options (texture of the sleep dialog) and the description of the option last clicked.
+-- panel on the right with the Freeplay options (the dark frame of the spawn menu description, real check boxes as in the video options) and the description of the option last clicked.
 -- Clicking a difficulty starts a new game in Freeplay mode with the options chosen. Layout: configs\ui\ui_fp_start.xml (+ _16).
 -- Opened by main_menu:OnButton_freeplay_clicked (addon copy of ui_main_menu.script); data and the hand-over: fp_start.script.
 -- The engine opens the second page of the menu only for a button named btn_new_game, so this page is a window of its own that
@@ -28,15 +28,18 @@ function fp_start_dialog:InitControls()
 	xml:ParseFile("ui_fp_start.xml")
 	xml:InitStatic("background", self)
 	self.shniaga = xml:InitMMShniaga("shniaga_wnd", self)
-	xml:InitStatic("panel_opts", self)
-	xml:InitStatic("panel_hint", self)
+	xml:InitFrame("panel_opts", self)
+	xml:InitFrame("panel_hint", self)
 	xml:InitStatic("cap_opts", self)
 	self.hint = xml:InitStatic("hint", self)
-	self.opt_btn = {}
-	for i = 1, #fp_start.options do
-		local b = xml:Init3tButton("options:btn_opt_" .. i, self)
-		self:Register(b, "btn_opt_" .. i)
-		self.opt_btn[i] = b
+	self.chk = {}
+	for i, o in ipairs(fp_start.options) do
+		local c = xml:InitCheck("options:chk_" .. i, self)
+		self:Register(c, "chk_" .. i)
+		c:SetCheck(self.opt[o.id] == true)
+		self.chk[i] = c
+		local cap = xml:InitStatic("options:cap_" .. i, self)
+		cap:SetText(game.translate_string(o.name))
 	end
 end
 
@@ -46,7 +49,7 @@ function fp_start_dialog:InitCallBacks()
 	end
 	self:AddCallback("btn_fp_back", ui_events.BUTTON_CLICKED, self.OnBack, self)
 	for i = 1, #fp_start.options do
-		self:AddCallback("btn_opt_" .. i, ui_events.BUTTON_CLICKED, function() self:OnOpt(i) end, self)
+		self:AddCallback("chk_" .. i, ui_events.BUTTON_CLICKED, function() self:OnOpt(i) end, self)
 	end
 end
 
@@ -55,15 +58,11 @@ function fp_start_dialog:Show(f)
 end
 
 function fp_start_dialog:Refresh()
-	for i, o in ipairs(fp_start.options) do
-		local mark = self.opt[o.id] and "[x]  " or "[    ]  "
-		self.opt_btn[i]:SetText(mark .. game.translate_string(o.name))
-	end
 end
 
 function fp_start_dialog:OnOpt(i)
 	local o = fp_start.options[i]
-	self.opt[o.id] = not self.opt[o.id]
+	self.opt[o.id] = self.chk[i]:GetCheck()
 	self.hint:SetText(game.translate_string(o.descr))
 	self:Refresh()
 end

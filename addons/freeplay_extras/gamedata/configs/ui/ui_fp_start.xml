@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 <!-- Freeplay extras: the Freeplay page of the main menu (scripts\ui_fp_start.script). The background and the menu are the ones of ui_mm_main.xml (same look as "New game");
-     the page lists only the difficulties; the panels on the right (texture of the sleep dialog) carry the options and their description. -->
+     the page lists only the difficulties; the panels on the right (the dark frame of the spawn menu description) carry the options and their description. -->
 <w>
   <background x="0" y="0" width="1024" height="768">
     <auto_static x="574" y="0" width="622" height="542" stretch="1">
@@ -75,15 +75,21 @@
 
 	<menu_sound random="0"></menu_sound>
 
-	<panel_opts x="455" y="425" width="540" height="195" stretch="1"><texture x="0" y="154" width="748" height="324">ui\ui_sleep_dialog.dds</texture></panel_opts>
-	<panel_hint x="455" y="624" width="540" height="124" stretch="1"><texture x="0" y="0" width="656" height="150">ui\ui_sleep_dialog.dds</texture></panel_hint>
-	<cap_opts x="478" y="431" width="400" height="24"><text font="graffiti19" r="255" g="210" b="63" align="l">fp_menu_opts</text></cap_opts>
-	<hint x="478" y="640" width="500" height="92"><text font="letterica16" r="216" g="186" b="140" align="l" complex_mode="1"/></hint>
+	<panel_opts x="455" y="425" width="540" height="195"><texture>ui_tablist_textbox</texture></panel_opts>
+	<panel_hint x="455" y="628" width="540" height="120"><texture>ui_tablist_textbox</texture></panel_hint>
+	<cap_opts x="480" y="432" width="400" height="24"><text font="graffiti19" r="255" g="210" b="63" align="l">fp_menu_opts</text></cap_opts>
+	<hint x="470" y="638" width="510" height="100"><text font="letterica16" r="216" g="186" b="140" align="l" complex_mode="1"/></hint>
 	<options>
-		<btn_opt_1 x="478" y="458" width="496" height="28"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_1>
-		<btn_opt_2 x="478" y="487" width="496" height="28"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_2>
-		<btn_opt_3 x="478" y="516" width="496" height="28"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_3>
-		<btn_opt_4 x="478" y="545" width="496" height="28"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_4>
-		<btn_opt_5 x="478" y="574" width="496" height="28"><text font="graffiti19" align="l"/><texture>ui_button_ordinary</texture><text_color><e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/></text_color></btn_opt_5>
+		<chk_1 x="480" y="462" width="30" height="21"/>
+		<cap_1 x="520" y="461" width="460" height="24"><text font="letterica16" r="216" g="186" b="140" align="l"/></cap_1>
+		<chk_2 x="480" y="492" width="30" height="21"/>
+		<cap_2 x="520" y="491" width="460" height="24"><text font="letterica16" r="216" g="186" b="140" align="l"/></cap_2>
+		<chk_3 x="480" y="522" width="30" height="21"/>
+		<cap_3 x="520" y="521" width="460" height="24"><text font="letterica16" r="216" g="186" b="140" align="l"/></cap_3>
+		<chk_4 x="480" y="552" width="30" height="21"/>
+		<cap_4 x="520" y="551" width="460" height="24"><text font="letterica16" r="216" g="186" b="140" align="l"/></cap_4>
+		<chk_5 x="480" y="582" width="30" height="21"/>
+		<cap_5 x="520" y="581" width="460" height="24"><text font="letterica16" r="216" g="186" b="140" align="l"/></cap_5>
 	</options>
+
 </w>
