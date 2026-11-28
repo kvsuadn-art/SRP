@@ -16,6 +16,7 @@ CORE = os.path.join(ROOT, "gamedata", "configs")
 CACHE = os.path.join(ADDON, "spawn_list.ltx")
 # sections that are spawnable by the rule above but must not be in the menu
 IGNORE = {
+    "mounted_weapon",                               # W_MOUNTD, no inv_weight: spawning it as an item is a fatal error (b35 log)
     "skill_book",                                   # base section of the skill books
     "electro_chimera", "psy_burer",                 # defined in m_*.ltx copies but not used by fp_squads
     "zombie_kamikaze", "zombie_plague",             # (visuals and behaviour not verified)
