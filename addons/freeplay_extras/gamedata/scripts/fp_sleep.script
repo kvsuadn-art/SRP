@@ -25,6 +25,7 @@
 
 local TAG = "[fp_sleep] "
 local IDLE_MS = 5000
+local BAG_GIVEN, BAG_NEED = "fp_sleep_bag_given", "fp_sleep_bag_need"
 local SLEEP_MS = 1000
 local FADE_ID = 76424
 local ini = ini_file("misc\\fp_sleep.ltx")
@@ -102,6 +103,7 @@ function on_item_use(obj)
 		tip("st_fp_sleep_no_place") return
 	end
 	if not is_night() then tip("st_fp_sleep_not_tired") return end
+	db.actor:give_info_portion(BAG_NEED)   -- the bag is eaten: hand out a new one (see on_update)
 	start_sleep(math.random(ini:r_u32("settings", "min_hours"), ini:r_u32("settings", "max_hours")))
 end
 
@@ -234,8 +236,15 @@ function on_update(delta)
 	idle_ticks = idle_ticks + 1
 	if idle_ticks >= IDLE_MS / SLEEP_MS then
 		idle_ticks = 0
-		if act:object("sleeping_bag") == nil then
+		-- the bag is consumed by use, so it is handed out again only after a use (info fp_sleep_bag_need) and once at the start (info
+		-- fp_sleep_bag_given). act:object() does not see a bag put into a stash box: checking "no bag in the inventory" gave a new bag every time
+		-- one was stored (b84).
+		if not has_alife_info(BAG_GIVEN) or (has_alife_info(BAG_NEED) and act:object("sleeping_bag") == nil) then
+			act:give_info_portion(BAG_GIVEN)
+			act:disable_info_portion(BAG_NEED)
 			dialogs.relocate_item_section_to_actor(nil, nil, "sleeping_bag", 1)
+		elseif has_alife_info(BAG_NEED) then
+			act:disable_info_portion(BAG_NEED)   -- the bag is still in the inventory (the use was cancelled)
 		end
 	end
 end

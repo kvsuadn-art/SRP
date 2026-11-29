@@ -109,7 +109,7 @@
 | `configs/text/eng/{fp_extras,st_rt_dialogs,fp_outfits,fp_weapons}.xml`, `configs/text/<язык>/fp_en_fallback.xml` | английская локализация аддона (628 строк: квесты, диалоги, торговцы, тайники, задания «рт», описания); русская и английская полные, остальные 7 языков показывают английский текст вместо сырых id. Проверка: `tools/check_refs.py` |
 | `tools/check_refs.py` | проверка логических ссылок до запуска игры: узлы прицелов, секции, функции диалогов и логики, info_portion, диалоги, строки (eng и rus), id текстур UI; `--core` добавляет файлы ядра |
 | `configs/ui/scopes.xml`, `scopes_16.xml`, `configs/ui/textures_descr/ui_wpn_crosshair_4x34.xml`, `textures/wpn/wpn_crosshair_4x34.dds` | копии оригинала + узел `wpn_crosshair_4x34` (прицел ПУ из Ermak, съёмный на `wpn_m1891`, предмет `wpn_addon_scope_pu`); без него вылет «XML node not found» при прицеливании |
-| `configs/spawn_list.ltx` | новый (снимок списка секций) |
+| `configs/spawn_list.ltx` | новый (снимок списка секций; при первом открытии спавн-меню за запуск игры список пересобирается заново и файл перезаписывается, снимок остаётся запасным) |
 | `tools/check_spawn_list.py` | новый: проверка, что все спавнимые секции аддона есть в снимке |
 | `scripts/ui_main_menu.script` | копия ядра + 1 строка |
 | `scripts/fp_binder.script` | `use_object` → сигнал `on_item_use` |

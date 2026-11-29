@@ -211,9 +211,23 @@ local function write_cache()
 	return true
 end
 
+-- classes added by other mods (new_clsids) join the table once; used by main() and rescan() (b84: rescan skipped it, so
+-- the items of those classes were missing from the list after a rescan)
+local function add_new_classes()
+	for k,t in pairs(new_clsids) do
+		for _,v in ipairs(t) do
+			if clsid[v] then
+				if classes[k]==nil then classes[k]={} end
+				classes[k][clsid[v]] = true
+			end
+		end
+	end
+end
+
 -- the menu button "Обновить": scan system.ltx again, rewrite the cache. Returns the table or nil when nothing was found.
 function rescan()
 	included = {"system.ltx"}
+	add_new_classes()
 	for k in pairs(classes) do sections[k] = {} end
 	this.collect()
 	local found = 0
@@ -225,15 +239,7 @@ function rescan()
 end
 
 function main()
-	-- добавим в таблицу новые классы, если они есть
-	for k,t in pairs(new_clsids) do
-		for _,v in ipairs(t) do
-			if clsid[v] then
-				if classes[k]==nil then classes[k]={} end
-				classes[k][clsid[v]] = true
-			end
-		end
-	end
+	add_new_classes()
 	-- Чтобы не вылетало при открытии незаполненной вкладки
 	for k in pairs(classes) do sections[k] = {} end
 	

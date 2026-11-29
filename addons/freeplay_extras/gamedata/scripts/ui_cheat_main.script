@@ -64,7 +64,9 @@ end
 function start_menu(owner, tab)
 	gameIsOn = (level.present() and db.actor and db.actor:alive())
 	if cheat_list == nil then
-		local tmp = collect_sections.main()
+		-- b84: the first opening after the game start rebuilds the list from scratch (rewrites configs\spawn_list.ltx, so
+		-- no item is missing because of a stale cache); main() (read the cache) stays as the fallback when the scan finds nothing
+		local tmp = collect_sections.rescan() or collect_sections.main()
 		local total = 0
 		for k,v in pairs(tmp) do total = total + #v end
 		if total == 0 then
