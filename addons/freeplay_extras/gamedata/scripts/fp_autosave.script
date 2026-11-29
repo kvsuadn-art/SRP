@@ -3,13 +3,13 @@
 -- Quests given by themselves (not from a dialog) are not saved: while the player talks to a quest giver it is quiet around. The save is
 -- made when the dialog is closed (not at the moment of the request: the quest is given from a dialog action), the normal engine command
 -- "save <name>", like a manual save; the module keeps no state in the savegame. Old saves with the prefix are deleted (the newest 'keep' stay).
--- Called from fp_tasks.give(). Switch: info srp_freeplay or fp_autosave, and [settings] enabled in misc\fp_autosave.ltx.
+-- Called from fp_tasks.give(). Switch: the option "Quest autosave" of the Freeplay window (info fp_opt_autosave; fp_autosave = dev switch), and [settings] enabled in misc\fp_autosave.ltx.
 -- Описание на русском:
 -- fp_autosave: сохранение, когда игрок БЕРЁТ квест Freeplay в диалоге, с названием квеста (идея: автосохранения заданий Зова Припяти).
 -- Квесты, выданные сами (не из диалога), не сохраняются: пока игрок говорит с заказчиком, вокруг тихо. Сохранение делается после
 -- закрытия диалога (не в момент запроса: квест выдаётся из действия диалога), обычной командой движка "save <имя>", как ручное; в сейв
 -- модуль ничего не пишет. Старые сохранения с префиксом удаляются (остаются новейшие 'keep'). Вызывается из fp_tasks.give().
--- Включение: info srp_freeplay или fp_autosave и [settings] enabled в misc\fp_autosave.ltx.
+-- Включение: опция «Автосохранение квестов» окна Фриплея (info fp_opt_autosave; fp_autosave — для разработки) и [settings] enabled в misc\fp_autosave.ltx.
 
 local TAG = "[fp_autosave] "
 local ini = ini_file("misc\\fp_autosave.ltx")
@@ -28,7 +28,8 @@ local function str(key, default)
 end
 
 function is_enabled()
-	return (has_alife_info("srp_freeplay") or has_alife_info("fp_autosave")) and num("enabled", 1) ~= 0
+	-- b89: only when the option "Quest autosave" of the Freeplay window was chosen at the start (info fp_opt_autosave); fp_autosave = dev switch
+	return (has_alife_info("fp_opt_autosave") or has_alife_info("fp_autosave")) and num("enabled", 1) ~= 0
 end
 
 function attach(m)

@@ -15,6 +15,7 @@
 	<info_portion id="fp_allow_weapon_zones"/>
 	<info_portion id="fp_opt_money"/>
 	<info_portion id="fp_opt_news"/>
+	<info_portion id="fp_opt_autosave"/>
 	<info_portion id="fp_flash_flesh_up_ac_mp5"/>
 	<info_portion id="fp_flash_flesh_up_bd_mp5"/>
 	<info_portion id="fp_flash_flesh_up_a_novice_outfit"/>

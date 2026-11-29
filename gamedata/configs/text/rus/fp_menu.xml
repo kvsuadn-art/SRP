@@ -35,4 +35,10 @@
 	<string id="fp_menu_opt_news_d">
 		<text>Раз в 20-40 игровых минут на КПК приходят новости: сводки группировок, потери, слухи (тексты из PostScript, только на русском).</text>
 	</string>
+	<string id="fp_menu_opt_autosave">
+		<text>Автосохранение квестов</text>
+	</string>
+	<string id="fp_menu_opt_autosave_d">
+		<text>Когда вы берёте задание в разговоре, игра сохраняется (после закрытия диалога) в файл «quest - название задания»; остаются 10 последних. Работает с аддоном Freeplay Extras.</text>
+	</string>
 </string_table>

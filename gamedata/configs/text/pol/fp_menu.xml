@@ -35,4 +35,10 @@
 	<string id="fp_menu_opt_news_d">
 		<text>Every 20-40 game minutes the PDA shows news: faction reports, losses, rumours (texts from PostScript, Russian only).</text>
 	</string>
+	<string id="fp_menu_opt_autosave">
+		<text>Quest autosave</text>
+	</string>
+	<string id="fp_menu_opt_autosave_d">
+		<text>When you take a task in a conversation, the game is saved (after the dialog closes) to a file "quest - task name"; the last 10 are kept. Works with the Freeplay Extras addon.</text>
+	</string>
 </string_table>

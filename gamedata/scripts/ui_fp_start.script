@@ -69,6 +69,9 @@ end
 
 function fp_start_dialog:OnDifficulty(i)
 	local diff = fp_start.difficulties[i]
+	-- b89: the state is read from the check boxes at this moment, not from the table that the click handler fills (that table could
+	-- differ from what the player sees: an option remembered from the last time stayed on after the click)
+	for k, o in ipairs(fp_start.options) do self.opt[o.id] = self.chk[k]:GetCheck() end
 	if not fp_start.write(diff, self.opt) then
 		self.hint:SetText("ERROR: the request file could not be written (see the log)")
 		return
