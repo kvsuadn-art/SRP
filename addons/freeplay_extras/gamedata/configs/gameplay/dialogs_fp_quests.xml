@@ -403,4 +403,98 @@
 			<phrase id="1"><text>val_sos_rescue_bus_dialog_6</text></phrase>
 		</phrase_list>
 	</dialog>
+	<dialog id="gar_hunt_night_chimera_give">
+		<precondition>fp_quests.gar_hunt_night_chimera_available</precondition>
+		<dont_has_info>gar_hunt_night_chimera_start</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>gar_hunt_night_chimera_dialog_1</text><next>1</next></phrase>
+			<phrase id="1"><text>gar_hunt_night_chimera_dialog_2</text><next>100</next><next>200</next></phrase>
+			<phrase id="100"><text>fp_quest_yes</text><action>fp_quests.start</action><action>dialogs.break_dialog</action></phrase>
+			<phrase id="200"><text>fp_quest_no</text><action>dialogs.break_dialog</action></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="gar_hunt_night_chimera_complete">
+		<has_info>gar_hunt_night_chimera_complete</has_info>
+		<dont_has_info>gar_hunt_night_chimera_reward</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>gar_hunt_night_chimera_dialog_5</text><action>fp_quests.finish</action><next>1</next></phrase>
+			<phrase id="1"><text>gar_hunt_night_chimera_dialog_6</text></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_kolobok_give">
+		<precondition>fp_quests.yan_fetch_kolobok_available</precondition>
+		<dont_has_info>yan_fetch_kolobok_start</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_kolobok_dialog_1</text><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_kolobok_dialog_2</text><next>100</next><next>200</next></phrase>
+			<phrase id="100"><text>fp_quest_yes</text><action>fp_quests.start</action><action>dialogs.break_dialog</action></phrase>
+			<phrase id="200"><text>fp_quest_no</text><action>dialogs.break_dialog</action></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_kolobok_complete">
+		<precondition>fp_quests.has_yan_fetch_kolobok_item</precondition>
+		<has_info>yan_fetch_kolobok_start</has_info>
+		<dont_has_info>yan_fetch_kolobok_reward</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_kolobok_dialog_5</text><action>fp_quests.finish</action><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_kolobok_dialog_6</text></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_glassbeads_give">
+		<precondition>fp_quests.yan_fetch_glassbeads_available</precondition>
+		<dont_has_info>yan_fetch_glassbeads_start</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_glassbeads_dialog_1</text><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_glassbeads_dialog_2</text><next>100</next><next>200</next></phrase>
+			<phrase id="100"><text>fp_quest_yes</text><action>fp_quests.start</action><action>dialogs.break_dialog</action></phrase>
+			<phrase id="200"><text>fp_quest_no</text><action>dialogs.break_dialog</action></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_glassbeads_complete">
+		<precondition>fp_quests.has_yan_fetch_glassbeads_item</precondition>
+		<has_info>yan_fetch_glassbeads_start</has_info>
+		<dont_has_info>yan_fetch_glassbeads_reward</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_glassbeads_dialog_5</text><action>fp_quests.finish</action><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_glassbeads_dialog_6</text></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_battery_give">
+		<precondition>fp_quests.yan_fetch_battery_available</precondition>
+		<dont_has_info>yan_fetch_battery_start</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_battery_dialog_1</text><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_battery_dialog_2</text><next>100</next><next>200</next></phrase>
+			<phrase id="100"><text>fp_quest_yes</text><action>fp_quests.start</action><action>dialogs.break_dialog</action></phrase>
+			<phrase id="200"><text>fp_quest_no</text><action>dialogs.break_dialog</action></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_battery_complete">
+		<precondition>fp_quests.has_yan_fetch_battery_item</precondition>
+		<has_info>yan_fetch_battery_start</has_info>
+		<dont_has_info>yan_fetch_battery_reward</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_battery_dialog_5</text><action>fp_quests.finish</action><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_battery_dialog_6</text></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_dummy_give">
+		<precondition>fp_quests.yan_fetch_dummy_available</precondition>
+		<dont_has_info>yan_fetch_dummy_start</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_dummy_dialog_1</text><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_dummy_dialog_2</text><next>100</next><next>200</next></phrase>
+			<phrase id="100"><text>fp_quest_yes</text><action>fp_quests.start</action><action>dialogs.break_dialog</action></phrase>
+			<phrase id="200"><text>fp_quest_no</text><action>dialogs.break_dialog</action></phrase>
+		</phrase_list>
+	</dialog>
+	<dialog id="yan_fetch_dummy_complete">
+		<precondition>fp_quests.has_yan_fetch_dummy_item</precondition>
+		<has_info>yan_fetch_dummy_start</has_info>
+		<dont_has_info>yan_fetch_dummy_reward</dont_has_info>
+		<phrase_list>
+			<phrase id="0"><text>yan_fetch_dummy_dialog_5</text><action>fp_quests.finish</action><next>1</next></phrase>
+			<phrase id="1"><text>yan_fetch_dummy_dialog_6</text></phrase>
+		</phrase_list>
+	</dialog>
 </game_dialogs>

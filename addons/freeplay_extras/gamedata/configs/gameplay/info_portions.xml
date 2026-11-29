@@ -412,4 +412,20 @@
 	<info_portion id="gar_treasure_quest_reward_in_anomaly"/>
 	<info_portion id="gar_treasure_quest_old_pda"/>
 
+	<info_portion id="gar_hunt_night_chimera_start"/>
+	<info_portion id="gar_hunt_night_chimera_complete"/>
+	<info_portion id="gar_hunt_night_chimera_reward"/>
+	<info_portion id="yan_fetch_kolobok_start"/>
+	<info_portion id="yan_fetch_kolobok_complete"/>
+	<info_portion id="yan_fetch_kolobok_reward"/>
+	<info_portion id="yan_fetch_glassbeads_start"/>
+	<info_portion id="yan_fetch_glassbeads_complete"/>
+	<info_portion id="yan_fetch_glassbeads_reward"/>
+	<info_portion id="yan_fetch_battery_start"/>
+	<info_portion id="yan_fetch_battery_complete"/>
+	<info_portion id="yan_fetch_battery_reward"/>
+	<info_portion id="yan_fetch_dummy_start"/>
+	<info_portion id="yan_fetch_dummy_complete"/>
+	<info_portion id="yan_fetch_dummy_reward"/>
+
 </game_information_portions>

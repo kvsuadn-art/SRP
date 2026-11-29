@@ -1327,4 +1327,124 @@
 	<string id="st_fp_autosave_done">
 		<text>Сохранено: %s</text>
 	</string>
+	<string id="gar_hunt_night_chimera">
+		<text>Ночная тварь на Свалке</text>
+	</string>
+	<string id="gar_hunt_night_chimera_text">
+		<text>На Свалке по ночам гибнут диггеры, а зверя никто не видел. Раны крупные, рваные, от клыков и когтей. Днём такие твари вялые и прячутся повыше. Нужно найти её на Свалке и убить.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_back">
+		<text>Вернуться к бармену бандитов</text>
+	</string>
+	<string id="gar_hunt_night_chimera_back_text">
+		<text>Тварь убита. Нужно вернуться к бармену на базе бандитов за расчётом.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_1">
+		<text>Что-то случилось? Ребята у входа шепчутся.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_2">
+		<text>Диггеры не возвращаются с ночных выходов. Тела рваные, будто зверь с ними играл, а свидетелей нет. Днём такие твари слабеют и отлёживаются где-нибудь повыше, на мусорных кучах. Одевайся потолще, подходи близко и бей сразу. Найдёшь и убьёшь - заплатим. Берёшься?</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_5">
+		<text>Эта тварь больше не придёт на Свалку.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_6">
+		<text>Значит, диггеры снова смогут работать по ночам. Держи, как договорились.</text>
+	</string>
+	<string id="yan_fetch_kolobok">
+		<text>«Колобок» для лаборатории</text>
+	</string>
+	<string id="yan_fetch_kolobok_text">
+		<text>Лаборатории на Янтаре нужен ещё один «Колобок»: прошлый образец остался в очаге сильного излучения вместе с ассистентом. Артефакт лежит в радиоактивной зоне на Янтаре.</text>
+	</string>
+	<string id="yan_fetch_kolobok_back">
+		<text>Вернуться к Сахарову</text>
+	</string>
+	<string id="yan_fetch_kolobok_back_text">
+		<text>«Колобок» у меня. Нужно отнести его Сахарову.</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_1">
+		<text>Вам нужна помощь?</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_2">
+		<text>Да, и дело неприятное. Мы потеряли образец вместе с ассистентом: он остался в очаге сильного излучения, и связь пропала. «Колобок» нужен нам снова, ведь только он держит организм под жёстким излучением. Найдёте - заплатим как за опасную работу. Согласны?</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_5">
+		<text>Вот ваш «Колобок».</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_6">
+		<text>Отлично. Он пригодится нам, и, надеюсь, не только для экспериментов. Вот оплата.</text>
+	</string>
+	<string id="yan_fetch_glassbeads">
+		<text>«Мамины бусы» для опытов</text>
+	</string>
+	<string id="yan_fetch_glassbeads_text">
+		<text>Учёные хотят сократить время исследований с помощью «Маминых бус». Артефакт лежит в гравитационной аномалии на Янтаре.</text>
+	</string>
+	<string id="yan_fetch_glassbeads_back">
+		<text>Вернуться к Сахарову</text>
+	</string>
+	<string id="yan_fetch_glassbeads_back_text">
+		<text>«Мамины бусы» у меня. Нужно отнести их Сахарову.</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_1">
+		<text>Вам нужна помощь?</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_2">
+		<text>Мы хотим сократить время опытов. «Мамины бусы», как известно, ускоряют поток времени вокруг себя. Есть подозрение, что заодно они замедляют мышление, поэтому лучше, если за артефактом пойдёт кто-то выносливый, а не я. Принесёте?</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_5">
+		<text>Принёс ваши «Мамины бусы».</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_6">
+		<text>Прекрасно. Только не держите их у головы дольше нужного. Вот плата.</text>
+	</string>
+	<string id="yan_fetch_battery">
+		<text>«Батарейка» для лаборатории</text>
+	</string>
+	<string id="yan_fetch_battery_text">
+		<text>Лаборатории нужен свежий образец артефакта «Батарейка». Он лежит в электрической аномалии на Янтаре.</text>
+	</string>
+	<string id="yan_fetch_battery_back">
+		<text>Вернуться к Сахарову</text>
+	</string>
+	<string id="yan_fetch_battery_back_text">
+		<text>«Батарейка» у меня. Нужно отнести её Сахарову.</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_1">
+		<text>Вам нужна помощь?</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_2">
+		<text>Если верить приборам, «Батарейка» поднимает иммунитет, ускоряет свёртывание крови и повышает сопротивляемость излучению. Наши расчёты на её основе самые смелые, но нужен свежий образец. Принесёте?</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_5">
+		<text>«Батарейка» у меня.</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_6">
+		<text>Хорошо. Результаты вам, пожалуй, понравятся. Вот плата.</text>
+	</string>
+	<string id="yan_fetch_dummy">
+		<text>«Пустышка» для измерений</text>
+	</string>
+	<string id="yan_fetch_dummy_text">
+		<text>Учёным нужна «Пустышка» для настоящих измерений. Артефакт лежит в слабой психической зоне на Янтаре.</text>
+	</string>
+	<string id="yan_fetch_dummy_back">
+		<text>Вернуться к Сахарову</text>
+	</string>
+	<string id="yan_fetch_dummy_back_text">
+		<text>«Пустышка» у меня. Нужно отнести её Сахарову.</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_1">
+		<text>Вам нужна помощь?</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_2">
+		<text>У «Пустышки» пока одно измеримое свойство: она поглощает и отдаёт любую энергию. Название себя оправдывает, но именно это нам и интересно. Нужен образец для настоящих измерений. Найдёте?</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_5">
+		<text>Вот ваша «Пустышка».</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_6">
+		<text>Спасибо. Посмотрим, на что она способна. Вот плата.</text>
+	</string>
 </string_table>

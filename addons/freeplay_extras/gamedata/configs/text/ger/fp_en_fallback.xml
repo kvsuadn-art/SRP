@@ -1887,4 +1887,124 @@
 	<string id="st_fp_autosave_done">
 		<text>Saved: %s</text>
 	</string>
+	<string id="gar_hunt_night_chimera">
+		<text>The night beast of the Dump</text>
+	</string>
+	<string id="gar_hunt_night_chimera_text">
+		<text>Diggers keep dying at night on the Dump and nobody has seen the beast. The wounds are deep and torn, from fangs and claws. By day such creatures are sluggish and hide somewhere high. Find it on the Dump and kill it.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_back">
+		<text>Return to the bandit barman</text>
+	</string>
+	<string id="gar_hunt_night_chimera_back_text">
+		<text>The beast is dead. I need to return to the barman at the bandit base for payment.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_1">
+		<text>Something happened? The guys at the entrance are whispering.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_2">
+		<text>Diggers do not come back from night shifts. The bodies are torn up, as if the beast played with them, and there are no witnesses. By day such creatures weaken and lie low somewhere high, on the garbage heaps. Dress heavy, get close and hit hard. Find it and kill it, and we pay. Deal?</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_5">
+		<text>That beast will not come to the Dump again.</text>
+	</string>
+	<string id="gar_hunt_night_chimera_dialog_6">
+		<text>So the diggers can work at night again. Here, as agreed.</text>
+	</string>
+	<string id="yan_fetch_kolobok">
+		<text>Kolobok for the laboratory</text>
+	</string>
+	<string id="yan_fetch_kolobok_text">
+		<text>The Yantar laboratory needs another Kolobok: the previous sample was left in a zone of heavy radiation together with an assistant. The artefact lies in a radioactive zone on Yantar.</text>
+	</string>
+	<string id="yan_fetch_kolobok_back">
+		<text>Return to Sakharov</text>
+	</string>
+	<string id="yan_fetch_kolobok_back_text">
+		<text>I have the Kolobok. I need to bring it to Sakharov.</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_1">
+		<text>Do you need help?</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_2">
+		<text>Yes, and it is an unpleasant job. We lost the sample together with an assistant: he stayed in a zone of heavy radiation and the contact was lost. We need the Kolobok again, because only it keeps the body alive under hard radiation. Find it and we pay as for dangerous work. Agreed?</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_5">
+		<text>Here is your Kolobok.</text>
+	</string>
+	<string id="yan_fetch_kolobok_dialog_6">
+		<text>Excellent. It will be useful for us, and I hope not only for experiments. Here is your payment.</text>
+	</string>
+	<string id="yan_fetch_glassbeads">
+		<text>Mama's Beads for experiments</text>
+	</string>
+	<string id="yan_fetch_glassbeads_text">
+		<text>The scientists want to shorten their research time with Mama's Beads. The artefact lies in a gravitational anomaly on Yantar.</text>
+	</string>
+	<string id="yan_fetch_glassbeads_back">
+		<text>Return to Sakharov</text>
+	</string>
+	<string id="yan_fetch_glassbeads_back_text">
+		<text>I have the Mama's Beads. I need to bring them to Sakharov.</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_1">
+		<text>Do you need help?</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_2">
+		<text>We want to cut the time of our experiments. Mama's Beads speed up the flow of time around them, as is well known. We suspect they also slow down thinking, so it is better if someone tough goes for the artefact and not me. Will you bring it?</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_5">
+		<text>I brought your Mama's Beads.</text>
+	</string>
+	<string id="yan_fetch_glassbeads_dialog_6">
+		<text>Wonderful. Just do not keep them near your head longer than necessary. Here is your payment.</text>
+	</string>
+	<string id="yan_fetch_battery">
+		<text>Battery for the laboratory</text>
+	</string>
+	<string id="yan_fetch_battery_text">
+		<text>The laboratory needs a fresh sample of the Battery artefact. It lies in an electric anomaly on Yantar.</text>
+	</string>
+	<string id="yan_fetch_battery_back">
+		<text>Return to Sakharov</text>
+	</string>
+	<string id="yan_fetch_battery_back_text">
+		<text>I have the Battery. I need to bring it to Sakharov.</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_1">
+		<text>Do you need help?</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_2">
+		<text>If the instruments are right, the Battery raises immunity, speeds up blood clotting and increases resistance to radiation. Our calculations based on it are the boldest yet, but we need a fresh sample. Will you bring it?</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_5">
+		<text>I have the Battery.</text>
+	</string>
+	<string id="yan_fetch_battery_dialog_6">
+		<text>Good. You will probably like the results. Here is your payment.</text>
+	</string>
+	<string id="yan_fetch_dummy">
+		<text>Dummy for measurements</text>
+	</string>
+	<string id="yan_fetch_dummy_text">
+		<text>The scientists need a Dummy for real measurements. The artefact lies in a weak psychic zone on Yantar.</text>
+	</string>
+	<string id="yan_fetch_dummy_back">
+		<text>Return to Sakharov</text>
+	</string>
+	<string id="yan_fetch_dummy_back_text">
+		<text>I have the Dummy. I need to bring it to Sakharov.</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_1">
+		<text>Do you need help?</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_2">
+		<text>So far the Dummy has one measurable property: it absorbs and releases any energy. The name is accurate, but that is what interests us. We need a sample for real measurements. Can you find it?</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_5">
+		<text>Here is your Dummy.</text>
+	</string>
+	<string id="yan_fetch_dummy_dialog_6">
+		<text>Thank you. Let us see what it can do. Here is your payment.</text>
+	</string>
 </string_table>

@@ -22,6 +22,11 @@ mar_capture_north_khutor
 mar_last_intensify_reward
 esc_kill_blockpost_leader
 val_sos_rescue_bus
+gar_hunt_night_chimera
+yan_fetch_kolobok
+yan_fetch_glassbeads
+yan_fetch_battery
+yan_fetch_dummy
 
 ; Escape: the base mechanic (Fourgon) lost his rucksack in the loners' camp (SGM: esc_shilov_find_rukzak)
 [esc_shilov_find_rukzak]
@@ -247,3 +252,52 @@ spawn = 62.813,0.604,40.940,90537,1272
 story_info = yan_proriv_k_ystanovke
 reward_money = 4000
 reward_items = skill_book_fn2000
+
+; Ideas from NN 0.4 (Garbage night beast, Yantar scientist artefact orders); texts are our own, see docs/quest_cards_nn.md
+
+[gar_hunt_night_chimera]
+tier = kill_b
+type = kill
+giver = gar_bandit_barman
+npc = chimera_weak
+count = 1
+waves = 1
+spawn = 178.456,1.313,-154.329,310658,451
+reward_money = 3500
+reward_items = medkit_army, medkit_army
+
+[yan_fetch_kolobok]
+tier = fetch_c
+type = fetch
+giver = yan_stalker_sakharov
+item = af_fuzz_kolobok
+spawn = -84.724,-3.372,-204.245,29418,1311
+reward_money = 4000
+reward_items = medkit_army
+
+[yan_fetch_glassbeads]
+tier = fetch_c
+type = fetch
+giver = yan_stalker_sakharov
+item = af_dummy_glassbeads
+spawn = 22.420,0.218,44.047,76822,1274
+reward_money = 3500
+reward_items = medkit_army
+
+[yan_fetch_battery]
+tier = fetch_c
+type = fetch
+giver = yan_stalker_sakharov
+item = af_dummy_battery
+spawn = 72.022,0.582,40.125,95215,1272
+reward_money = 3500
+reward_items = medkit_army
+
+[yan_fetch_dummy]
+tier = fetch_b
+type = fetch
+giver = yan_stalker_sakharov
+item = af_dummy_dummy
+spawn = -143.496,1.545,-129.092,15251,1253
+reward_money = 2500
+reward_items = medkit_army

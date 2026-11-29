@@ -301,6 +301,15 @@ function mar_capture_boat_station_available() return available("mar_capture_boat
 function mar_capture_embankment_available() return available("mar_capture_embankment") end
 function mar_capture_north_khutor_available() return available("mar_capture_north_khutor") end
 function mar_last_intensify_reward_available() return available("mar_last_intensify_reward") end
+function gar_hunt_night_chimera_available() return available("gar_hunt_night_chimera") end
+function yan_fetch_kolobok_available() return available("yan_fetch_kolobok") end
+function has_yan_fetch_kolobok_item() return has_item("yan_fetch_kolobok") end
+function yan_fetch_glassbeads_available() return available("yan_fetch_glassbeads") end
+function has_yan_fetch_glassbeads_item() return has_item("yan_fetch_glassbeads") end
+function yan_fetch_battery_available() return available("yan_fetch_battery") end
+function has_yan_fetch_battery_item() return has_item("yan_fetch_battery") end
+function yan_fetch_dummy_available() return available("yan_fetch_dummy") end
+function has_yan_fetch_dummy_item() return has_item("yan_fetch_dummy") end
 
 -------------------------------------------------------------- signals
 function attach(m)
