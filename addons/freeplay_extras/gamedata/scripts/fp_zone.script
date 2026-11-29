@@ -1,0 +1,87 @@
+-- fp_zone.script
+-- Создание space_restrictor со сферической формой из Lua, без правок all.spawn.
+-- СТАТУС: не проверено в игре. Схема пакета взята из ogsm_packet.spawn_lc (csogsm),
+-- который в OGSM работает на этом же движке; здесь убраны поля level_changer.
+-- Логирование: fp_log, если есть, иначе printf.
+
+local stpk = net_packet()
+
+local function log(s)
+	printf("[fp_zone] %s", tostring(s))
+end
+
+-- Создаёт space_restrictor со сферой radius в точке pos.
+-- custom - текст custom_data (например "[logic]\nactive = sr_idle\n..."), story_id - необязательно.
+-- Возвращает серверный объект или nil.
+function spawn_sphere(pos, lvid, gvid, radius, custom, story_id)
+	local obj = alife():create("space_restrictor", pos, lvid, gvid)
+	if not obj then
+		log("alife():create failed")
+		return nil
+	end
+
+	stpk:w_begin(0)
+	stpk:r_seek(2)
+	obj:STATE_Write(stpk)
+
+	-- cse_alife_object
+	local game_vertex_id  = stpk:r_u16()
+	local distance        = stpk:r_float()
+	local direct_control  = stpk:r_s32()
+	local level_vertex_id = stpk:r_s32()
+	local object_flags    = stpk:r_s32()
+	local custom_data     = stpk:r_stringZ()
+	local sid             = stpk:r_s32()
+	local spawn_sid       = stpk:r_s32()
+
+	-- cse_shape: пропускаем все существующие формы
+	local shape_count = stpk:r_u8()
+	for i = 1, shape_count do
+		local t = stpk:r_u8()
+		if t == 0 then
+			stpk:r_vec3(); stpk:r_float()
+		else
+			stpk:r_vec3(); stpk:r_vec3(); stpk:r_vec3(); stpk:r_vec3()
+		end
+	end
+
+	-- cse_alife_space_restrictor
+	local restrictor_type = stpk:r_u8()
+
+	if stpk:r_elapsed() ~= 0 then
+		log("unexpected tail in packet: " .. stpk:r_elapsed())
+	end
+
+	-- пишем обратно
+	stpk:w_u16(game_vertex_id)
+	stpk:w_float(distance)
+	stpk:w_s32(direct_control)
+	stpk:w_s32(level_vertex_id)
+	stpk:w_s32(object_flags)
+	stpk:w_stringZ(custom and custom or custom_data)
+	stpk:w_s32(story_id or sid)
+	stpk:w_s32(spawn_sid)
+
+	stpk:w_u8(1)                          -- одна форма
+	stpk:w_u8(0)                          -- сфера
+	stpk:w_vec3(vector():set(0, 0, 0))    -- смещение центра
+	stpk:w_float(radius)
+
+	stpk:w_u8(restrictor_type)
+
+	obj:STATE_Read(stpk, stpk:w_tell() - stpk:r_tell())
+	log("spawned id=" .. obj.id .. " r=" .. tostring(radius))
+	return obj
+end
+
+-- Тест: сфера радиусом radius (по умолчанию 5) на месте игрока.
+-- Вызов из консоли отладки/dev-меню: fp_zone.test_here()
+function test_here(radius)
+	if not db.actor then return end
+	local o = spawn_sphere(db.actor:position(), db.actor:level_vertex_id(),
+		db.actor:game_vertex_id(), radius or 5)
+	if o and level.map_add_object_spot_ser then
+		level.map_add_object_spot_ser(o.id, "red_location", "fp_zone test")
+	end
+	return o
+end
