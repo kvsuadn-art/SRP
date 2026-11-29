@@ -102,7 +102,10 @@ configs/text/rus/st_items_weapons.xml
 configs/text/rus/st_rt_dialogs.xml
 configs/text/spa/fp_extras.xml
 configs/text/spa/fp_names.xml
+configs/ui/scopes.xml
+configs/ui/scopes_16.xml
 configs/ui/textures_descr/ui_button_sleep.xml
+configs/ui/textures_descr/ui_wpn_crosshair_4x34.xml
 configs/ui/ui_cheat_cs.xml
 configs/ui/ui_custom_msgs.xml
 configs/ui/ui_sleep_dialog.xml
@@ -1306,6 +1309,7 @@ textures/wpn/wpn_colt1911_bump.dds
 textures/wpn/wpn_colt_bump#.dds
 textures/wpn/wpn_colt_bump.dds
 textures/wpn/wpn_crosshair.dds
+textures/wpn/wpn_crosshair_4x34.dds
 textures/wpn/wpn_crosshair_bino.dds
 textures/wpn/wpn_crosshair_g36.dds
 textures/wpn/wpn_crosshair_l85.dds
