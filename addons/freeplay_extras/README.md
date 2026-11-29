@@ -104,6 +104,8 @@
 |---|---|
 | `scripts/fp_dev.script`, `fp_dev_tools.script`, `fp_dev_util.script` | новые |
 | `scripts/collect_sections.script`, `ui_cheat_main.script`, `ui_cheat_cs.script`, `configs/ui/ui_cheat_cs.xml` | naxac, адаптированы |
+| `meshes/dynamics/weapons/wpn_val/wpn_hand_val_hud_animation.omf` | оригинальные 12 анимаций `val_*` + 37 анимаций `lancew_*` (AKM, Saiga, AK-12, VSK-94), выбранные из библиотеки Ermak.Redemption; нужны для AEK-971, Vepr-12, AKS-74U M1 (без них вылет «motion not found [lancew_akm_no_reload]» при взятии в руки) |
+| `tools/check_anims.py` | проверка имён анимаций `anm_*` оружия по всем `.omf` репозитория: ловит вылет «motion not found [...]» до запуска. Знает только про файлы репозитория, анимации оригинальной игры пропускает как отсутствующие, поэтому смотреть нужно записи с `[addon]` и `lancew_` |
 | `configs/text/eng/{fp_extras,st_rt_dialogs,fp_outfits,fp_weapons}.xml`, `configs/text/<язык>/fp_en_fallback.xml` | английская локализация аддона (628 строк: квесты, диалоги, торговцы, тайники, задания «рт», описания); русская и английская полные, остальные 7 языков показывают английский текст вместо сырых id. Проверка: `tools/check_refs.py` |
 | `tools/check_refs.py` | проверка логических ссылок до запуска игры: узлы прицелов, секции, функции диалогов и логики, info_portion, диалоги, строки (eng и rus), id текстур UI; `--core` добавляет файлы ядра |
 | `configs/ui/scopes.xml`, `scopes_16.xml`, `configs/ui/textures_descr/ui_wpn_crosshair_4x34.xml`, `textures/wpn/wpn_crosshair_4x34.dds` | копии оригинала + узел `wpn_crosshair_4x34` (прицел мосинки ПУ из Ermak, `wpn_m1891_pu`); без него вылет «XML node not found» при прицеливании |
