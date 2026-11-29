@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="windows-1251" ?>
 <!-- Weapon names from Ermak.Redemption (STWP_CS). Adaptation SRP Freeplay: Eon -->
 <string_table>
+	<string id="st_addon_scope_pu">
+		<text>Прицел ПУ</text>
+	</string>
+	<string id="st_addon_scope_pu_descr">
+		<text>ПУ (от Прицел Укороченный) - советский оптический прицел, изначально созданный в 1940 году.</text>
+	</string>
 	<string id="st_wpn_aek971">
 		<text>АЕК-971</text>
 	</string>

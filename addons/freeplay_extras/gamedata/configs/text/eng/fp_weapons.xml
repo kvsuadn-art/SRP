@@ -12,4 +12,10 @@
 	<string id="st_wpn_vepr_descr">
 		<text>The Vepr-12 Molot is a Russian smoothbore self-loading carbine developed from the design of the Kalashnikov light machine gun. It is intended for hunting, sport competitions (usually practical shooting in the open class), self-defense and use as a service weapon. It is a direct competitor of the Saiga-12 series shotguns.</text>
 	</string>
+	<string id="st_addon_scope_pu">
+		<text>PU scope</text>
+	</string>
+	<string id="st_addon_scope_pu_descr">
+		<text>PU (short for "Prisight, Shortened") is a Soviet optical rifle scope first designed in 1940. Mounts on the Mosin rifle.</text>
+	</string>
 </string_table>

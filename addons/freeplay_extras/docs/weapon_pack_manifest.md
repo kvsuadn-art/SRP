@@ -8,9 +8,10 @@
 | meshes/dynamics/weapons/wpn_ak74u/wpn_ak74u_kobra_rpkmag.ogf | 0.62 MB | wpn_ak74u_up model |
 | meshes/dynamics/weapons/wpn_ak74u/wpn_ak74u_kobra_rpkmag_hud.ogf | 0.65 MB | wpn_ak74u_up_hud hud model |
 | meshes/dynamics/weapons/wpn_akm/wpn_akm_hud_animation.omf | 0.01 MB | animation of wpn_ak74u_kobra_rpkmag_hud.ogf |
-| meshes/dynamics/weapons/wpn_m1891/wpn_m1891.ogf | 0.63 MB | wpn_m1891_pu model |
-| meshes/dynamics/weapons/wpn_m1891/wpn_m1891_hud.ogf | 0.69 MB | wpn_m1891_pu_hud hud model |
+| meshes/dynamics/weapons/wpn_m1891/wpn_m1891.ogf | 0.63 MB | wpn_m1891 model |
+| meshes/dynamics/weapons/wpn_m1891/wpn_m1891_hud.ogf | 0.69 MB | wpn_m1891_hud hud model |
 | meshes/dynamics/weapons/wpn_m1891/wpn_m1891_hud_animation.omf | 0.01 MB | animation of wpn_m1891_hud.ogf |
+| meshes/dynamics/weapons/wpn_upgrade/wpn_scope_pu.ogf | 0.18 MB | wpn_addon_scope_pu model |
 | meshes/dynamics/weapons/wpn_vepr/wpn_vepr.ogf | 0.85 MB | wpn_vepr model |
 | meshes/dynamics/weapons/wpn_vepr/wpn_vepr_hud.ogf | 0.87 MB | wpn_vepr_hud hud model |
 | meshes/dynamics/weapons/wpn_vepr/wpn_vepr_hud_animation.omf | 0.00 MB | animation of wpn_vepr_hud.ogf |
@@ -56,7 +57,7 @@
 | textures/wpn/wpn_bullet1.dds | 0.67 MB | texture of wpn_vepr_hud.ogf |
 | textures/wpn/wpn_bullet1_545.dds | 0.08 MB | texture of wpn_ak74u_kobra_rpkmag_hud.ogf |
 | textures/wpn/wpn_m1891.dds | 1.00 MB | texture of wpn_m1891_hud.ogf |
-| textures/wpn/wpn_m1891_scope.dds | 1.00 MB | texture of wpn_m1891_hud.ogf |
+| textures/wpn/wpn_m1891_scope.dds | 1.00 MB | texture of wpn_scope_pu.ogf |
 | textures/wpn/wpn_m1891_wood.dds | 1.00 MB | texture of wpn_m1891_hud.ogf |
 | textures/wpn/wpn_rpk74m.dds | 1.00 MB | texture of wpn_ak74u_kobra_rpkmag_hud.ogf |
 | textures/wpn/wpn_vepr12.dds | 1.00 MB | texture of wpn_vepr_hud.ogf |
@@ -64,5 +65,5 @@
 | textures/wpn/wpn_vepr12_attach.dds | 0.67 MB | texture of wpn_vepr_hud.ogf |
 | textures/wpn/wpn_vog.dds | 0.17 MB | texture of wpn_aek971_hud.ogf |
 
-Total: 22.8 MB in 61 files.
+Total: 23.0 MB in 62 files.
 

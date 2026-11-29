@@ -844,5 +844,22 @@
   "sections": [
    "wpn_ak74u_up"
   ]
+ },
+ {
+  "name": "wpn_addon_scope_pu",
+  "src": "ermak",
+  "from": [
+   15,
+   39,
+   1,
+   1
+  ],
+  "to": [
+   5,
+   43
+  ],
+  "sections": [
+   "wpn_addon_scope_pu"
+  ]
  }
 ]

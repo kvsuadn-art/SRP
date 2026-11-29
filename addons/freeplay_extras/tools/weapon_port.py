@@ -14,10 +14,15 @@ from weapon_footprint import parse_ltx, chain, get, ogf_textures, CP
 
 # section -> (hud section, flatten_from_parent)
 WEAPONS = {
-    "wpn_m1891": None, "wpn_m1891_pu": None,
+    "wpn_m1891": None,             # ONE rifle: the PU scope is an attachable item (SCOPES), not a second weapon section
     "wpn_aek971": None, "wpn_vepr": None,
     "wpn_ak74u_up": None,          # inherits core wpn_ak74u / wpn_ak74u_hud (less duplication)
 }
+# attachable scope items taken from the pack: new section name -> pack section (class WP_SCOPE); model, texture and
+# name strings are copied too. The weapon points at it with scope_name (OVERRIDE), icon: icon_port.json
+SCOPES = {"wpn_addon_scope_pu": "pu"}
+OVERRIDE = {"wpn_m1891": {"scope_status": "2", "scope_name": "wpn_addon_scope_pu", "scope_zoom_factor": "19",
+                          "scope_x": "122", "scope_y": "3"}}   # scope_x/y: overlay offset on the weapon icon (pack values)
 # pack groups missing in core -> use the groups of the core weapon with the same scheme
 UPGRADES_OVERRIDE = {}
 KEEP_KEYS = ("inv_grid_x", "inv_grid_y", "inv_grid_width", "inv_grid_height", "upgrades", "installed_upgrades",
@@ -141,6 +146,8 @@ def main():
             for p in parents:
                 if p not in BASE_PARENTS and p not in S[w]["p"] + ["wpn_m1891", "wpn_m1891_hud"]:
                     pass
+            if sec in OVERRIDE:
+                f.update(OVERRIDE[sec])
             if sec == w and w in UPGRADES_OVERRIDE:
                 f["upgrades"] = UPGRADES_OVERRIDE[w]
             if w in WEAPONS or (sec != w and sec not in coreall):
@@ -165,6 +172,14 @@ def main():
                 hv = (f.get("item_visual") or f.get("visual") or get(S, sec, "item_visual") or get(S, sec, "visual") or "").replace("\\", "/")
                 hv += "" if hv.endswith(".ogf") else ".ogf"
                 add_file("meshes/" + hv, sec + " hud model")
+    for new, src_sec in SCOPES.items():
+        f = fields(S, src_sec)
+        blocks.append(emit(S, new, ["identity_immunities"], f))
+        for k in ("inv_name", "description"):
+            texts.add(f[k])
+        vis = f["visual"].replace("\\", "/")
+        add_file("meshes/" + vis + (".ogf" if not vis.endswith(".ogf") else ""), new + " model")
+        sections.add(new)
     # sound parents also inherit sound fields
     sblocks = []
     for c in snd_secs:

@@ -124,10 +124,10 @@ silencer_status = 0
 grenade_launcher_status = 0
 zoom_enabled = true
 zoom_rotate_time = 0.25
-scope_zoom_factor = 63.3
-scope_name = wpn_addon_scope_4x
-scope_x = 56
-scope_y = 2
+scope_zoom_factor = 19
+scope_name = wpn_addon_scope_pu
+scope_x = 122
+scope_y = 3
 silencer_hit_power = 0.35
 silencer_hit_impulse = 20
 silencer_fire_distance = 1000
@@ -172,20 +172,6 @@ gl_hud_offset_rot = 0,0,0
 lean_hud_offset_pos = 0,0,0
 lean_hud_offset_rot = 0,0,0
 shoot_effect = svd
-
-[wpn_m1891_pu]:wpn_m1891
-$spawn = "weapons\m1891_pu"
-hud = wpn_m1891_pu_hud
-zoom_rotate_time = 0.25
-scope_status = 1
-scope_zoom_factor = 19
-scope_texture = wpn_crosshair_4x34
-scope_x = 122
-scope_y = 3
-
-[wpn_m1891_pu_hud]:wpn_m1891_hud
-aim_hud_offset_pos = -0.1105,0.02,-0.1
-aim_hud_offset_pos_16x9 = -0.1105,0.02,-0.1
 
 [wpn_aek971]:identity_immunities,weapon_probability,default_weapon_params,wpn_aek971_sounds
 default_to_ruck = false ; fp_fill pack
@@ -634,3 +620,22 @@ anm_shots = lancew_akm_shoot, shoot
 anm_reload = lancew_akm_reload, reload
 anm_idle_aim = lancew_akm_idle_aim, idle_aim
 anm_bore = lancew_akm_no_reload
+
+[wpn_addon_scope_pu]:identity_immunities
+GroupControlSection = spawn_group
+discovery_dependency = 
+cform = skeleton
+class = WP_SCOPE
+$spawn = "mod\pu"
+visual = dynamics\weapons\wpn_upgrade\wpn_scope_pu.ogf
+cost = 1000
+inv_name = st_addon_scope_pu
+inv_name_short = st_addon_scope_pu
+description = st_addon_scope_pu_descr
+inv_weight = 0.270
+inv_grid_width = 1
+inv_grid_height = 1
+inv_grid_x = 5
+inv_grid_y = 43
+scope_texture = wpn_crosshair_4x34
+scope_zoom_factor = 19
