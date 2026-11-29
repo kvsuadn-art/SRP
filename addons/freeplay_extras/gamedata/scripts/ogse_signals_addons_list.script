@@ -29,4 +29,5 @@ addons = {
 	"ogsm_rare_items_manager",
 	"fp_fatigue",
 	"fp_news_signal",
+	"fp_autosave",
 }

@@ -1324,4 +1324,7 @@
 	<string id="st_fp_sleep_radiation">
 		<text>Вы не можете спать с высоким уровнем облучения.</text>
 	</string>
+	<string id="st_fp_autosave_done">
+		<text>Сохранено: %s</text>
+	</string>
 </string_table>

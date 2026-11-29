@@ -34,6 +34,7 @@ configs/gameplay/npc_profile_fp.xml
 configs/gameplay/rt_dialogs.xml
 configs/misc/devices.ltx
 configs/misc/fp_artefacts.ltx
+configs/misc/fp_autosave.ltx
 configs/misc/fp_cleaner.ltx
 configs/misc/fp_deserves.ltx
 configs/misc/fp_dev.ltx
@@ -549,6 +550,7 @@ new_items_icons.txt
 particles.xr
 scripts/collect_sections.script
 scripts/fp_anomaly_zone.script
+scripts/fp_autosave.script
 scripts/fp_binder.script
 scripts/fp_deserves.script
 scripts/fp_dev.script

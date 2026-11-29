@@ -1884,4 +1884,7 @@
 	<string id="saharov_b_m_p_14">
 		<text>Bring the pseudogiant claw.</text>
 	</string>
+	<string id="st_fp_autosave_done">
+		<text>Saved: %s</text>
+	</string>
 </string_table>

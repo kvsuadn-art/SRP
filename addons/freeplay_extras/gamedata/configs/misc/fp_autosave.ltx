@@ -1,0 +1,19 @@
+; Freeplay extras: autosave when a Freeplay quest is given (scripts\fp_autosave.script). Freeplay Extras 0.1, Eon.
+; Автосохранение при выдаче квеста Freeplay. Сохранение ждёт безопасного момента (нет боя, диалога, сна, выброса, потери здоровья).
+[settings]
+; 1 = on / включено
+enabled = 1
+; file name = prefix + " " + quest title; saves with the prefix are rotated / имя файла = префикс + " " + название квеста; сохранения с префиксом чистятся
+prefix = quest -
+; how many such saves stay / сколько таких сохранений оставлять
+keep = 10
+; true: the quest id instead of the title (if the engine does not like Cyrillic in file names) / true: id квеста вместо названия (если движок не любит кириллицу в именах файлов)
+use_id = false
+; no more than one save per minute / не чаще раза в минуту
+cooldown_ms = 60000
+; the request is dropped if no safe moment came / запрос отбрасывается, если безопасный момент не наступил
+timeout_ms = 120000
+; no health loss for this long (anomaly, fight) / без потери здоровья столько времени (аномалия, бой)
+calm_ms = 3000
+; a hostile NPC or mutant closer than this (m): wait / враждебный NPC или мутант ближе этого (м): ждём
+enemy_radius = 60

@@ -63,6 +63,7 @@ function give(s)
 	end
 	db.actor:give_task(t, s.time or 0, false)
 	if not s.silent then news("new", s.title or s.id, s.news_icon) end
+	fp_autosave.request(s.title or s.id, s.id)   -- b86: a save at the next safe moment, named after the quest
 	return true
 end
 
