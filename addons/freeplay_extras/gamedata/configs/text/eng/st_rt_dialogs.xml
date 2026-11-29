@@ -292,7 +292,7 @@
 		<text>Will you take it?</text>
 	</string>
 	<string id="sidor_kill_zombie_1">
-		<text>Kill the zombified stalker.</text>
+		<text>Tell me about the zombified stalker.</text>
 	</string>
 	<string id="sidor_find_pda_1">
 		<text>Find the PDA of a missing stalker.</text>
@@ -730,7 +730,7 @@
 		<text>Stalkers periodically ask to find the PDAs of missing comrades. They do not want to do it themselves: they are afraid to die, or do not want to see a friend's body mauled by mutants. The area where this missing stalker was last seen is called !smart_name.</text>
 	</string>
 	<string id="kill_stalker_zombied_descr">
-		<text>Stalkers tell stories about comrades who turned out to be zombified. Many cannot accept that a friend wanders the area, mumbling something unintelligible and living a half-animal life. They cannot bring themselves to end a friend's suffering, so they hire outsiders for the dirty work.</text>
+		<text>I hear there is one wandering the Zone: used to be a stalker, now he mumbles and does not recognize anyone. An ordinary Zone story, except he carries a PDA, and not a simple one. What is written there is none of your business, but it is very much mine. Find him, spare the poor fellow his suffering and bring me the PDA. I pay well, and the farther you have to go, the more generous I am. The PDA goes into my hands only, and not a word to anyone. Deal?</text>
 	</string>
 	<string id="kill_stalker_bandit_descr">
 		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular bandit has to be destroyed. What matters is that the job gets done.</text>

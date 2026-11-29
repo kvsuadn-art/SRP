@@ -428,4 +428,8 @@
 	<info_portion id="yan_fetch_dummy_complete"/>
 	<info_portion id="yan_fetch_dummy_reward"/>
 
+	<info_portion id="sidor_kill_zombie_1_hop1"/>
+	<info_portion id="sidor_kill_zombie_1_hop2"/>
+	<info_portion id="sidor_kill_zombie_1_hop3"/>
+	<info_portion id="sidor_kill_zombie_1_hop4"/>
 </game_information_portions>

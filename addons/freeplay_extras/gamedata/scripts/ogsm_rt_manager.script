@@ -121,6 +121,11 @@ function CRandomTask:__init()
 
 			self.task_info[id].reward_money = utils.cfg_get_number(self.task_ini, id, "reward_money", nil, false)
 			self.task_info[id].reward_rank = utils.cfg_get_number(self.task_ini, id, "reward_rank", nil, false)
+			-- Adaptation SRP Freeplay: Eon: optional kill_stalker extras: bring_item (the item the target carries, the actor must hand it over)
+			-- and reward_hop (extra money per level transition between the giver and the target, see prepare_kill_extras)
+			self.task_info[id].bring_item = utils.cfg_get_string(self.task_ini, id, "bring_item", nil, false, "")
+			if self.task_info[id].bring_item == "" then self.task_info[id].bring_item = nil end
+			self.task_info[id].reward_hop = utils.cfg_get_number(self.task_ini, id, "reward_hop", nil, false)
 			self.task_info[id].reward_reputation = utils.cfg_get_number(self.task_ini, id, "reward_reputation", nil, false)
 			self.task_info[id].condlist = xr_logic.parse_condlist(db.actor, "rt_manager", "condlist", utils.cfg_get_string(self.task_ini, id, "condlist", nil, false, "", "true"))
 
@@ -404,6 +409,7 @@ function CRandomTask:action_give_task(actor, npc, dialog_id, phrase_id)
 	if task_desc.type == "kill_stalker" then
 		task_desc.selected_target = task_desc.target_objects[math.random(#task_desc.target_objects)]
 		target = task_desc.selected_target
+		self:prepare_kill_extras(task_desc)
 -- Kirgudu
 		task_desc.stalker_killer = nil
 -- Kirgudu
@@ -707,6 +713,51 @@ function CRandomTask:spawn_corpse_pda(task_id)
 	end
 end
 
+-- Adaptation SRP Freeplay: Eon: level graph (level_changer neighbours of the original all.spawn, see docs/location_graph.md)
+local level_links = {
+	escape = {"darkvalley", "garbage", "marsh"}, garbage = {"agroprom", "darkvalley", "escape", "military", "red_forest"},
+	darkvalley = {"escape", "garbage"}, agroprom = {"garbage", "marsh", "yantar"}, marsh = {"agroprom", "escape"},
+	military = {"garbage", "red_forest"}, red_forest = {"garbage", "military", "yantar"}, yantar = {"agroprom", "red_forest"},
+}
+local function level_hops(a, b)
+	if a == b then return 0 end
+	if level_links[a] == nil or level_links[b] == nil then return 2 end
+	local dist, queue, qi = { [a] = 0 }, { a }, 1
+	while queue[qi] ~= nil do
+		local u = queue[qi]; qi = qi + 1
+		for _, v in ipairs(level_links[u]) do
+			if dist[v] == nil then
+				dist[v] = dist[u] + 1
+				if v == b then return dist[v] end
+				queue[#queue + 1] = v
+			end
+		end
+	end
+	return 2
+end
+
+-- Extras of kill_stalker (only when the quest has them in rt_manager.ltx):
+-- reward_hop: the level distance giver level -> target level is put in info <quest>_hop1..4 (read at the reward, saved with the game);
+-- bring_item: the item is created in the inventory of the target, the actor has to bring it to the giver.
+function CRandomTask:prepare_kill_extras(task_desc)
+	local tobj = alife():object(task_desc.selected_target)
+	if tobj == nil then return end
+	if task_desc.reward_hop ~= nil then
+		for i = 1, 4 do
+			if has_alife_info(task_desc.name .. "_hop" .. i) then db.actor:disable_info_portion(task_desc.name .. "_hop" .. i) end
+		end
+		local gg = game_graph()
+		local from = alife():level_name(gg:vertex(alife():actor().m_game_vertex_id):level_id())
+		local to = alife():level_name(gg:vertex(tobj.m_game_vertex_id):level_id())
+		local hops = level_hops(from, to)
+		if hops > 0 then db.actor:give_info_portion(task_desc.name .. "_hop" .. math.min(hops, 4)) end
+		fp_log.write("[rt_manager] %s: %s -> %s, %s level transitions", tostring(task_desc.name), tostring(from), tostring(to), tostring(hops))
+	end
+	if task_desc.bring_item ~= nil then
+		alife():create(task_desc.bring_item, tobj.position, tobj.m_level_vertex_id, tobj.m_game_vertex_id, tobj.id)
+	end
+end
+
 --Отдаем посылку (для курьерского квеста)
 function CRandomTask:give_packet(npc, actor)
 	local parent = self:get_parent(npc)
@@ -760,6 +811,9 @@ function CRandomTask:task_reward(npc, actor)
 			if task_desc.type == "courier" and not db.actor:object(task_desc.target) then
 				return
 			end
+			if task_desc.type == "kill_stalker" and task_desc.bring_item ~= nil and not db.actor:object(task_desc.bring_item) then
+				return
+			end
 
 			task_desc.status = "rewarded"
 			-- Адаптация под SRP Freeplay: Eon: ранг и репутация за задание (во Freeplay от них зависит ассортимент торговцев)
@@ -775,10 +829,18 @@ function CRandomTask:task_reward(npc, actor)
 			elseif task_desc.type == "find_pda" then
 				db.actor:transfer_item(level.object_by_id(task_desc.selected_target), npc) --ф-ии для передачи передачи предмета по id в dialogs.script нету, поэтому трансферим и отсылаем новости сами
 				news_manager.relocate_item(db.actor, "out", "pda_for_quests", 1)
+			elseif task_desc.type == "kill_stalker" and task_desc.bring_item ~= nil then
+				dialogs.relocate_item_section(npc, task_desc.bring_item, "out")
 			end
 
-			if task_desc.reward_money ~= nil then
-				dialogs.relocate_money(npc, task_desc.reward_money, "in")
+			local money = task_desc.reward_money
+			if task_desc.reward_hop ~= nil then
+				for i = 4, 1, -1 do
+					if has_alife_info(task_desc.name .. "_hop" .. i) then money = (money or 0) + task_desc.reward_hop * i; break end
+				end
+			end
+			if money ~= nil then
+				dialogs.relocate_money(npc, money, "in")
 			end
 
 			if task_desc.reward_items ~= nil then
@@ -846,8 +908,11 @@ function CRandomTask:have_completed_job(actor, npc)
 		if task_desc.parent == parent and
 		   task_desc.status == "completed"
 		then
-			if task_desc.type ~= "courier" or
-			(task_desc.type == "courier" and db.actor:object(task_desc.target)) then
+			-- courier: the parcel; kill_stalker with bring_item: the item taken from the target
+			local need = nil
+			if task_desc.type == "courier" then need = task_desc.target
+			elseif task_desc.type == "kill_stalker" then need = task_desc.bring_item end
+			if need == nil or db.actor:object(need) then
 				return true
 			end
 		end
