@@ -1,0 +1,1887 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="freedom_trader_job_dialog_0">
+		<text>Greetings, commander. Anything I can help you with?</text>
+	</string>
+	<string id="freedom_trader_job_dialog_1">
+		<text>You see, my friend, it is like this. I had a lucky charm. A real family heirloom! I cherished it like the apple of my eye, it protected me from thieves. And I lost it! Lost my own charm, you understand? Guarded it myself and lost it myself. What a fool I am! If you find my heirloom, I will pay you well. Do not doubt it! Just find the charm...</text>
+	</string>
+	<string id="freedom_trader_job_dialog_2">
+		<text>I don't mind helping, but what kind of charm is it?</text>
+	</string>
+	<string id="freedom_trader_job_dialog_3">
+		<text>A billiard ball! I forgot to say, sorry, my friend. It is a very good billiard ball, it brings luck!</text>
+	</string>
+	<string id="freedom_trader_job_dialog_4">
+		<text>A ball it is. As long as the sum is a nice round one.</text>
+	</string>
+	<string id="freedom_trader_job_done_dialog_0">
+		<text>I found your billiard ball...</text>
+	</string>
+	<string id="freedom_trader_job_done_dialog_1">
+		<text>Well done! You made me happy! Here, take your reward! You earned it!</text>
+	</string>
+	<string id="freedom_trader_job_done_dialog_2">
+		<text>Decent pay for a little ball...</text>
+	</string>
+	<string id="freedom_barman_job_dialog_0">
+		<text>Need a hand with anything, buddy?</text>
+	</string>
+	<string id="freedom_barman_job_dialog_1">
+		<text>A hand, you say. Honestly, there is nothing to help with here. A puff of smoke and the problems are gone! But there is one delicate matter. At the start of my career I had a detector. I hung around the entrances and dumps, collecting junk. That detector was lucky! I got rich fast and opened my business. Right here. But what bad luck! I lost that detector. I don't know where or when. If only I could find it, I would be happy again with my lucky detector...</text>
+	</string>
+	<string id="freedom_barman_job_dialog_2">
+		<text>How do I tell it apart?</text>
+	</string>
+	<string id="freedom_barman_job_dialog_3">
+		<text>It has a lucky aura! That is how. But seriously, you can tell it by the banana stickers. More seriously still, I will pay properly for such a delivery. The detector itself does not work and is worth nothing. Maybe someone would give fifty for the parts. But it is dear to me as a memory and I will pay decently...</text>
+	</string>
+	<string id="freedom_barman_job_dialog_4">
+		<text>Deal.</text>
+	</string>
+	<string id="freedom_barman_job_done_dialog_0">
+		<text>I found your happiness...</text>
+	</string>
+	<string id="freedom_barman_job_done_dialog_1">
+		<text>You made an old man happy! Now let me transfer some of that happiness to you in cash...</text>
+	</string>
+	<string id="freedom_barman_job_done_dialog_2">
+		<text>Thanks. I'll be on my way.</text>
+	</string>
+	<string id="duty_trader_job_dialog_0">
+		<text>Any work?</text>
+	</string>
+	<string id="duty_trader_job_dialog_1">
+		<text>Nothing, and stupid questions are not welcome here... wait, no. Hold on. You do not look talkative. Let me tell you about a tricky job. A friend of mine had a remarkable mug. It was dear to him. Just an ordinary mug with a bear on it and...</text>
+	</string>
+	<string id="duty_trader_job_dialog_2">
+		<text>With what? I must have misheard...</text>
+	</string>
+	<string id="duty_trader_job_dialog_3">
+		<text>Are we going to laugh or are we going to work?!? There was a bear on the mug, and to me... I mean to my friend, that mug was dear. It brought back cheerful memories. If you take on finding that mug for me, I mean for my friend, I will pay and pass it on to him, my friend. Does that job suit you?</text>
+	</string>
+	<string id="duty_trader_job_dialog_4">
+		<text>It does.</text>
+	</string>
+	<string id="duty_trader_job_done_dialog_0">
+		<text>I found your mug with the bear...</text>
+	</string>
+	<string id="duty_trader_job_done_dialog_1">
+		<text>Found it! Amazing! My friend will be so happy! I will send you the sponsor contributions now, give me your PDA... and better not spread the word about this mug, all right? I... I mean my friend would like to keep it secret. I think you understand, mercenary.</text>
+	</string>
+	<string id="duty_trader_job_done_dialog_2">
+		<text>I understand. Nothing happened.</text>
+	</string>
+	<string id="duty_barman_job_dialog_0">
+		<text>Need any help?</text>
+	</string>
+	<string id="duty_barman_job_dialog_1">
+		<text>If you are asking in general, then no. If you are asking me personally, I can offer an easy job. It is not even a job, just a note for treasure hunters and travelers. If you stumble upon one little thing on your adventures, I would buy it from you...</text>
+	</string>
+	<string id="duty_barman_job_dialog_2">
+		<text>What is it about?</text>
+	</string>
+	<string id="duty_barman_job_dialog_3">
+		<text>A small souvenir shaped like a grenade. Nothing remarkable, a cheap keychain with a ring. But it protected me like a charm. Everything went smoothly while the grenade was with me. Then I lost it by accident and everything went downhill. Now I sit behind the bar counter waiting for luck to smile again...</text>
+	</string>
+	<string id="duty_barman_job_dialog_4">
+		<text>If I come across it, I will definitely bring it.</text>
+	</string>
+	<string id="duty_barman_job_done_dialog_0">
+		<text>I found your grenade souvenir...</text>
+	</string>
+	<string id="duty_barman_job_done_dialog_1">
+		<text>Thanks, buddy! Frankly, I did not expect my keychain to turn up! Here, take your reward...</text>
+	</string>
+	<string id="duty_barman_job_done_dialog_2">
+		<text>See you.</text>
+	</string>
+	<string id="st_fp_dev_console_descr">
+		<text>Opens the spawn menu (items, creatures). The item returns to your inventory after use.</text>
+	</string>
+	<string id="st_fp_dev_tools_descr">
+		<text>Teleport around the Zone, time, emission and eclipse, healing. The item returns to your inventory after use.</text>
+	</string>
+	<string id="st_fp_satiety_1">
+		<text>You are hungry.</text>
+	</string>
+	<string id="st_fp_satiety_2">
+		<text>You are very hungry: time to eat.</text>
+	</string>
+	<string id="st_fp_satiety_3">
+		<text>You are starving! Your health is dropping.</text>
+	</string>
+	<string id="st_fp_satiety_fed">
+		<text>Hunger satisfied.</text>
+	</string>
+	<string id="st_ammo_package_short">
+		<text>Ammo backpack</text>
+	</string>
+	<string id="st_ammo_package_descr">
+		<text>A backpack stuffed with ammunition of various calibers. Essential for a squad trying to survive in the harsh conditions of the Zone.</text>
+	</string>
+	<string id="st_products_package_short">
+		<text>Food backpack</text>
+	</string>
+	<string id="st_products_package_descr">
+		<text>A backpack stuffed with all kinds of food. Enough to feed an entire stalker base.</text>
+	</string>
+	<string id="st_af_thorn_descr">
+		<text>Quite often born in anomalous zones with high thermal activity. Can absorb excess heat to some extent. Radioactive.</text>
+	</string>
+	<string id="st_af_mica_descr">
+		<text>Found in places of increased gravitational activity. Its mode of action remains a mystery, but it partly neutralizes the effect of psi-radiation on the human body. Radioactive.</text>
+	</string>
+	<string id="st_af_slug_descr">
+		<text>A gravitational artifact. Effectively neutralizes the effect of psi-radiation on the human mind. Radioactive.</text>
+	</string>
+	<string id="st_af_ball_descr">
+		<text>It is not known exactly under what conditions this spherical artifact forms, which gave it its name, but practice shows it is most often found in places of increased gravitational activity. It neutralizes the negative effects of psi-radiation even during very long exposure. Radioactive.</text>
+	</string>
+	<string id="mutant_tushkano_head_description">
+		<text>The tushkano brain is a first-class locator that lets the local rodents find their way between the most treacherous anomalies and navigate tall grass perfectly. They are also credited with some telepathic abilities, through which tushkanos can communicate with their kin. A steady subject of interest for scientists.</text>
+	</string>
+	<string id="mutant_izlom_hand_description">
+		<text>Studying this mutant is not a priority, so samples fetch little.</text>
+	</string>
+	<string id="mutant_cat_tail_description">
+		<text>A normal cat's tail works as a kind of rudder, while mutated bayun cats use it as a kind of antenna. Scientists pay decent money for samples.</text>
+	</string>
+	<string id="mutant_poltergeist_hand_description">
+		<text>The poltergeist's ability to camouflage itself attracted the attention of the secret services at once, so research into this mutant is very well funded.</text>
+	</string>
+	<string id="mutant_chimera_nail_description">
+		<text>A chimera can slice through a metal plate with its claws with ease, so the molecular structure of the mutant's nail tissue is of exceptional interest to scientists.</text>
+	</string>
+	<string id="mutant_controller_hand_description">
+		<text>Controllers have the most pronounced psi abilities among mutants, so every scientist dreams of working with samples of this mutant's tissue.</text>
+	</string>
+	<string id="mutant_pseudogigant_nail_description">
+		<text>The pseudogiant's bone tissue has unmatched strength, comparable to tank armor. Some military structures are extremely interested in studying this property of its bones.</text>
+	</string>
+	<string id="st_fp_skill_learned">
+		<text>Weapon learned:</text>
+	</string>
+	<string id="st_fp_skill_known">
+		<text>Already learned:</text>
+	</string>
+	<string id="st_fp_rare_title_mar_csky_trader">
+		<text>Suslov:</text>
+	</string>
+	<string id="st_fp_rare_news_mar_csky_trader">
+		<text>You asked me to let you know. Something tasty has come up for sale.</text>
+	</string>
+	<string id="st_fp_rare_title_esc_stalker_trader">
+		<text>Shilov:</text>
+	</string>
+	<string id="st_fp_rare_news_esc_stalker_trader">
+		<text>New goods are on sale, drop by.</text>
+	</string>
+	<string id="st_fp_rare_title_gar_bandit_trader">
+		<text>Zub:</text>
+	</string>
+	<string id="st_fp_rare_news_gar_bandit_trader">
+		<text>Hey, bro. I have stocked up big time, come over and we will talk price.</text>
+	</string>
+	<string id="st_fp_rare_title_val_freedom_trader">
+		<text>Ashot:</text>
+	</string>
+	<string id="st_fp_rare_news_val_freedom_trader">
+		<text>My friend, Ashot has something new! Come, buy!</text>
+	</string>
+	<string id="st_fp_rare_title_agr_duty_trader">
+		<text>Mityai:</text>
+	</string>
+	<string id="st_fp_rare_news_agr_duty_trader">
+		<text>Reporting: new arrivals in the Duty arsenal.</text>
+	</string>
+	<string id="st_fp_rare_title_agr_stalker_base_trader">
+		<text>Drozd:</text>
+	</string>
+	<string id="st_fp_rare_news_agr_stalker_base_trader">
+		<text>New goods are on sale, drop by.</text>
+	</string>
+	<string id="st_fp_rare_q">
+		<text>Can I buy any rare goods from you?</text>
+	</string>
+	<string id="st_fp_rare_have">
+		<text>I can offer the following:</text>
+	</string>
+	<string id="st_fp_rare_none">
+		<text>Nothing at the moment.</text>
+	</string>
+	<string id="st_fp_rare_first">
+		<text>Give me the first one.</text>
+	</string>
+	<string id="st_fp_rare_second">
+		<text>Give me the second one.</text>
+	</string>
+	<string id="st_fp_rare_third">
+		<text>Give me the third one.</text>
+	</string>
+	<string id="st_fp_rare_news_on">
+		<text>If something else turns up, can you let me know?</text>
+	</string>
+	<string id="st_fp_rare_news_on_a">
+		<text>Sure, deal.</text>
+	</string>
+	<string id="st_fp_rare_news_off">
+		<text>Stop telling me about new arrivals...</text>
+	</string>
+	<string id="st_fp_rare_news_off_a">
+		<text>No problem, I won't any more.</text>
+	</string>
+	<string id="st_fp_rare_bye">
+		<text>Some other time.</text>
+	</string>
+	<string id="st_fp_rare_price">
+		<text>Price:</text>
+	</string>
+	<string id="st_fp_rare_cur">
+		<text>RU</text>
+	</string>
+	<string id="st_shilov_rukzak_descr">
+		<text>A battered backpack with the personal belongings of the stalker nicknamed Furgon, the mechanic of the stalker base.</text>
+	</string>
+	<string id="esc_shilov_find_rukzak">
+		<text>Find Furgon's backpack</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_text">
+		<text>The stalker base mechanic left his backpack at the loners' camp. I need to go there and pick it up.</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_back">
+		<text>Return the backpack to Furgon</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_back_text">
+		<text>I have the backpack. All that is left is to take it to its owner at the stalker base.</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_dialog_1">
+		<text>How can I help you?</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_dialog_2">
+		<text>Not really. But if you want to help, bring me my backpack. I think I left it at the loners' camp. All right, I will send you the coordinates. Will you do it?</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_dialog_3">
+		<text>Yes.</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_dialog_4">
+		<text>No.</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_dialog_5">
+		<text>I brought your backpack. Here.</text>
+	</string>
+	<string id="esc_shilov_find_rukzak_dialog_6">
+		<text>Great work, stalker!</text>
+	</string>
+	<string id="esc_capture_army_blockpost">
+		<text>Capture the military checkpoint</text>
+	</string>
+	<string id="esc_capture_army_blockpost_text">
+		<text>The military have dug in at the main checkpoint in the south of the Cordon and are getting in the stalkers' way. They have to be driven out: the checkpoint must not stay in military hands.</text>
+	</string>
+	<string id="esc_capture_army_blockpost_back">
+		<text>Report the checkpoint captured</text>
+	</string>
+	<string id="esc_capture_army_blockpost_back_text">
+		<text>The checkpoint no longer belongs to the military. I need to go back to the stalker base and report to the leader.</text>
+	</string>
+	<string id="esc_capture_army_blockpost_dialog_1">
+		<text>Any work for a stalker?</text>
+	</string>
+	<string id="esc_capture_army_blockpost_dialog_2">
+		<text>The military sit at the main checkpoint and hold the whole south of the Cordon. We need them gone. Drive them out and I will pay well. Can you do it?</text>
+	</string>
+	<string id="esc_capture_army_blockpost_dialog_3">
+		<text>I can.</text>
+	</string>
+	<string id="esc_capture_army_blockpost_dialog_4">
+		<text>Not now.</text>
+	</string>
+	<string id="esc_capture_army_blockpost_dialog_5">
+		<text>The checkpoint is ours. The military are gone.</text>
+	</string>
+	<string id="esc_capture_army_blockpost_dialog_6">
+		<text>Excellent work! Here is your pay and some gear on top.</text>
+	</string>
+	<string id="fp_quest_yes">
+		<text>I'll take it.</text>
+	</string>
+	<string id="fp_quest_no">
+		<text>Not now.</text>
+	</string>
+	<string id="mar_capture_pumping_station">
+		<text>Drive the renegades out of the pumping station</text>
+	</string>
+	<string id="mar_capture_pumping_station_text">
+		<text>Renegades have taken the pumping station in the Marsh. They have to be driven out: the station must not stay with the renegades.</text>
+	</string>
+	<string id="mar_capture_pumping_station_back">
+		<text>Report to Lebedev</text>
+	</string>
+	<string id="mar_capture_pumping_station_back_text">
+		<text>The pumping station no longer belongs to the renegades. I need to go back to Lebedev at the Clear Sky base and report.</text>
+	</string>
+	<string id="mar_capture_pumping_station_dialog_1">
+		<text>Any renegade jobs?</text>
+	</string>
+	<string id="mar_capture_pumping_station_dialog_2">
+		<text>The renegades have settled in the pumping station. I need them gone. Will you take on driving them out?</text>
+	</string>
+	<string id="mar_capture_pumping_station_dialog_5">
+		<text>The pumping station is cleared. No renegades left there.</text>
+	</string>
+	<string id="mar_capture_pumping_station_dialog_6">
+		<text>Good work! Here is your pay.</text>
+	</string>
+	<string id="mar_capture_church">
+		<text>Clear the old church of renegades</text>
+	</string>
+	<string id="mar_capture_church_text">
+		<text>Renegades are holed up in the old church. It needs to be cleared so that the place does not stay with the renegades.</text>
+	</string>
+	<string id="mar_capture_church_back">
+		<text>Report to Lebedev</text>
+	</string>
+	<string id="mar_capture_church_back_text">
+		<text>The church no longer belongs to the renegades. I need to go back to Lebedev at the Clear Sky base and report.</text>
+	</string>
+	<string id="mar_capture_church_dialog_1">
+		<text>Is there more work for me?</text>
+	</string>
+	<string id="mar_capture_church_dialog_2">
+		<text>Renegades are holed up in the old church. It needs clearing. Can you handle it?</text>
+	</string>
+	<string id="mar_capture_church_dialog_5">
+		<text>The church is cleared of renegades.</text>
+	</string>
+	<string id="mar_capture_church_dialog_6">
+		<text>Excellent. Here is your payment.</text>
+	</string>
+	<string id="mar_capture_boat_station">
+		<text>Capture the boat station</text>
+	</string>
+	<string id="mar_capture_boat_station_text">
+		<text>Renegades hold the boat station. It has to be taken back from them.</text>
+	</string>
+	<string id="mar_capture_boat_station_back">
+		<text>Report to Lebedev</text>
+	</string>
+	<string id="mar_capture_boat_station_back_text">
+		<text>The boat station is no longer held by the renegades. I need to report to Lebedev.</text>
+	</string>
+	<string id="mar_capture_boat_station_dialog_1">
+		<text>Anything else to do in the Marsh?</text>
+	</string>
+	<string id="mar_capture_boat_station_dialog_2">
+		<text>The boat station is still held by the renegades. Drive them out.</text>
+	</string>
+	<string id="mar_capture_boat_station_dialog_5">
+		<text>The boat station is ours.</text>
+	</string>
+	<string id="mar_capture_boat_station_dialog_6">
+		<text>Well done. Here is your reward.</text>
+	</string>
+	<string id="mar_capture_embankment">
+		<text>Capture the parking lot under the embankment</text>
+	</string>
+	<string id="mar_capture_embankment_text">
+		<text>Renegades have dug in at the parking lot under the railway embankment. They have to be driven out.</text>
+	</string>
+	<string id="mar_capture_embankment_back">
+		<text>Report to Lebedev</text>
+	</string>
+	<string id="mar_capture_embankment_back_text">
+		<text>The parking lot under the embankment is no longer held by the renegades. I need to report to Lebedev.</text>
+	</string>
+	<string id="mar_capture_embankment_dialog_1">
+		<text>Are there more places to drive the renegades out of?</text>
+	</string>
+	<string id="mar_capture_embankment_dialog_2">
+		<text>Renegades have dug in at the parking lot under the embankment. They need to be driven out.</text>
+	</string>
+	<string id="mar_capture_embankment_dialog_5">
+		<text>The parking lot under the embankment is cleared.</text>
+	</string>
+	<string id="mar_capture_embankment_dialog_6">
+		<text>Good. Here is your share.</text>
+	</string>
+	<string id="mar_capture_north_khutor">
+		<text>Capture the northern farmstead</text>
+	</string>
+	<string id="mar_capture_north_khutor_text">
+		<text>Renegades hold the northern farmstead. It has to be retaken.</text>
+	</string>
+	<string id="mar_capture_north_khutor_back">
+		<text>Report to Lebedev</text>
+	</string>
+	<string id="mar_capture_north_khutor_back_text">
+		<text>The northern farmstead is no longer held by the renegades. I need to report to Lebedev.</text>
+	</string>
+	<string id="mar_capture_north_khutor_dialog_1">
+		<text>What about the northern farmstead?</text>
+	</string>
+	<string id="mar_capture_north_khutor_dialog_2">
+		<text>The northern farmstead is still held by the renegades. It has to be retaken.</text>
+	</string>
+	<string id="mar_capture_north_khutor_dialog_5">
+		<text>The northern farmstead is cleared.</text>
+	</string>
+	<string id="mar_capture_north_khutor_dialog_6">
+		<text>Excellent. Here is your payment.</text>
+	</string>
+	<string id="mar_last_intensify_reward_dialog_1">
+		<text>I cleared everything you asked for. There are no renegades left in the Marsh.</text>
+	</string>
+	<string id="mar_last_intensify_reward_dialog_2">
+		<text>The Marsh is clean now. Thank you, that is worth a lot. Take this reward: you earned it.</text>
+	</string>
+	<string id="fp_baron_name">
+		<text>Baron</text>
+	</string>
+	<string id="mar_csky_kill_baron">
+		<text>Take out the renegade leader Baron</text>
+	</string>
+	<string id="mar_csky_kill_baron_text">
+		<text>The renegades in the Marsh rally around their leader nicknamed Baron. He has settled by the railway, at the parking lot under the embankment. I need to find him and take him out.</text>
+	</string>
+	<string id="mar_csky_kill_baron_back">
+		<text>Return to the bartender at the CS base</text>
+	</string>
+	<string id="mar_csky_kill_baron_back_text">
+		<text>Baron is dead. All that is left is to return to the bartender at the Clear Sky base for payment.</text>
+	</string>
+	<string id="mar_csky_kill_baron_dialog_1">
+		<text>Any work for someone who can shoot?</text>
+	</string>
+	<string id="mar_csky_kill_baron_dialog_2">
+		<text>There is. The renegades have a new leader called Baron. He sits somewhere by the railway. While he is alive, trade in the Marsh is at a standstill. Take him out and you get paid. Will you do it?</text>
+	</string>
+	<string id="mar_csky_kill_baron_dialog_5">
+		<text>Baron is dead.</text>
+	</string>
+	<string id="mar_csky_kill_baron_dialog_6">
+		<text>Good riddance. Here is your money and a couple of books on top.</text>
+	</string>
+	<string id="agr_kill_wild_giant">
+		<text>Kill the wild giant</text>
+	</string>
+	<string id="agr_kill_wild_giant_text">
+		<text>A lone wild pseudogiant is roaming near Agroprom. It bothers everyone who passes through here. I need to find and kill it.</text>
+	</string>
+	<string id="agr_kill_wild_giant_back">
+		<text>Return to the Duty commander</text>
+	</string>
+	<string id="agr_kill_wild_giant_back_text">
+		<text>The wild giant is dead. All that is left is to return to the Duty commander for the reward.</text>
+	</string>
+	<string id="agr_kill_wild_giant_dialog_1">
+		<text>Is there any work for me?</text>
+	</string>
+	<string id="agr_kill_wild_giant_dialog_2">
+		<text>There is. A wild pseudogiant is roaming near our positions and has already scared off half the stalkers on the approaches. Kill it and I will pay. Will you do it?</text>
+	</string>
+	<string id="agr_kill_wild_giant_dialog_5">
+		<text>The giant is dead.</text>
+	</string>
+	<string id="agr_kill_wild_giant_dialog_6">
+		<text>Good work. Here is your pay and something rare on top.</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks">
+		<text>Clear the tunnel of snorks</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_text">
+		<text>The scientists ask to clear the tunnel in Yantar of snorks. The snorks come in waves: the next pack appears when the previous one is killed.</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_back">
+		<text>Return to Sakharov</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_back_text">
+		<text>The snorks in the tunnel are dead. I need to return to Sakharov for payment.</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_dialog_1">
+		<text>Do you need help with anything?</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_dialog_2">
+		<text>Yes. Snorks have appeared in the tunnel and the science teams cannot get through. They come in packs, one after another. Clear the tunnel and you get paid. Agreed?</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_dialog_5">
+		<text>The tunnel is clear.</text>
+	</string>
+	<string id="yan_kill_tunnel_snorks_dialog_6">
+		<text>Thank you. Now our people can get through. Here is your payment.</text>
+	</string>
+	<string id="st_fp_mil_rpg7_descr">
+		<text>A captured weapon. The wooden body and grip suggest it was custom-made by some craftsman.</text>
+	</string>
+	<string id="mil_hog_find_item">
+		<text>Find the captured RPG-7</text>
+	</string>
+	<string id="mil_hog_find_item_text">
+		<text>The mercenary at the Military Warehouses needs a captured grenade launcher. It lies somewhere on the territory of the military base. I need to find it.</text>
+	</string>
+	<string id="mil_hog_find_item_back">
+		<text>Return the grenade launcher to the mercenary</text>
+	</string>
+	<string id="mil_hog_find_item_back_text">
+		<text>I have the grenade launcher. All that is left is to take it to the customer at the Military Warehouses.</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_1">
+		<text>Here, I brought what you asked for.</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_2">
+		<text>Thanks, mercenary, what would I do without you. You are owed.</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_3">
+		<text>See you.</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_4">
+		<text>How can I help you?</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_5">
+		<text>There is one thing: bring me a captured grenade launcher and I will throw in a nice reward. Fine?</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_6">
+		<text>I'm busy. We will talk later.</text>
+	</string>
+	<string id="mil_hog_find_item_dialog_7">
+		<text>Fine, send the coordinates, I'm off.</text>
+	</string>
+	<string id="val_find_ashot_dummy">
+		<text>Find the Shell artifact for Ashot</text>
+	</string>
+	<string id="val_find_ashot_dummy_text">
+		<text>Ashot, the Freedom trader, is looking for the Shell artifact. I need to find it and bring it to the trader.</text>
+	</string>
+	<string id="val_find_ashot_dummy_back">
+		<text>Give Ashot the Shell artifact</text>
+	</string>
+	<string id="val_find_ashot_dummy_back_text">
+		<text>I have the Shell artifact. I need to bring it to Ashot at the Freedom base.</text>
+	</string>
+	<string id="val_find_ashot_dummy_dialog_1">
+		<text>Ashot, need help?</text>
+	</string>
+	<string id="val_find_ashot_dummy_dialog_2">
+		<text>Vah, look who is here! Want to help? Bring me one little artifact called the Shell and I will pay as it should be. Deal?</text>
+	</string>
+	<string id="val_find_ashot_dummy_dialog_5">
+		<text>Here is your artifact, take it.</text>
+	</string>
+	<string id="val_find_ashot_dummy_dialog_6">
+		<text>Thank you, my friend! Here is the money as agreed. And here is something else, it will come in handy.</text>
+	</string>
+	<string id="val_searched_impounded">
+		<text>Find the belongings of the dead Freedom member</text>
+	</string>
+	<string id="val_searched_impounded_text">
+		<text>A Freedom member who was looking for a rare artifact went missing in the south of the valley. I need to find his belongings and return them to the Freedom base.</text>
+	</string>
+	<string id="val_searched_impounded_back">
+		<text>Take what I found to the Freedom base</text>
+	</string>
+	<string id="val_searched_impounded_back_text">
+		<text>I have the dead man's belongings. I need to return them to the Freedom base and collect the reward.</text>
+	</string>
+	<string id="val_searched_impounded_dialog_1">
+		<text>Do you have any work for me?</text>
+	</string>
+	<string id="val_searched_impounded_dialog_2">
+		<text>I do. One of ours went missing recently. Rumor has it he found a rare artifact and died somewhere in the south of the valley. Find his belongings and bring them to me. Will you do it?</text>
+	</string>
+	<string id="val_searched_impounded_dialog_5">
+		<text>I found the dead Freedom member's belongings.</text>
+	</string>
+	<string id="val_searched_impounded_dialog_6">
+		<text>So the rumors were true. Thanks, mercenary, here is your reward.</text>
+	</string>
+	<string id="st_fp_impounded_goods_descr">
+		<text>A battered bag with the personal belongings of a stalker who died in an anomaly.</text>
+	</string>
+	<string id="gar_find_master_outfit">
+		<text>Find the Wind of Freedom</text>
+	</string>
+	<string id="gar_find_master_outfit_text">
+		<text>A client in the Garbage is looking for a spare Freedom suit. It lies in the Freedom camp. I need to pick it up.</text>
+	</string>
+	<string id="gar_find_master_outfit_back">
+		<text>Return the suit to the client</text>
+	</string>
+	<string id="gar_find_master_outfit_back_text">
+		<text>I have the Wind of Freedom set. All that is left is to take it to the bandit fixer in the Garbage.</text>
+	</string>
+	<string id="gar_find_master_outfit_dialog_1">
+		<text>Any work for me?</text>
+	</string>
+	<string id="gar_find_master_outfit_dialog_2">
+		<text>Yes. I need a good Freedom suit, a spare set. Somewhere in their camp there is one lying around unattended. Bring it and I will pay. Deal?</text>
+	</string>
+	<string id="gar_find_master_outfit_dialog_5">
+		<text>Here is your suit.</text>
+	</string>
+	<string id="gar_find_master_outfit_dialog_6">
+		<text>Just what I needed. Here is your payment and a book on top.</text>
+	</string>
+	<string id="st_fp_master_outfit_descr">
+		<text>A spare Freedom suit left in the camp. Light and durable.</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice">
+		<text>Find the missing newbie</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_text">
+		<text>A young stalker named Fedka has gone missing in the tunnel in the Garbage. I need to find him and persuade him to return to the base.</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_back">
+		<text>Return to the bandit bartender</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_back_text">
+		<text>The newbie is found and heading to the base. All that is left is to tell the bandit bartender and collect the reward.</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_dialog_1">
+		<text>Any news about the missing?</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_dialog_2">
+		<text>There is. A newbie went into the tunnel and did not come back. I feel sorry for the kid. Find him and tell him to go home. I will pay. Agreed?</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_dialog_5">
+		<text>I found the kid, he will be here soon.</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_dialog_6">
+		<text>Thank you, stalker. Here is your reward: money, medkits and a book.</text>
+	</string>
+	<string id="fp_tunnel_novice_name">
+		<text>Fedka</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_found_1">
+		<text>Stalker... Yes, a stalker. I did not see at first, I thought it was bandits coming. How did you get here?</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_found_2">
+		<text>They are looking for you. Time to go back, it is dangerous here.</text>
+	</string>
+	<string id="gar_rescue_tunnel_novice_found_3">
+		<text>Got it, I will follow. Thank you.</text>
+	</string>
+	<string id="agr_eliminate_outpost">
+		<text>Clear the southern outpost</text>
+	</string>
+	<string id="agr_eliminate_outpost_text">
+		<text>Contact with the southern outpost of Agroprom has been lost. Rumor has it veteran bandits have settled there. I need to check it, eliminate them and take the PDAs of the dead.</text>
+	</string>
+	<string id="agr_eliminate_outpost_back">
+		<text>Return the PDAs to the Duty trader</text>
+	</string>
+	<string id="agr_eliminate_outpost_back_text">
+		<text>The bandits are eliminated, I have the PDAs. All that is left is to return to the trader at the Duty base.</text>
+	</string>
+	<string id="agr_eliminate_outpost_dialog_1">
+		<text>Hello. Any work?</text>
+	</string>
+	<string id="agr_eliminate_outpost_dialog_2">
+		<text>Yes. An hour ago we lost contact with our southern outpost. Looks like bandits. Go check it, eliminate them and bring back our guys' PDAs. Will you do it?</text>
+	</string>
+	<string id="agr_eliminate_outpost_dialog_5">
+		<text>I checked the outpost. The bandits are eliminated, here are the PDAs.</text>
+	</string>
+	<string id="agr_eliminate_outpost_dialog_6">
+		<text>Thank you, mercenary. Here is your reward. Sad about the guys, but at least now we know what happened.</text>
+	</string>
+	<string id="st_fp_outpost_pda_descr">
+		<text>The personal PDA of a Duty fighter from the southern outpost.</text>
+	</string>
+	<string id="st_pda_for_quests_descr">
+		<text>All information is locked with a password. Specialized equipment is needed to hack it.</text>
+	</string>
+	<string id="yan_bring_sample_dnk">
+		<text>Bloodsucker DNA sample</text>
+	</string>
+	<string id="yan_bring_sample_dnk_text">
+		<text>The scientists in Yantar need a DNA sample of an unusual bloodsucker roaming nearby. I need to kill it and take the sample.</text>
+	</string>
+	<string id="yan_bring_sample_dnk_back">
+		<text>Give the sample to Sakharov</text>
+	</string>
+	<string id="yan_bring_sample_dnk_back_text">
+		<text>I have the DNA sample. All that is left is to take it to Sakharov.</text>
+	</string>
+	<string id="yan_bring_sample_dnk_dialog_1">
+		<text>Is there a job for me?</text>
+	</string>
+	<string id="yan_bring_sample_dnk_dialog_2">
+		<text>Yes. We need a DNA sample from a certain bloodsucker that roams near the laboratory. Kill it and bring the sample. Agreed?</text>
+	</string>
+	<string id="yan_bring_sample_dnk_dialog_5">
+		<text>I have the sample, here.</text>
+	</string>
+	<string id="yan_bring_sample_dnk_dialog_6">
+		<text>Excellent, this will help the research a lot. Here is your reward.</text>
+	</string>
+	<string id="st_fp_dnk_sample_descr">
+		<text>A container with a bloodsucker DNA sample.</text>
+	</string>
+	<string id="fp_exo_bandit_name">
+		<text>Veteran bandit</text>
+	</string>
+	<string id="esc_kill_blockpost_leader">
+		<text>Checkpoint commander</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_text">
+		<text>The commander of the army checkpoint is troubling the whole area. He has to be taken out. He stays near the camp by the checkpoint.</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_back">
+		<text>Commander killed</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_back_text">
+		<text>The checkpoint commander is dead. Return to the stalker leader for the reward.</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_dialog_1">
+		<text>Any work?</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_dialog_2">
+		<text>Yes. The army commander at the checkpoint has gone too far: he shoots everyone who approaches the post. Without him the military will calm down. Do it and you get money and a rare book. If you have no rifle of your own, take my SVU, you will return it later. Will you do it?</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_dialog_5">
+		<text>The checkpoint commander is dead.</text>
+	</string>
+	<string id="esc_kill_blockpost_leader_dialog_6">
+		<text>Well, you did it. Here is the pay as agreed. It will be calmer around here now.</text>
+	</string>
+	<string id="val_sos_rescue_bus">
+		<text>The bus</text>
+	</string>
+	<string id="val_sos_rescue_bus_text">
+		<text>Bandits have taken a bus and are holding one of ours there. I need to kill both bandits. If the hostage survives, the reward will be bigger.</text>
+	</string>
+	<string id="val_sos_rescue_bus_back">
+		<text>Bandits killed</text>
+	</string>
+	<string id="val_sos_rescue_bus_back_text">
+		<text>The bandits at the bus are dead. Go back for the reward.</text>
+	</string>
+	<string id="val_sos_rescue_bus_dialog_1">
+		<text>Any job?</text>
+	</string>
+	<string id="val_sos_rescue_bus_dialog_2">
+		<text>Yes. Bandits have seized a bus on the road and are holding one of ours. They know our people by sight, and ours get nervous and rush in. You are a stranger to everyone, they will not pay attention to you. Take out both, but do not hit the hostage. If he survives, I will pay more. Going?</text>
+	</string>
+	<string id="val_sos_rescue_bus_dialog_5">
+		<text>The bandits are dead.</text>
+	</string>
+	<string id="val_sos_rescue_bus_dialog_6">
+		<text>Good work. Here is your pay.</text>
+	</string>
+	<string id="fp_army_colonel_name">
+		<text>Colonel</text>
+	</string>
+	<string id="fp_bus_killer_name">
+		<text>Bandit</text>
+	</string>
+	<string id="fp_bus_hostage_name">
+		<text>Hostage</text>
+	</string>
+	<string id="sgm_freedom_squads_commander_name">
+		<text>Major Baranovsky</text>
+	</string>
+	<string id="st_fp_medal_tip_title">
+		<text>For reaching rank:</text>
+	</string>
+	<string id="st_fp_medal_tip">
+		<text>Medal received</text>
+	</string>
+	<string id="st_fp_deserve_tip">
+		<text>Stash found</text>
+	</string>
+	<string id="sleeping_bag_descr">
+		<text>An ordinary sleeping bag. Used for sleeping in safe places at night: from 21:00 to 6:00.</text>
+	</string>
+	<string id="st_fp_sleep_no_place">
+		<text>You cannot spend the night here, it is too dangerous. Find a safe place to sleep.</text>
+	</string>
+	<string id="st_fp_sleep_not_tired">
+		<text>You do not feel like sleeping. Usual sleeping time: from 21:00 to 6:00.</text>
+	</string>
+	<string id="st_fp_sleep_woke">
+		<text>You are well rested.</text>
+	</string>
+	<string id="st_fp_stash_mar_base">
+		<text>Stash</text>
+	</string>
+	<string id="st_fp_fatigue_tired">
+		<text>You are tired. You should sleep: your strength drops every hour.</text>
+	</string>
+	<string id="st_fp_fatigue_exhausted">
+		<text>You are at the end of your strength. You urgently need sleep.</text>
+	</string>
+	<string id="st_fp_hud_damage">
+		<text>Damage </text>
+	</string>
+	<string id="st_fp_hud_distance">
+		<text>Range </text>
+	</string>
+	<string id="st_fp_hud_blast">
+		<text>Blast radius </text>
+	</string>
+	<string id="st_fp_hud_frags">
+		<text>Fragment spread </text>
+	</string>
+	<string id="st_fp_hud_m">
+		<text>m</text>
+	</string>
+	<string id="fp_tip_sleep">
+		<text>Sleep ($$ACTION_USE$$)</text>
+	</string>
+	<string id="st_fp_sleep_title">
+		<text>Sleep until...</text>
+	</string>
+	<string id="st_fp_sleep_hours">
+		<text>h</text>
+	</string>
+	<string id="st_fp_sleep_enemy">
+		<text>You cannot sleep with enemies nearby.</text>
+	</string>
+	<string id="st_fp_sleep_radiation">
+		<text>You cannot sleep with a high radiation level.</text>
+	</string>
+	<string id="st_skill_book_ak74_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Akm 74/2. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_ak74u_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Akm 74/2U. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_pkm_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the RP-74. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_abakan_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the AC96/2. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_beretta_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Martha. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_bm16_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Shotgun. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_colt1911_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Kora-919. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_desert_eagle_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Black Kite. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_fn2000_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the FT 200M. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_fort_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Fora-12. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_g36_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the GP 37. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_gauss_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the EM1 Rifle. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_groza_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Tunder S14. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_hpsa_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the HPSS-1m. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_l85_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the IL 86. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_lr300_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the TRs 301. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_mp5_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Viper 5. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_pb_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the PB1s. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_pm_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the PMm. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_rg-6_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Bulldog 6. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_rpg7_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the RPG-7u. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_sig220_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the SIP-t M200. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_sig550_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the SGI 5k. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_spas12_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the SPSA14. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_svd_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the SVDm 2. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_svu_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the SVUmk2. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_toz34_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Hunting Shotgun. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_usp_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the UDP Compact. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_val_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the SA “Avalanche”. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_vintorez_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Vintar BC. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_walther_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Walker P9m. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_skill_book_wincheaster1300_descr">
+		<text>Documents, blueprints, textbooks: all of this will help me master the Chaser 13. To learn from it, the book has to be used: a studied weapon wears out more slowly.</text>
+	</string>
+	<string id="st_medal_100_descr">
+		<text>An award for reaching rank 100. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_200_descr">
+		<text>An award for reaching rank 200. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_400_descr">
+		<text>An award for reaching rank 400. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_600_descr">
+		<text>An award for reaching rank 600. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_800_descr">
+		<text>An award for reaching rank 800. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_1000_descr">
+		<text>An award for reaching rank 1000. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_1100_descr">
+		<text>An award for reaching rank 1100. Use the medal to turn it into money.</text>
+	</string>
+	<string id="st_medal_1200_descr">
+		<text>An award for reaching rank 1200. Use the medal to turn it into money.</text>
+	</string>
+	<string id="dolg_holeman_case_descr">
+		<text>A flash drive with information about the personal stash of the Duty member Nalivaiko.\n"Use to identify the stash"</text>
+	</string>
+	<string id="dolg_holeman_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Stash of Sergeant Nalivaiko%c[110,128,128,255]"</text>
+	</string>
+	<string id="dolg_holeman_unpack_descr">
+		<text>%c[255,238,153,26]Stash of Sergeant "Nalivaiko"\n%c[default]Information from the flash drive: I hid it before they sent me to serve near the burrows.</text>
+	</string>
+	<string id="freedom_boss_case_descr">
+		<text>A flash drive with information about the personal stash of the Freedom boss Chekhov.\n"Use to identify the stash"</text>
+	</string>
+	<string id="freedom_boss_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Chekhov's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="freedom_boss_unpack_descr">
+		<text>%c[255,238,153,26]Stash of "Chekhov"\n%c[default]Information from the flash drive: I keep the valuables of the "FREEDOM" faction in this stash.</text>
+	</string>
+	<string id="army_driver_case_descr">
+		<text>A flash drive with information about the personal stash of Khaletsky.\n"Use to identify the stash"</text>
+	</string>
+	<string id="army_driver_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Khaletsky's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="army_driver_unpack_descr">
+		<text>%c[255,238,153,26]Stash of "Khaletsky"\n%c[default]Information from the flash drive: I am Khaletsky's driver. After my commander was taken prisoner, I searched his backpack and found information about his personal stash on his PDA. I should check what is there, but it is scary to stick my head out for now: I need a gun.</text>
+	</string>
+	<string id="stalker_messenger_case_descr">
+		<text>A flash drive with information about the personal stash of the digger Vasyan.\n"Use to identify the stash"</text>
+	</string>
+	<string id="stalker_messenger_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Vasyan's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="stalker_messenger_unpack_descr">
+		<text>%c[255,238,153,26]Stash of "Vasyan"\n%c[default]Information from the flash drive: Left my junk here.</text>
+	</string>
+	<string id="bandit_boss_case_descr">
+		<text>A flash drive with information about the personal stash of the bandit boss Yoga.\n"Use to identify the stash"</text>
+	</string>
+	<string id="bandit_boss_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Yoga's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="bandit_boss_unpack_descr">
+		<text>%c[255,238,153,26]Stash of "Yoga"\n%c[default]Information from the flash drive: My personal belongings. Everything is there: body armor, guns, binoculars.</text>
+	</string>
+	<string id="stalker_avoska_case_descr">
+		<text>A flash drive with information about the personal stash of the smuggler Avoska.\n"Use to identify the stash"</text>
+	</string>
+	<string id="stalker_avoska_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Smuggler Avoska's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="stalker_avoska_unpack_descr">
+		<text>%c[255,238,153,26]Stash of the smuggler "Avoska"\n%c[default]Information from the flash drive: Smuggling, my dear, I got rich on goods.</text>
+	</string>
+	<string id="stalker_wild_napr_case_descr">
+		<text>A flash drive with information about the personal stash of the digger leader Wild Napr.\n"Use to identify the stash"</text>
+	</string>
+	<string id="stalker_wild_napr_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Wild Napr's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="stalker_wild_napr_unpack_descr">
+		<text>%c[255,238,153,26]Stash of "Wild Napr"\n%c[default]Information from the flash drive: My guys and I keep our loot here.</text>
+	</string>
+	<string id="renegade_baron_case_descr">
+		<text>A flash drive with information about the personal stash of the renegade leader Baron.\n"Use to identify the stash"</text>
+	</string>
+	<string id="renegade_baron_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Baron's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="renegade_baron_unpack_descr">
+		<text>%c[255,238,153,26]Stash of "Baron"\n%c[default]Information from the flash drive: Hid my gun and a couple of trinkets.</text>
+	</string>
+	<string id="army_sviridov_case_descr">
+		<text>A flash drive with information about the personal stash of Sviridov, commander of the southern checkpoint.\n"Use to identify the stash"</text>
+	</string>
+	<string id="army_sviridov_unpack_title">
+		<text>%c[110,128,128,255]"%c[110,200,128,0]Colonel Sviridov's stash%c[110,128,128,255]"</text>
+	</string>
+	<string id="army_sviridov_unpack_descr">
+		<text>%c[255,238,153,26]Stash of Colonel "Sviridov"\n%c[default]Information from the flash drive: Not long ago we started whacking stalkers, so I decided to take their things and hide them here.</text>
+	</string>
+	<string id="rt_return_artefact_to_customer">
+		<text>Take the artifact to the customer.</text>
+	</string>
+	<string id="rt_return_monster_part_to_customer">
+		<text>Take the mutant tissue sample to the customer.</text>
+	</string>
+	<string id="rt_return_packet_to_customer">
+		<text>Take the package to the customer.</text>
+	</string>
+	<string id="rt_return_pda_to_customer">
+		<text>Take the PDA to the customer.</text>
+	</string>
+	<string id="rt_back_for_reward">
+		<text>Go back to the customer for the reward.</text>
+	</string>
+	<string id="rt_take_ammo_from_trader">
+		<text>Get the ammunition from the trader.</text>
+	</string>
+	<string id="rt_deliver_ammo_to_squad">
+		<text>Deliver the ammunition to the squad.</text>
+	</string>
+	<string id="rt_task_failed">
+		<text>Task failed:</text>
+	</string>
+	<string id="rt_task_completed">
+		<text>Task completed:</text>
+	</string>
+	<string id="rt_task_new">
+		<text>New task:</text>
+	</string>
+	<string id="rt_task_update">
+		<text>Task updated:</text>
+	</string>
+	<string id="rt_task_reversed">
+		<text>Task cancelled:</text>
+	</string>
+	<string id="rt_actor_seek_new_job">
+		<text>I am looking for work. Have anything in mind?</text>
+	</string>
+	<string id="rt_actor_reward_job">
+		<text>It's about the task.</text>
+	</string>
+	<string id="rt_actor_yes">
+		<text>Yes.</text>
+	</string>
+	<string id="rt_actor_no">
+		<text>No.</text>
+	</string>
+	<string id="rt_actor_not_interested">
+		<text>I think I will pass on this one.</text>
+	</string>
+	<string id="rt_actor_job_refuse">
+		<text>I refuse to do this task. The circumstances have changed.</text>
+	</string>
+	<string id="rt_actor_job_nothing">
+		<text>No, nothing. Just a passing thought.</text>
+	</string>
+	<string id="rt_actor_yes2">
+		<text>All right.</text>
+	</string>
+	<string id="rt_sidor_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_sidor_need_help">
+		<text>Look, here is what is needed:</text>
+	</string>
+	<string id="rt_sidor_dont_need_help">
+		<text>I can't help you with anything.</text>
+	</string>
+	<string id="rt_sidor_job_ask">
+		<text>Which task do you want to talk about?</text>
+	</string>
+	<string id="rt_sidor_job_complete">
+		<text>Take your reward.</text>
+	</string>
+	<string id="rt_sidor_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_lebedev_order">
+		<text>Excellent! Suslov will give you everything you need.</text>
+	</string>
+	<string id="rt_otec_order">
+		<text>Excellent! Shilov will give you everything you need.</text>
+	</string>
+	<string id="rt_yoga_order">
+		<text>Excellent! Zub will give you everything you need.</text>
+	</string>
+	<string id="rt_chehov_order">
+		<text>Excellent! Ashot will give you everything you need.</text>
+	</string>
+	<string id="rt_krilov_order">
+		<text>Excellent! Mityai will give you everything you need.</text>
+	</string>
+	<string id="rt_kalancha_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_kalancha_need_help">
+		<text>If you wish, you can truly help science:</text>
+	</string>
+	<string id="rt_kalancha_dont_need_help">
+		<text>Thank you for the offer, but nothing is needed at the moment.</text>
+	</string>
+	<string id="rt_kalancha_job_ask">
+		<text>Which task would you like to talk about?</text>
+	</string>
+	<string id="rt_kalancha_job_complete">
+		<text>You have truly helped science. Here is your reward.</text>
+	</string>
+	<string id="rt_kalancha_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="sidor_kill_zombie_1">
+		<text>Kill the zombified stalker.</text>
+	</string>
+	<string id="sidor_find_pda_1">
+		<text>Find the PDA of a missing stalker.</text>
+	</string>
+	<string id="lebedev_squad_courier_1">
+		<text>Deliver ammunition to the Clear Sky squad.</text>
+	</string>
+	<string id="otec_squad_courier_1">
+		<text>Deliver ammunition to the loner squad.</text>
+	</string>
+	<string id="otec_kill_bandit_1">
+		<text>Kill an experienced bandit.</text>
+	</string>
+	<string id="otec_kill_bandit_2">
+		<text>Kill a veteran bandit.</text>
+	</string>
+	<string id="yoga_squad_courier_1">
+		<text>Deliver ammunition to the bandit squad.</text>
+	</string>
+	<string id="yoga_kill_digger_1">
+		<text>Kill a digger.</text>
+	</string>
+	<string id="yoga_kill_stalker_1">
+		<text>Kill a novice loner stalker.</text>
+	</string>
+	<string id="yoga_kill_stalker_2">
+		<text>Kill an experienced loner stalker.</text>
+	</string>
+	<string id="yoga_kill_stalker_3">
+		<text>Kill a veteran loner stalker.</text>
+	</string>
+	<string id="yoga_kill_stalker_4">
+		<text>Kill a master loner stalker.</text>
+	</string>
+	<string id="yoga_kill_dolg_1">
+		<text>Kill an experienced Duty stalker.</text>
+	</string>
+	<string id="yoga_kill_dolg_2">
+		<text>Kill a veteran Duty stalker.</text>
+	</string>
+	<string id="yoga_kill_dolg_3">
+		<text>Kill a master Duty stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_1">
+		<text>Kill a novice Freedom stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_2">
+		<text>Kill an experienced Freedom stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_3">
+		<text>Kill a veteran Freedom stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_4">
+		<text>Kill a master Freedom stalker.</text>
+	</string>
+	<string id="chehov_squad_courier_1">
+		<text>Deliver ammunition to the Freedom squad.</text>
+	</string>
+	<string id="chehov_kill_dolg_1">
+		<text>Kill an experienced Duty stalker.</text>
+	</string>
+	<string id="chehov_kill_dolg_2">
+		<text>Kill a veteran Duty stalker.</text>
+	</string>
+	<string id="chehov_kill_dolg_3">
+		<text>Kill a master Duty stalker.</text>
+	</string>
+	<string id="krilov_squad_courier_1">
+		<text>Deliver ammunition to the Duty squad.</text>
+	</string>
+	<string id="krilov_kill_freedom_1">
+		<text>Kill an experienced Freedom stalker.</text>
+	</string>
+	<string id="krilov_kill_freedom_2">
+		<text>Kill a veteran Freedom stalker.</text>
+	</string>
+	<string id="krilov_kill_freedom_3">
+		<text>Kill a master Freedom stalker.</text>
+	</string>
+	<string id="find_pda_descr">
+		<text>Stalkers periodically ask to find the PDAs of missing comrades. They do not want to do it themselves: they are afraid to die, or do not want to see a friend's body mauled by mutants. The area where this missing stalker was last seen is called !smart_name.</text>
+	</string>
+	<string id="kill_stalker_zombied_descr">
+		<text>Stalkers tell stories about comrades who turned out to be zombified. Many cannot accept that a friend wanders the area, mumbling something unintelligible and living a half-animal life. They cannot bring themselves to end a friend's suffering, so they hire outsiders for the dirty work.</text>
+	</string>
+	<string id="kill_stalker_bandit_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular bandit has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_digger_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular digger has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_neutral_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular loner has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_duty_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular Duty member has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_freedom_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular Freedom member has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="eliminate_monster_lager_descr">
+		<text>The fewer mutants roam the area, the calmer it is for everyone to go about their business.</text>
+	</string>
+	<string id="bring_artefact_kalancha_descr">
+		<text>Artifacts have always been the main source of knowledge about the Zone, and scientists constantly run experiments on these mysterious formations. So research material is always needed.</text>
+	</string>
+	<string id="bring_monster_part_kalancha_descr">
+		<text>Most mutants have a wide variety of properties. By studying these properties, their nature and principles of action, we can create fundamentally new medicines and vaccines. Military structures also look at this research with interest, so quite a lot of money is paid for tissue samples of certain mutants.</text>
+	</string>
+	<string id="killer_outfit_description">
+		<text>A mercenary stalker's suit. It is based on special-forces equipment of Western armies. Special fabric treatment improves the armor's resistance to plate displacement. In protective qualities it is slightly better than PSZ-7 series army body armor.</text>
+	</string>
+	<string id="monolit_scientific_outfit_description">
+		<text>As with most creations of the Monolith group, the manufacturing technology is unknown. It has been established that the composition includes materials of unknown origin. They are lighter than their well-known counterparts and protect very well against radiation. No night vision device or artifact containers.</text>
+	</string>
+	<string id="red_ecolog_outfit_description">
+		<text>The SSP-99 "Ecologist" chemical protection suit, created for work in the conditions of the Zone. Used by scientific expeditions and the ecologist stalkers who cooperate with them. Built-in air filtration and conditioning system. Not designed for combat. Although all working material of anomalous origin is used only for laboratory research, the suit has five artifact containers.</text>
+	</string>
+	<string id="green_ecolog_outfit_description">
+		<text>A high-quality modification of the SSP-99 "Ecologist" suit. Adds torso protection against bullets and fragments. Intended for equipping guards of scientific expeditions. Effective protection against radiation and biological anomalies. Resistant to chemically aggressive environments and other harmful effects. Although all working material of anomalous origin is used only for laboratory research, the suit has five artifact containers.</text>
+	</string>
+	<string id="csky_standart_outfit_description">
+		<text>Reinforced body armor and a built-in gas mask give decent protection against both bullets and anomalous effects compared to earlier models. Overall, however, the wearer's protection is far from sufficient for serious expeditions to the center of the Zone. Has an artifact container.</text>
+	</string>
+	<string id="bandit_heavy_outfit_description">
+		<text>Protective armored suit used by bandits. Its structure is borrowed from the mercenaries. In all characteristics it is identical to its relative and differs only in color.</text>
+	</string>
+	<string id="dolg_scientific_outfit_description">
+		<text>An excellent protective suit for the Zone. Stalkers value it for its combination of excellent anti-anomaly qualities and bullet protection. Consists of: PSZ-9d suit, closed-cycle breathing system, built-in system suppressing the effect of anomalous fields. Provides quality protection against bullets and fragments. Equipped with an army night vision device.</text>
+	</string>
+	<string id="dolg_skat_light_outfit_description">
+		<text>The Duty variant of the SKAT-9 army armored suit, created for assault operations in zones of high anomalous activity. Differs from the original only in color. Consists of: heavy army armored suit and built-in compensating suit, as well as a Sphere-12M helmet. The inner body armor can stop a bullet fired from an assault rifle.</text>
+	</string>
+	<string id="dolg_black_exoskeleton_description">
+		<text>A domestic development of one of the research institutes made specially for the Duty faction. Combat functions prevail. Has a high carrying capacity. The exoskeleton's great weight does not rule out running in it.</text>
+	</string>
+	<string id="svoboda_light2_outfit_description">
+		<text>A reinforced stalker suit made by craftsmen of the Freedom faction. Medium army body armor plus overlaid zirconium reinforcing elements give decent protection against rifle bullets and fragments at various distances. Gives some protection against various anomalous effects and radiation.</text>
+	</string>
+	<string id="svoboda_scientific_outfit_description">
+		<text>This suit was made by Freedom craftsmen specially for scientific research in the Zone. A closed breathing system and special impregnation of the materials provide excellent protection against radiation and harmful anomalous effects. However, the built-in body armor can be penetrated even by a pistol bullet, so the suit is not suitable for active combat.</text>
+	</string>
+	<string id="outfit_soldier_description">
+		<text>A standard soldier's equipment set: light army body armor. Protects fairly effectively against pistol bullets and fragments. Ineffective against anomalous and other effects.</text>
+	</string>
+	<string id="outfit2_soldier_description">
+		<text>An improved soldier's equipment set: light army body armor. Protects fairly effectively against pistol bullets and fragments. Ineffective against anomalous and other effects.</text>
+	</string>
+	<string id="military_skat_description">
+		<text>Army equipment made specially for assault group commanders. Consists of: reinforced heavy armored suit and built-in compensating suit, as well as a Sphere-12M helmet. The inner body armor can stop a bullet fired from an assault rifle. No artifact containers, although a makeshift installation is possible.</text>
+	</string>
+	<string id="st_wpn_aek971_descr">
+		<text>The assault rifle follows the traditional layout (magazine in front) and in design largely repeats the Kalashnikov rifle: it uses a rotating bolt and gas-operated reloading. The rifle is designed for 5.45x39 mm cartridges; there are also variants for the 5.56 mm NATO cartridge (AEK-972) and 7.62x39 mm (AEK-973).</text>
+	</string>
+	<string id="st_wpn_ak74u_up_descr">
+		<text>An upgraded version of the AKS-74U with a Cobra EKP-1S-03 collimator sight, a PBS-4 suppressor and a 45-round magazine.</text>
+	</string>
+	<string id="st_wpn_m1891_descr">
+		<text>The 7.62 mm (3-line) rifle of the 1891 pattern is a magazine rifle adopted by the Russian Imperial Army in 1891. It was also known as the Mosin rifle, the three-line rifle, the "Mosinka" and so on. It was widely used from 1891 until the end of the Second World War and was upgraded many times in that period.</text>
+	</string>
+	<string id="st_wpn_vepr_descr">
+		<text>The Vepr-12 Molot is a Russian smoothbore self-loading carbine developed from the design of the Kalashnikov light machine gun. It is intended for hunting, sport competitions (usually practical shooting in the open class), self-defense and use as a service weapon. It is a direct competitor of the Saiga-12 series shotguns.</text>
+	</string>
+	<string id="rt_holod_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_holod_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_holod_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_holod_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_holod_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_holod_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="holod_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="rt_borov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_borov_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_borov_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_borov_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_borov_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_borov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="borov_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="rt_ganzha_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_ganzha_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_ganzha_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_ganzha_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_ganzha_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_ganzha_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="ganzha_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="rt_kolobok_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_kolobok_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_kolobok_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_kolobok_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_kolobok_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_kolobok_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="kolobok_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="rt_lebedev_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_lebedev_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_lebedev_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_lebedev_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_lebedev_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_lebedev_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_otec_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_otec_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_otec_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_otec_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_otec_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_otec_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_yoga_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_yoga_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_yoga_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_yoga_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_yoga_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_yoga_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_chehov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_chehov_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_chehov_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_chehov_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_chehov_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_chehov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_krilov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_krilov_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_krilov_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_krilov_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_krilov_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_krilov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_saharov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_saharov_need_help">
+		<text>If you wish, you can truly help science:</text>
+	</string>
+	<string id="rt_saharov_dont_need_help">
+		<text>Thank you for the offer, but nothing is needed at the moment.</text>
+	</string>
+	<string id="rt_saharov_job_ask">
+		<text>Which task would you like to talk about?</text>
+	</string>
+	<string id="rt_saharov_job_complete">
+		<text>You have truly helped science. Here is your reward.</text>
+	</string>
+	<string id="rt_saharov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="courier_csky_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="courier_bandit_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="courier_freedom_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="courier_duty_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="squad_courier_csky_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_neutral_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_bandit_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_freedom_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_duty_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="bring_artefact_saharov_descr">
+		<text>Artifacts have always been the main source of knowledge about the Zone, and scientists constantly run experiments on these mysterious formations. So research material is always needed.</text>
+	</string>
+	<string id="bring_monster_part_saharov_descr">
+		<text>Most mutants have a wide variety of properties. By studying these properties, their nature and principles of action, we can create fundamentally new medicines and vaccines. Military structures also look at this research with interest, so quite a lot of money is paid for tissue samples of certain mutants.</text>
+	</string>
+	<string id="lebedev_e_m_l_1">
+		<text>Clear out the mutant lair near "Boulder Island".</text>
+	</string>
+	<string id="lebedev_e_m_l_2">
+		<text>Clear out the mutant lair near "Trail Fork".</text>
+	</string>
+	<string id="lebedev_e_m_l_3">
+		<text>Clear out the mutant lair near "Rock Scatter".</text>
+	</string>
+	<string id="lebedev_e_m_l_4">
+		<text>Clear out the mutant lair near "Temporary Camp".</text>
+	</string>
+	<string id="lebedev_e_m_l_5">
+		<text>Clear out the mutant lair near "Shore Barricades".</text>
+	</string>
+	<string id="lebedev_e_m_l_6">
+		<text>Clear out the mutant lair near "Bald Island".</text>
+	</string>
+	<string id="otec_e_m_l_1">
+		<text>Clear out the mutant lair near "Campfire under the Tree".</text>
+	</string>
+	<string id="otec_e_m_l_2">
+		<text>Clear out the mutant lair near "Campfire in the Hollow".</text>
+	</string>
+	<string id="otec_e_m_l_3">
+		<text>Clear out the mutant lair near "Campfire by the Road".</text>
+	</string>
+	<string id="otec_e_m_l_4">
+		<text>Clear out the mutant lair near "Rest Stop in the Clearing".</text>
+	</string>
+	<string id="otec_e_m_l_5">
+		<text>Clear out the mutant lair near "Shelter among the Rocks".</text>
+	</string>
+	<string id="otec_e_m_l_6">
+		<text>Clear out the mutant lair near "Camp in the Spruce Grove".</text>
+	</string>
+	<string id="otec_e_m_l_7">
+		<text>Clear out the mutant lair near "Quiet Shelter".</text>
+	</string>
+	<string id="otec_e_m_l_8">
+		<text>Clear out the mutant lair near "Hill behind the ATP".</text>
+	</string>
+	<string id="otec_e_m_l_9">
+		<text>Clear out the mutant lair near "Far Camp".</text>
+	</string>
+	<string id="yoga_e_m_l_1">
+		<text>Clear out the mutant lair near "Shelter in the Hollow".</text>
+	</string>
+	<string id="yoga_e_m_l_2">
+		<text>Clear out the mutant lair near "Camp by the Bulldozer".</text>
+	</string>
+	<string id="yoga_e_m_l_3">
+		<text>Clear out the mutant lair near "Shelter in the Forest".</text>
+	</string>
+	<string id="yoga_e_m_l_4">
+		<text>Clear out the mutant lair near "Rock Scatter".</text>
+	</string>
+	<string id="yoga_e_m_l_5">
+		<text>Clear out the mutant lair near "Bank of the Little Marsh".</text>
+	</string>
+	<string id="chehov_e_m_l_1">
+		<text>Clear out the mutant lair near "Bare Camp".</text>
+	</string>
+	<string id="chehov_e_m_l_2">
+		<text>Clear out the mutant lair near "Camp in the Lowland".</text>
+	</string>
+	<string id="chehov_e_m_l_3">
+		<text>Clear out the mutant lair near "Camp in the Marsh".</text>
+	</string>
+	<string id="chehov_e_m_l_4">
+		<text>Clear out the mutant lair near "Island".</text>
+	</string>
+	<string id="chehov_e_m_l_5">
+		<text>Clear out the mutant lair near "Old Trailer".</text>
+	</string>
+	<string id="chehov_e_m_l_6">
+		<text>Clear out the mutant lair near "Camp among the Rocks".</text>
+	</string>
+	<string id="krilov_e_m_l_1">
+		<text>Clear out the mutant lair near "Old Camp".</text>
+	</string>
+	<string id="krilov_e_m_l_2">
+		<text>Clear out the mutant lair near "Camp by the Boulder".</text>
+	</string>
+	<string id="krilov_e_m_l_3">
+		<text>Clear out the mutant lair near "Camp on the Cliff".</text>
+	</string>
+	<string id="krilov_e_m_l_4">
+		<text>Clear out the mutant lair near "Stone Ring".</text>
+	</string>
+	<string id="krilov_e_m_l_5">
+		<text>Clear out the mutant lair near "Fork".</text>
+	</string>
+	<string id="krilov_e_m_l_6">
+		<text>Clear out the mutant lair near "Camp on the Hill".</text>
+	</string>
+	<string id="kalancha_b_a_1">
+		<text>Bring the "Jellyfish" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_2">
+		<text>Bring the "Wrenched" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_3">
+		<text>Bring the "Stone Flower" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_4">
+		<text>Bring the "Night Star" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_5">
+		<text>Bring the "Gravi" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_6">
+		<text>Bring the "Goldfish" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_7">
+		<text>Bring the "Mica" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_8">
+		<text>Bring the "Slug" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_9">
+		<text>Bring the "Ball" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_10">
+		<text>Bring the "Thorn" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_11">
+		<text>Bring the "Crystal" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_12">
+		<text>Bring the "Fireball" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_13">
+		<text>Bring the "Mama's Beads" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_14">
+		<text>Bring the "Eye" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_15">
+		<text>Bring the "Flame" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_16">
+		<text>Bring the "Stone Blood" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_17">
+		<text>Bring the "Meat Chunk" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_18">
+		<text>Bring the "Bubble" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_19">
+		<text>Bring the "Soul" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_20">
+		<text>Bring the "Kolobok" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_21">
+		<text>Bring the "Firefly" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_22">
+		<text>Bring the "Sparkler" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_23">
+		<text>Bring the "Flash" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_24">
+		<text>Bring the "Moonlight" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_25">
+		<text>Bring the "Battery" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_26">
+		<text>Bring the "Shell" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_27">
+		<text>Bring the "Snowflake" artifact.</text>
+	</string>
+	<string id="kalancha_b_m_p_1">
+		<text>Bring the blind dog tail.</text>
+	</string>
+	<string id="kalancha_b_m_p_2">
+		<text>Bring the flesh eye.</text>
+	</string>
+	<string id="kalancha_b_m_p_3">
+		<text>Bring the boar hoof.</text>
+	</string>
+	<string id="kalancha_b_m_p_4">
+		<text>Bring the zombie hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_5">
+		<text>Bring the fracture hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_6">
+		<text>Bring the snork foot.</text>
+	</string>
+	<string id="kalancha_b_m_p_7">
+		<text>Bring the cat tail.</text>
+	</string>
+	<string id="kalancha_b_m_p_8">
+		<text>Bring the pseudodog tail.</text>
+	</string>
+	<string id="kalancha_b_m_p_9">
+		<text>Bring the poltergeist hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_10">
+		<text>Bring the burer hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_11">
+		<text>Bring the bloodsucker tentacles.</text>
+	</string>
+	<string id="kalancha_b_m_p_12">
+		<text>Bring the chimera claw.</text>
+	</string>
+	<string id="kalancha_b_m_p_13">
+		<text>Bring the controller hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_14">
+		<text>Bring the pseudogiant claw.</text>
+	</string>
+	<string id="saharov_b_a_1">
+		<text>Bring the "Jellyfish" artifact.</text>
+	</string>
+	<string id="saharov_b_a_2">
+		<text>Bring the "Wrenched" artifact.</text>
+	</string>
+	<string id="saharov_b_a_3">
+		<text>Bring the "Stone Flower" artifact.</text>
+	</string>
+	<string id="saharov_b_a_4">
+		<text>Bring the "Night Star" artifact.</text>
+	</string>
+	<string id="saharov_b_a_5">
+		<text>Bring the "Gravi" artifact.</text>
+	</string>
+	<string id="saharov_b_a_6">
+		<text>Bring the "Goldfish" artifact.</text>
+	</string>
+	<string id="saharov_b_a_7">
+		<text>Bring the "Mica" artifact.</text>
+	</string>
+	<string id="saharov_b_a_8">
+		<text>Bring the "Slug" artifact.</text>
+	</string>
+	<string id="saharov_b_a_9">
+		<text>Bring the "Ball" artifact.</text>
+	</string>
+	<string id="saharov_b_a_10">
+		<text>Bring the "Thorn" artifact.</text>
+	</string>
+	<string id="saharov_b_a_11">
+		<text>Bring the "Crystal" artifact.</text>
+	</string>
+	<string id="saharov_b_a_12">
+		<text>Bring the "Fireball" artifact.</text>
+	</string>
+	<string id="saharov_b_a_13">
+		<text>Bring the "Mama's Beads" artifact.</text>
+	</string>
+	<string id="saharov_b_a_14">
+		<text>Bring the "Eye" artifact.</text>
+	</string>
+	<string id="saharov_b_a_15">
+		<text>Bring the "Flame" artifact.</text>
+	</string>
+	<string id="saharov_b_a_16">
+		<text>Bring the "Stone Blood" artifact.</text>
+	</string>
+	<string id="saharov_b_a_17">
+		<text>Bring the "Meat Chunk" artifact.</text>
+	</string>
+	<string id="saharov_b_a_18">
+		<text>Bring the "Bubble" artifact.</text>
+	</string>
+	<string id="saharov_b_a_19">
+		<text>Bring the "Soul" artifact.</text>
+	</string>
+	<string id="saharov_b_a_20">
+		<text>Bring the "Kolobok" artifact.</text>
+	</string>
+	<string id="saharov_b_a_21">
+		<text>Bring the "Firefly" artifact.</text>
+	</string>
+	<string id="saharov_b_a_22">
+		<text>Bring the "Sparkler" artifact.</text>
+	</string>
+	<string id="saharov_b_a_23">
+		<text>Bring the "Flash" artifact.</text>
+	</string>
+	<string id="saharov_b_a_24">
+		<text>Bring the "Moonlight" artifact.</text>
+	</string>
+	<string id="saharov_b_a_25">
+		<text>Bring the "Battery" artifact.</text>
+	</string>
+	<string id="saharov_b_a_26">
+		<text>Bring the "Shell" artifact.</text>
+	</string>
+	<string id="saharov_b_a_27">
+		<text>Bring the "Snowflake" artifact.</text>
+	</string>
+	<string id="saharov_b_m_p_1">
+		<text>Bring the blind dog tail.</text>
+	</string>
+	<string id="saharov_b_m_p_2">
+		<text>Bring the flesh eye.</text>
+	</string>
+	<string id="saharov_b_m_p_3">
+		<text>Bring the boar hoof.</text>
+	</string>
+	<string id="saharov_b_m_p_4">
+		<text>Bring the zombie hand.</text>
+	</string>
+	<string id="saharov_b_m_p_5">
+		<text>Bring the fracture hand.</text>
+	</string>
+	<string id="saharov_b_m_p_6">
+		<text>Bring the snork foot.</text>
+	</string>
+	<string id="saharov_b_m_p_7">
+		<text>Bring the cat tail.</text>
+	</string>
+	<string id="saharov_b_m_p_8">
+		<text>Bring the pseudodog tail.</text>
+	</string>
+	<string id="saharov_b_m_p_9">
+		<text>Bring the poltergeist hand.</text>
+	</string>
+	<string id="saharov_b_m_p_10">
+		<text>Bring the burer hand.</text>
+	</string>
+	<string id="saharov_b_m_p_11">
+		<text>Bring the bloodsucker tentacles.</text>
+	</string>
+	<string id="saharov_b_m_p_12">
+		<text>Bring the chimera claw.</text>
+	</string>
+	<string id="saharov_b_m_p_13">
+		<text>Bring the controller hand.</text>
+	</string>
+	<string id="saharov_b_m_p_14">
+		<text>Bring the pseudogiant claw.</text>
+	</string>
+</string_table>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="killer_outfit_description">
+		<text>A mercenary stalker's suit. It is based on special-forces equipment of Western armies. Special fabric treatment improves the armor's resistance to plate displacement. In protective qualities it is slightly better than PSZ-7 series army body armor.</text>
+	</string>
+	<string id="monolit_scientific_outfit_description">
+		<text>As with most creations of the Monolith group, the manufacturing technology is unknown. It has been established that the composition includes materials of unknown origin. They are lighter than their well-known counterparts and protect very well against radiation. No night vision device or artifact containers.</text>
+	</string>
+	<string id="red_ecolog_outfit_description">
+		<text>The SSP-99 "Ecologist" chemical protection suit, created for work in the conditions of the Zone. Used by scientific expeditions and the ecologist stalkers who cooperate with them. Built-in air filtration and conditioning system. Not designed for combat. Although all working material of anomalous origin is used only for laboratory research, the suit has five artifact containers.</text>
+	</string>
+	<string id="green_ecolog_outfit_description">
+		<text>A high-quality modification of the SSP-99 "Ecologist" suit. Adds torso protection against bullets and fragments. Intended for equipping guards of scientific expeditions. Effective protection against radiation and biological anomalies. Resistant to chemically aggressive environments and other harmful effects. Although all working material of anomalous origin is used only for laboratory research, the suit has five artifact containers.</text>
+	</string>
+	<string id="csky_standart_outfit_description">
+		<text>Reinforced body armor and a built-in gas mask give decent protection against both bullets and anomalous effects compared to earlier models. Overall, however, the wearer's protection is far from sufficient for serious expeditions to the center of the Zone. Has an artifact container.</text>
+	</string>
+	<string id="bandit_heavy_outfit_description">
+		<text>Protective armored suit used by bandits. Its structure is borrowed from the mercenaries. In all characteristics it is identical to its relative and differs only in color.</text>
+	</string>
+	<string id="dolg_scientific_outfit_description">
+		<text>An excellent protective suit for the Zone. Stalkers value it for its combination of excellent anti-anomaly qualities and bullet protection. Consists of: PSZ-9d suit, closed-cycle breathing system, built-in system suppressing the effect of anomalous fields. Provides quality protection against bullets and fragments. Equipped with an army night vision device.</text>
+	</string>
+	<string id="dolg_skat_light_outfit_description">
+		<text>The Duty variant of the SKAT-9 army armored suit, created for assault operations in zones of high anomalous activity. Differs from the original only in color. Consists of: heavy army armored suit and built-in compensating suit, as well as a Sphere-12M helmet. The inner body armor can stop a bullet fired from an assault rifle.</text>
+	</string>
+	<string id="dolg_black_exoskeleton_description">
+		<text>A domestic development of one of the research institutes made specially for the Duty faction. Combat functions prevail. Has a high carrying capacity. The exoskeleton's great weight does not rule out running in it.</text>
+	</string>
+	<string id="svoboda_light2_outfit_description">
+		<text>A reinforced stalker suit made by craftsmen of the Freedom faction. Medium army body armor plus overlaid zirconium reinforcing elements give decent protection against rifle bullets and fragments at various distances. Gives some protection against various anomalous effects and radiation.</text>
+	</string>
+	<string id="svoboda_scientific_outfit_description">
+		<text>This suit was made by Freedom craftsmen specially for scientific research in the Zone. A closed breathing system and special impregnation of the materials provide excellent protection against radiation and harmful anomalous effects. However, the built-in body armor can be penetrated even by a pistol bullet, so the suit is not suitable for active combat.</text>
+	</string>
+	<string id="outfit_soldier_description">
+		<text>A standard soldier's equipment set: light army body armor. Protects fairly effectively against pistol bullets and fragments. Ineffective against anomalous and other effects.</text>
+	</string>
+	<string id="outfit2_soldier_description">
+		<text>An improved soldier's equipment set: light army body armor. Protects fairly effectively against pistol bullets and fragments. Ineffective against anomalous and other effects.</text>
+	</string>
+	<string id="military_skat_description">
+		<text>Army equipment made specially for assault group commanders. Consists of: reinforced heavy armored suit and built-in compensating suit, as well as a Sphere-12M helmet. The inner body armor can stop a bullet fired from an assault rifle. No artifact containers, although a makeshift installation is possible.</text>
+	</string>
+</string_table>

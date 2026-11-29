@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="st_wpn_aek971_descr">
+		<text>The assault rifle follows the traditional layout (magazine in front) and in design largely repeats the Kalashnikov rifle: it uses a rotating bolt and gas-operated reloading. The rifle is designed for 5.45x39 mm cartridges; there are also variants for the 5.56 mm NATO cartridge (AEK-972) and 7.62x39 mm (AEK-973).</text>
+	</string>
+	<string id="st_wpn_ak74u_up_descr">
+		<text>An upgraded version of the AKS-74U with a Cobra EKP-1S-03 collimator sight, a PBS-4 suppressor and a 45-round magazine.</text>
+	</string>
+	<string id="st_wpn_m1891_descr">
+		<text>The 7.62 mm (3-line) rifle of the 1891 pattern is a magazine rifle adopted by the Russian Imperial Army in 1891. It was also known as the Mosin rifle, the three-line rifle, the "Mosinka" and so on. It was widely used from 1891 until the end of the Second World War and was upgraded many times in that period.</text>
+	</string>
+	<string id="st_wpn_vepr_descr">
+		<text>The Vepr-12 Molot is a Russian smoothbore self-loading carbine developed from the design of the Kalashnikov light machine gun. It is intended for hunting, sport competitions (usually practical shooting in the open class), self-defense and use as a service weapon. It is a direct competitor of the Saiga-12 series shotguns.</text>
+	</string>
+</string_table>

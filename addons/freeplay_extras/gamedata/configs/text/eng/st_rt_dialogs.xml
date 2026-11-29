@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="rt_return_artefact_to_customer">
+		<text>Take the artifact to the customer.</text>
+	</string>
+	<string id="rt_return_monster_part_to_customer">
+		<text>Take the mutant tissue sample to the customer.</text>
+	</string>
+	<string id="rt_return_packet_to_customer">
+		<text>Take the package to the customer.</text>
+	</string>
+	<string id="rt_return_pda_to_customer">
+		<text>Take the PDA to the customer.</text>
+	</string>
+	<string id="rt_back_for_reward">
+		<text>Go back to the customer for the reward.</text>
+	</string>
+	<string id="rt_take_ammo_from_trader">
+		<text>Get the ammunition from the trader.</text>
+	</string>
+	<string id="rt_deliver_ammo_to_squad">
+		<text>Deliver the ammunition to the squad.</text>
+	</string>
+	<string id="rt_task_failed">
+		<text>Task failed:</text>
+	</string>
+	<string id="rt_task_completed">
+		<text>Task completed:</text>
+	</string>
+	<string id="rt_task_new">
+		<text>New task:</text>
+	</string>
+	<string id="rt_task_update">
+		<text>Task updated:</text>
+	</string>
+	<string id="rt_task_reversed">
+		<text>Task cancelled:</text>
+	</string>
+	<string id="rt_actor_seek_new_job">
+		<text>I am looking for work. Have anything in mind?</text>
+	</string>
+	<string id="rt_actor_reward_job">
+		<text>It's about the task.</text>
+	</string>
+	<string id="rt_actor_yes">
+		<text>Yes.</text>
+	</string>
+	<string id="rt_actor_no">
+		<text>No.</text>
+	</string>
+	<string id="rt_actor_not_interested">
+		<text>I think I will pass on this one.</text>
+	</string>
+	<string id="rt_actor_job_refuse">
+		<text>I refuse to do this task. The circumstances have changed.</text>
+	</string>
+	<string id="rt_actor_job_nothing">
+		<text>No, nothing. Just a passing thought.</text>
+	</string>
+	<string id="rt_actor_yes2">
+		<text>All right.</text>
+	</string>
+	<string id="rt_sidor_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_sidor_need_help">
+		<text>Look, here is what is needed:</text>
+	</string>
+	<string id="rt_sidor_dont_need_help">
+		<text>I can't help you with anything.</text>
+	</string>
+	<string id="rt_sidor_job_ask">
+		<text>Which task do you want to talk about?</text>
+	</string>
+	<string id="rt_sidor_job_complete">
+		<text>Take your reward.</text>
+	</string>
+	<string id="rt_sidor_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_holod_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_holod_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_holod_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_holod_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_holod_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_holod_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_borov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_borov_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_borov_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_borov_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_borov_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_borov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_ganzha_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_ganzha_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_ganzha_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_ganzha_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_ganzha_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_ganzha_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_kolobok_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_kolobok_need_help">
+		<text>I can only offer something like this:</text>
+	</string>
+	<string id="rt_kolobok_dont_need_help">
+		<text>Nothing is needed.</text>
+	</string>
+	<string id="rt_kolobok_job_ask">
+		<text>What do you want to talk about?</text>
+	</string>
+	<string id="rt_kolobok_job_complete">
+		<text>The food is delivered, and here is the promised fee!</text>
+	</string>
+	<string id="rt_kolobok_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_lebedev_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_lebedev_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_lebedev_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_lebedev_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_lebedev_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_lebedev_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_lebedev_order">
+		<text>Excellent! Suslov will give you everything you need.</text>
+	</string>
+	<string id="rt_otec_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_otec_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_otec_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_otec_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_otec_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_otec_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_otec_order">
+		<text>Excellent! Shilov will give you everything you need.</text>
+	</string>
+	<string id="rt_yoga_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_yoga_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_yoga_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_yoga_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_yoga_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_yoga_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_yoga_order">
+		<text>Excellent! Zub will give you everything you need.</text>
+	</string>
+	<string id="rt_chehov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_chehov_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_chehov_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_chehov_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_chehov_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_chehov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_chehov_order">
+		<text>Excellent! Ashot will give you everything you need.</text>
+	</string>
+	<string id="rt_krilov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_krilov_need_help">
+		<text>Right now I can offer these options:</text>
+	</string>
+	<string id="rt_krilov_dont_need_help">
+		<text>I'm afraid you cannot help me right now.</text>
+	</string>
+	<string id="rt_krilov_job_ask">
+		<text>What do you want to discuss?</text>
+	</string>
+	<string id="rt_krilov_job_complete">
+		<text>The job is done. Here is your reward.</text>
+	</string>
+	<string id="rt_krilov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_krilov_order">
+		<text>Excellent! Mityai will give you everything you need.</text>
+	</string>
+	<string id="rt_kalancha_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_kalancha_need_help">
+		<text>If you wish, you can truly help science:</text>
+	</string>
+	<string id="rt_kalancha_dont_need_help">
+		<text>Thank you for the offer, but nothing is needed at the moment.</text>
+	</string>
+	<string id="rt_kalancha_job_ask">
+		<text>Which task would you like to talk about?</text>
+	</string>
+	<string id="rt_kalancha_job_complete">
+		<text>You have truly helped science. Here is your reward.</text>
+	</string>
+	<string id="rt_kalancha_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="rt_saharov_job_what">
+		<text>I'm listening.</text>
+	</string>
+	<string id="rt_saharov_need_help">
+		<text>If you wish, you can truly help science:</text>
+	</string>
+	<string id="rt_saharov_dont_need_help">
+		<text>Thank you for the offer, but nothing is needed at the moment.</text>
+	</string>
+	<string id="rt_saharov_job_ask">
+		<text>Which task would you like to talk about?</text>
+	</string>
+	<string id="rt_saharov_job_complete">
+		<text>You have truly helped science. Here is your reward.</text>
+	</string>
+	<string id="rt_saharov_ask_start">
+		<text>Will you take it?</text>
+	</string>
+	<string id="sidor_kill_zombie_1">
+		<text>Kill the zombified stalker.</text>
+	</string>
+	<string id="sidor_find_pda_1">
+		<text>Find the PDA of a missing stalker.</text>
+	</string>
+	<string id="holod_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="borov_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="ganzha_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="kolobok_courier_1">
+		<text>Deliver a package of food from Sidorovich.</text>
+	</string>
+	<string id="lebedev_squad_courier_1">
+		<text>Deliver ammunition to the Clear Sky squad.</text>
+	</string>
+	<string id="lebedev_e_m_l_1">
+		<text>Clear out the mutant lair near "Boulder Island".</text>
+	</string>
+	<string id="lebedev_e_m_l_2">
+		<text>Clear out the mutant lair near "Trail Fork".</text>
+	</string>
+	<string id="lebedev_e_m_l_3">
+		<text>Clear out the mutant lair near "Rock Scatter".</text>
+	</string>
+	<string id="lebedev_e_m_l_4">
+		<text>Clear out the mutant lair near "Temporary Camp".</text>
+	</string>
+	<string id="lebedev_e_m_l_5">
+		<text>Clear out the mutant lair near "Shore Barricades".</text>
+	</string>
+	<string id="lebedev_e_m_l_6">
+		<text>Clear out the mutant lair near "Bald Island".</text>
+	</string>
+	<string id="otec_squad_courier_1">
+		<text>Deliver ammunition to the loner squad.</text>
+	</string>
+	<string id="otec_kill_bandit_1">
+		<text>Kill an experienced bandit.</text>
+	</string>
+	<string id="otec_kill_bandit_2">
+		<text>Kill a veteran bandit.</text>
+	</string>
+	<string id="otec_e_m_l_1">
+		<text>Clear out the mutant lair near "Campfire under the Tree".</text>
+	</string>
+	<string id="otec_e_m_l_2">
+		<text>Clear out the mutant lair near "Campfire in the Hollow".</text>
+	</string>
+	<string id="otec_e_m_l_3">
+		<text>Clear out the mutant lair near "Campfire by the Road".</text>
+	</string>
+	<string id="otec_e_m_l_4">
+		<text>Clear out the mutant lair near "Rest Stop in the Clearing".</text>
+	</string>
+	<string id="otec_e_m_l_5">
+		<text>Clear out the mutant lair near "Shelter among the Rocks".</text>
+	</string>
+	<string id="otec_e_m_l_6">
+		<text>Clear out the mutant lair near "Camp in the Spruce Grove".</text>
+	</string>
+	<string id="otec_e_m_l_7">
+		<text>Clear out the mutant lair near "Quiet Shelter".</text>
+	</string>
+	<string id="otec_e_m_l_8">
+		<text>Clear out the mutant lair near "Hill behind the ATP".</text>
+	</string>
+	<string id="otec_e_m_l_9">
+		<text>Clear out the mutant lair near "Far Camp".</text>
+	</string>
+	<string id="yoga_squad_courier_1">
+		<text>Deliver ammunition to the bandit squad.</text>
+	</string>
+	<string id="yoga_kill_digger_1">
+		<text>Kill a digger.</text>
+	</string>
+	<string id="yoga_kill_stalker_1">
+		<text>Kill a novice loner stalker.</text>
+	</string>
+	<string id="yoga_kill_stalker_2">
+		<text>Kill an experienced loner stalker.</text>
+	</string>
+	<string id="yoga_kill_stalker_3">
+		<text>Kill a veteran loner stalker.</text>
+	</string>
+	<string id="yoga_kill_stalker_4">
+		<text>Kill a master loner stalker.</text>
+	</string>
+	<string id="yoga_kill_dolg_1">
+		<text>Kill an experienced Duty stalker.</text>
+	</string>
+	<string id="yoga_kill_dolg_2">
+		<text>Kill a veteran Duty stalker.</text>
+	</string>
+	<string id="yoga_kill_dolg_3">
+		<text>Kill a master Duty stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_1">
+		<text>Kill a novice Freedom stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_2">
+		<text>Kill an experienced Freedom stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_3">
+		<text>Kill a veteran Freedom stalker.</text>
+	</string>
+	<string id="yoga_kill_freedom_4">
+		<text>Kill a master Freedom stalker.</text>
+	</string>
+	<string id="yoga_e_m_l_1">
+		<text>Clear out the mutant lair near "Shelter in the Hollow".</text>
+	</string>
+	<string id="yoga_e_m_l_2">
+		<text>Clear out the mutant lair near "Camp by the Bulldozer".</text>
+	</string>
+	<string id="yoga_e_m_l_3">
+		<text>Clear out the mutant lair near "Shelter in the Forest".</text>
+	</string>
+	<string id="yoga_e_m_l_4">
+		<text>Clear out the mutant lair near "Rock Scatter".</text>
+	</string>
+	<string id="yoga_e_m_l_5">
+		<text>Clear out the mutant lair near "Bank of the Little Marsh".</text>
+	</string>
+	<string id="chehov_squad_courier_1">
+		<text>Deliver ammunition to the Freedom squad.</text>
+	</string>
+	<string id="chehov_kill_dolg_1">
+		<text>Kill an experienced Duty stalker.</text>
+	</string>
+	<string id="chehov_kill_dolg_2">
+		<text>Kill a veteran Duty stalker.</text>
+	</string>
+	<string id="chehov_kill_dolg_3">
+		<text>Kill a master Duty stalker.</text>
+	</string>
+	<string id="chehov_e_m_l_1">
+		<text>Clear out the mutant lair near "Bare Camp".</text>
+	</string>
+	<string id="chehov_e_m_l_2">
+		<text>Clear out the mutant lair near "Camp in the Lowland".</text>
+	</string>
+	<string id="chehov_e_m_l_3">
+		<text>Clear out the mutant lair near "Camp in the Marsh".</text>
+	</string>
+	<string id="chehov_e_m_l_4">
+		<text>Clear out the mutant lair near "Island".</text>
+	</string>
+	<string id="chehov_e_m_l_5">
+		<text>Clear out the mutant lair near "Old Trailer".</text>
+	</string>
+	<string id="chehov_e_m_l_6">
+		<text>Clear out the mutant lair near "Camp among the Rocks".</text>
+	</string>
+	<string id="krilov_squad_courier_1">
+		<text>Deliver ammunition to the Duty squad.</text>
+	</string>
+	<string id="krilov_kill_freedom_1">
+		<text>Kill an experienced Freedom stalker.</text>
+	</string>
+	<string id="krilov_kill_freedom_2">
+		<text>Kill a veteran Freedom stalker.</text>
+	</string>
+	<string id="krilov_kill_freedom_3">
+		<text>Kill a master Freedom stalker.</text>
+	</string>
+	<string id="krilov_e_m_l_1">
+		<text>Clear out the mutant lair near "Old Camp".</text>
+	</string>
+	<string id="krilov_e_m_l_2">
+		<text>Clear out the mutant lair near "Camp by the Boulder".</text>
+	</string>
+	<string id="krilov_e_m_l_3">
+		<text>Clear out the mutant lair near "Camp on the Cliff".</text>
+	</string>
+	<string id="krilov_e_m_l_4">
+		<text>Clear out the mutant lair near "Stone Ring".</text>
+	</string>
+	<string id="krilov_e_m_l_5">
+		<text>Clear out the mutant lair near "Fork".</text>
+	</string>
+	<string id="krilov_e_m_l_6">
+		<text>Clear out the mutant lair near "Camp on the Hill".</text>
+	</string>
+	<string id="kalancha_b_a_1">
+		<text>Bring the "Jellyfish" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_2">
+		<text>Bring the "Wrenched" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_3">
+		<text>Bring the "Stone Flower" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_4">
+		<text>Bring the "Night Star" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_5">
+		<text>Bring the "Gravi" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_6">
+		<text>Bring the "Goldfish" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_7">
+		<text>Bring the "Mica" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_8">
+		<text>Bring the "Slug" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_9">
+		<text>Bring the "Ball" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_10">
+		<text>Bring the "Thorn" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_11">
+		<text>Bring the "Crystal" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_12">
+		<text>Bring the "Fireball" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_13">
+		<text>Bring the "Mama's Beads" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_14">
+		<text>Bring the "Eye" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_15">
+		<text>Bring the "Flame" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_16">
+		<text>Bring the "Stone Blood" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_17">
+		<text>Bring the "Meat Chunk" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_18">
+		<text>Bring the "Bubble" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_19">
+		<text>Bring the "Soul" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_20">
+		<text>Bring the "Kolobok" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_21">
+		<text>Bring the "Firefly" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_22">
+		<text>Bring the "Sparkler" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_23">
+		<text>Bring the "Flash" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_24">
+		<text>Bring the "Moonlight" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_25">
+		<text>Bring the "Battery" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_26">
+		<text>Bring the "Shell" artifact.</text>
+	</string>
+	<string id="kalancha_b_a_27">
+		<text>Bring the "Snowflake" artifact.</text>
+	</string>
+	<string id="kalancha_b_m_p_1">
+		<text>Bring the blind dog tail.</text>
+	</string>
+	<string id="kalancha_b_m_p_2">
+		<text>Bring the flesh eye.</text>
+	</string>
+	<string id="kalancha_b_m_p_3">
+		<text>Bring the boar hoof.</text>
+	</string>
+	<string id="kalancha_b_m_p_4">
+		<text>Bring the zombie hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_5">
+		<text>Bring the fracture hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_6">
+		<text>Bring the snork foot.</text>
+	</string>
+	<string id="kalancha_b_m_p_7">
+		<text>Bring the cat tail.</text>
+	</string>
+	<string id="kalancha_b_m_p_8">
+		<text>Bring the pseudodog tail.</text>
+	</string>
+	<string id="kalancha_b_m_p_9">
+		<text>Bring the poltergeist hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_10">
+		<text>Bring the burer hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_11">
+		<text>Bring the bloodsucker tentacles.</text>
+	</string>
+	<string id="kalancha_b_m_p_12">
+		<text>Bring the chimera claw.</text>
+	</string>
+	<string id="kalancha_b_m_p_13">
+		<text>Bring the controller hand.</text>
+	</string>
+	<string id="kalancha_b_m_p_14">
+		<text>Bring the pseudogiant claw.</text>
+	</string>
+	<string id="saharov_b_a_1">
+		<text>Bring the "Jellyfish" artifact.</text>
+	</string>
+	<string id="saharov_b_a_2">
+		<text>Bring the "Wrenched" artifact.</text>
+	</string>
+	<string id="saharov_b_a_3">
+		<text>Bring the "Stone Flower" artifact.</text>
+	</string>
+	<string id="saharov_b_a_4">
+		<text>Bring the "Night Star" artifact.</text>
+	</string>
+	<string id="saharov_b_a_5">
+		<text>Bring the "Gravi" artifact.</text>
+	</string>
+	<string id="saharov_b_a_6">
+		<text>Bring the "Goldfish" artifact.</text>
+	</string>
+	<string id="saharov_b_a_7">
+		<text>Bring the "Mica" artifact.</text>
+	</string>
+	<string id="saharov_b_a_8">
+		<text>Bring the "Slug" artifact.</text>
+	</string>
+	<string id="saharov_b_a_9">
+		<text>Bring the "Ball" artifact.</text>
+	</string>
+	<string id="saharov_b_a_10">
+		<text>Bring the "Thorn" artifact.</text>
+	</string>
+	<string id="saharov_b_a_11">
+		<text>Bring the "Crystal" artifact.</text>
+	</string>
+	<string id="saharov_b_a_12">
+		<text>Bring the "Fireball" artifact.</text>
+	</string>
+	<string id="saharov_b_a_13">
+		<text>Bring the "Mama's Beads" artifact.</text>
+	</string>
+	<string id="saharov_b_a_14">
+		<text>Bring the "Eye" artifact.</text>
+	</string>
+	<string id="saharov_b_a_15">
+		<text>Bring the "Flame" artifact.</text>
+	</string>
+	<string id="saharov_b_a_16">
+		<text>Bring the "Stone Blood" artifact.</text>
+	</string>
+	<string id="saharov_b_a_17">
+		<text>Bring the "Meat Chunk" artifact.</text>
+	</string>
+	<string id="saharov_b_a_18">
+		<text>Bring the "Bubble" artifact.</text>
+	</string>
+	<string id="saharov_b_a_19">
+		<text>Bring the "Soul" artifact.</text>
+	</string>
+	<string id="saharov_b_a_20">
+		<text>Bring the "Kolobok" artifact.</text>
+	</string>
+	<string id="saharov_b_a_21">
+		<text>Bring the "Firefly" artifact.</text>
+	</string>
+	<string id="saharov_b_a_22">
+		<text>Bring the "Sparkler" artifact.</text>
+	</string>
+	<string id="saharov_b_a_23">
+		<text>Bring the "Flash" artifact.</text>
+	</string>
+	<string id="saharov_b_a_24">
+		<text>Bring the "Moonlight" artifact.</text>
+	</string>
+	<string id="saharov_b_a_25">
+		<text>Bring the "Battery" artifact.</text>
+	</string>
+	<string id="saharov_b_a_26">
+		<text>Bring the "Shell" artifact.</text>
+	</string>
+	<string id="saharov_b_a_27">
+		<text>Bring the "Snowflake" artifact.</text>
+	</string>
+	<string id="saharov_b_m_p_1">
+		<text>Bring the blind dog tail.</text>
+	</string>
+	<string id="saharov_b_m_p_2">
+		<text>Bring the flesh eye.</text>
+	</string>
+	<string id="saharov_b_m_p_3">
+		<text>Bring the boar hoof.</text>
+	</string>
+	<string id="saharov_b_m_p_4">
+		<text>Bring the zombie hand.</text>
+	</string>
+	<string id="saharov_b_m_p_5">
+		<text>Bring the fracture hand.</text>
+	</string>
+	<string id="saharov_b_m_p_6">
+		<text>Bring the snork foot.</text>
+	</string>
+	<string id="saharov_b_m_p_7">
+		<text>Bring the cat tail.</text>
+	</string>
+	<string id="saharov_b_m_p_8">
+		<text>Bring the pseudodog tail.</text>
+	</string>
+	<string id="saharov_b_m_p_9">
+		<text>Bring the poltergeist hand.</text>
+	</string>
+	<string id="saharov_b_m_p_10">
+		<text>Bring the burer hand.</text>
+	</string>
+	<string id="saharov_b_m_p_11">
+		<text>Bring the bloodsucker tentacles.</text>
+	</string>
+	<string id="saharov_b_m_p_12">
+		<text>Bring the chimera claw.</text>
+	</string>
+	<string id="saharov_b_m_p_13">
+		<text>Bring the controller hand.</text>
+	</string>
+	<string id="saharov_b_m_p_14">
+		<text>Bring the pseudogiant claw.</text>
+	</string>
+	<string id="find_pda_descr">
+		<text>Stalkers periodically ask to find the PDAs of missing comrades. They do not want to do it themselves: they are afraid to die, or do not want to see a friend's body mauled by mutants. The area where this missing stalker was last seen is called !smart_name.</text>
+	</string>
+	<string id="kill_stalker_zombied_descr">
+		<text>Stalkers tell stories about comrades who turned out to be zombified. Many cannot accept that a friend wanders the area, mumbling something unintelligible and living a half-animal life. They cannot bring themselves to end a friend's suffering, so they hire outsiders for the dirty work.</text>
+	</string>
+	<string id="kill_stalker_bandit_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular bandit has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_digger_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular digger has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_neutral_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular loner has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_duty_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular Duty member has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="kill_stalker_freedom_descr">
+		<text>Stalkers do not talk about killings, or about causes and consequences. So it will remain a secret why this particular Freedom member has to be destroyed. What matters is that the job gets done.</text>
+	</string>
+	<string id="eliminate_monster_lager_descr">
+		<text>The fewer mutants roam the area, the calmer it is for everyone to go about their business.</text>
+	</string>
+	<string id="courier_csky_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="courier_bandit_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="courier_freedom_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="courier_duty_descr">
+		<text>To feed an entire base, food has to be bought wholesale from Sidorovich, sending reliable, proven couriers to him. After all, he gets direct supplies from beyond the perimeter, which means a minimal risk of being poisoned by expired canned food or just bootleg vodka.</text>
+	</string>
+	<string id="squad_courier_csky_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_neutral_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_bandit_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_freedom_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="squad_courier_duty_descr">
+		<text>One of the squads requests an ammunition resupply over the radio. It must be done as quickly as possible, before anyone pays with their life just because the command did not supply the fighters with everything they need in time.</text>
+	</string>
+	<string id="bring_artefact_kalancha_descr">
+		<text>Artifacts have always been the main source of knowledge about the Zone, and scientists constantly run experiments on these mysterious formations. So research material is always needed.</text>
+	</string>
+	<string id="bring_artefact_saharov_descr">
+		<text>Artifacts have always been the main source of knowledge about the Zone, and scientists constantly run experiments on these mysterious formations. So research material is always needed.</text>
+	</string>
+	<string id="bring_monster_part_kalancha_descr">
+		<text>Most mutants have a wide variety of properties. By studying these properties, their nature and principles of action, we can create fundamentally new medicines and vaccines. Military structures also look at this research with interest, so quite a lot of money is paid for tissue samples of certain mutants.</text>
+	</string>
+	<string id="bring_monster_part_saharov_descr">
+		<text>Most mutants have a wide variety of properties. By studying these properties, their nature and principles of action, we can create fundamentally new medicines and vaccines. Military structures also look at this research with interest, so quite a lot of money is paid for tissue samples of certain mutants.</text>
+	</string>
+</string_table>
