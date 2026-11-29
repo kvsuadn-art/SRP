@@ -35,6 +35,7 @@ function attach(m)
 	mgr = m
 	fp_log.write("%s", TAG .. "attached")
 	m:subscribe({ script_name = "fp_autosave.on_update", signal = "on_update", fun = on_update })
+	m:subscribe({ script_name = "fp_autosave.on_task", signal = "on_task", fun = on_task })
 end
 
 -- a quest was given: ask for a save (a newer request replaces an older one)
@@ -97,4 +98,21 @@ function on_update()
 	get_console():execute("save " .. name)
 	prune_at = now + 3000
 	news_manager.send_tip(db.actor, string.format(game.translate_string("st_fp_autosave_done"), name))
+end
+
+-- tasks of the core task manager (faction tasks, storyline ...): the engine callback reaches the addon through the on_task signal
+-- (fp_binder), so nothing is changed in the core. Only a NEW task taken in a dialog counts (not an update, not a finished one),
+-- and not the types listed in [settings] skip_types (tasks the game gives by itself).
+-- Задания штатного менеджера заданий: колбэк движка доходит до аддона по сигналу on_task (fp_binder), ядро не меняется. Считается
+-- только НОВОЕ задание, взятое в диалоге (не обновление и не завершённое), и не типы из skip_types (их игра выдаёт сама).
+function on_task(_task, _state)
+	if _state == task.completed or _state == task.fail then return end
+	local tm = task_manager.get_task_manager()
+	local info = tm and tm.task_info[_task:get_id()]
+	if info == nil or info.is_task_update then return end   -- tasks of the addon modules go through fp_tasks.give()
+	local skip = str("skip_types", "hide_from_surge, take_reward")
+	for t in string.gmatch(skip, "[^,%s]+") do
+		if t == info.type then return end
+	end
+	request(_task:get_title(), _task:get_id())
 end
