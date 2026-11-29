@@ -20,6 +20,8 @@ IGNORE = {
     "skill_book",                                   # base section of the skill books
     "electro_chimera", "psy_burer",                 # defined in m_*.ltx copies but not used by fp_squads
     "zombie_kamikaze", "zombie_plague",             # (visuals and behaviour not verified)
+    "fp_mattress",                                  # invisible bed object, created from misc/fp_sleep.ltx points (one per level)
+    "fp_deserve_case", "medal_sect",                # reward containers filled by the quest/medal scripts, empty ones are useless
 }
 HEAD = re.compile(r"^\s*\[([^\]]+)\]\s*(?::\s*([^;]*))?")
 
