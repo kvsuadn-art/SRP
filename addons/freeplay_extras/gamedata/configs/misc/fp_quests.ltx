@@ -25,6 +25,7 @@ val_sos_rescue_bus
 
 ; Escape: the base mechanic (Fourgon) lost his rucksack in the loners' camp (SGM: esc_shilov_find_rukzak)
 [esc_shilov_find_rukzak]
+tier = fetch_a
 type = fetch
 giver = esc_stalker_mechanic
 item = shilov_rukzak
@@ -35,6 +36,7 @@ reward_items = medkit, skill_book_pm
 ; Escape: take the army blockpost (smart esc_smart_terrain_3_16) from the military; the leader of the stalker base gives it
 ; (SGM: esc_take_equipments + esc_capture_army_blockpost; the equipment/reinforcement steps are dropped)
 [esc_capture_army_blockpost]
+tier = capture
 type = capture
 faction = stalker
 giver = esc_stalker_leader
@@ -45,6 +47,7 @@ reward_items = stalker_outfit, skill_book_abakan, skill_book_ak74u
 
 ; Marsh: the Cordon-style captures from SGM (giver: Lebedev, the commander of the Clear Sky base). Smarts are held by renegades.
 [mar_capture_pumping_station]
+tier = capture
 type = capture
 faction = csky
 giver = mar_csky_commander
@@ -53,6 +56,7 @@ enemy = renegade
 reward_money = 1500
 
 [mar_capture_church]
+tier = capture
 type = capture
 faction = csky
 giver = mar_csky_commander
@@ -61,6 +65,7 @@ enemy = renegade
 reward_money = 1500
 
 [mar_capture_boat_station]
+tier = capture
 type = capture
 faction = csky
 giver = mar_csky_commander
@@ -69,6 +74,7 @@ enemy = renegade
 reward_money = 1500
 
 [mar_capture_embankment]
+tier = capture
 type = capture
 faction = csky
 giver = mar_csky_commander
@@ -77,6 +83,7 @@ enemy = renegade
 reward_money = 2000
 
 [mar_capture_north_khutor]
+tier = capture
 type = capture
 faction = csky
 giver = mar_csky_commander
@@ -86,6 +93,7 @@ reward_money = 2000
 
 ; Bonus for all five captures (SGM: mar_last_intensify_reward): a dialog reward without a task
 [mar_last_intensify_reward]
+tier = capture
 type = bonus
 faction = csky
 giver = mar_csky_commander
@@ -96,6 +104,7 @@ reward_items = cs_heavy_outfit, flesh_up_ac_mp5, medkit_scientic, skill_book_mp5
 ; Marsh: bounty on the renegade leader Baron, posted by the bartender of the Clear Sky base (SGM: mar_csky_find_baron -> kill_baron -> reward_baron;
 ; the patrolman giver is replaced by an existing character, the "find" stage is dropped). Not tied to a faction or to the war.
 [mar_csky_kill_baron]
+tier = leader
 type = kill
 giver = mar_csky_barman
 npc = fp_renegade_baron
@@ -105,6 +114,7 @@ reward_items = skill_book_pm, skill_book_bm16
 
 ; Hunts (SGM: agr_kill_wild_giant, yan_kill_tunnel_snorks). story_info = original story progress required outside Freeplay.
 [agr_kill_wild_giant]
+tier = kill_b
 type = kill
 giver = agr_duty_commander
 npc = gigant_strong
@@ -116,6 +126,7 @@ reward_items = af_eye, skill_book_vintorez
 story_info = agr_take_reward_complete
 
 [yan_kill_tunnel_snorks]
+tier = kill_a
 type = kill
 giver = yan_stalker_sakharov
 npc = snork_normal
@@ -127,6 +138,7 @@ reward_money = 2000
 ; Military: the mercenary Hog asks for a trophy RPG-7 lying on the Military base (SGM: mil_hog_find_item/reward_item).
 ; Hog is a squad member, not a fixed object: the giver is remembered at the start (giver = profile:...).
 [mil_hog_find_item]
+tier = fetch_c
 type = fetch
 giver = profile:mil_hog
 item = fp_mil_rpg7
@@ -138,6 +150,7 @@ reward_items = ammo_7.62x54_7h14
 ; SGM: val_find_ashot_dummy (the trader discount is dropped) and val_searched_impounded (the breeder "Dr. Mamaev" is replaced
 ; by the existing Freedom fixer; the selection reward is replaced by an artifact).
 [val_find_ashot_dummy]
+tier = fetch_c
 type = deliver
 faction = freedom
 giver = val_freedom_trader
@@ -146,6 +159,7 @@ reward_money = 6000
 reward_items = skill_book_g36
 
 [val_searched_impounded]
+tier = fetch_c
 type = fetch
 faction = freedom
 giver = val_freedom_fixer
@@ -157,6 +171,7 @@ reward_items = af_night_star
 ; Garbage (SGM: gar_find/reward_master_outfit and gar_rescue/return/reward_tunnel_novice). The new SGM NPCs are replaced by the
 ; existing bandit fixer and bartender; the SGM armor upgrade is replaced by a plain copy of the vanilla Freedom outfit.
 [gar_find_master_outfit]
+tier = fetch_c
 type = fetch
 giver = gar_bandit_fixer
 item = fp_master_outfit
@@ -165,6 +180,7 @@ reward_money = 2000
 reward_items = skill_book_wincheaster1300
 
 [gar_rescue_tunnel_novice]
+tier = rescue
 type = talk
 giver = gar_bandit_barman
 npc = fp_tunnel_novice
@@ -175,6 +191,7 @@ reward_items = medkit_army, medkit_army, skill_book_toz34
 ; Agroprom: the south outpost taken by bandits (SGM: agr_go_to_outpost -> eliminate -> search bodies -> return PDAs, merged into
 ; one kill quest: the PDAs lie on the bandits). The giver is the existing Duty base trader (SGM: sergeant Maklakov, a new NPC).
 [agr_eliminate_outpost]
+tier = kill_b
 type = kill
 giver = agr_duty_base_trader
 npc = fp_exo_bandit
@@ -188,6 +205,7 @@ reward_items = medkit_army, medkit_army, skill_book_lr300
 ; Freeplay: the giver is the existing stalker leader. The SGM penalty to stalker goodwill (-2500) is dropped.
 ; As in SGM the quest SVU (wpn_quest_svu + ammo) is lent at the start, but only if the actor has no SVU/SVD of his own; it is taken back at the reward.
 [esc_kill_blockpost_leader]
+tier = leader
 type = kill
 giver = esc_stalker_leader
 lend = wpn_quest_svu
@@ -203,6 +221,7 @@ reward_items = skill_book_fort
 ; The giver is the new Freedom commander (Major Baranovsky, SGM profile val_freedom_squads_commander) who replaces the story commander; he is created once.
 ; Kill both bandits; 'bonus_money' if the hostage survives.
 [val_sos_rescue_bus]
+tier = rescue
 type = kill
 story_info = val_pursuit_comendant_complete
 giver = spawn:val_freedom_squads_commander
@@ -219,6 +238,7 @@ reward_items = skill_book_l85
 
 ; Yantar: a DNA sample from a bloodsucker (SGM: yan_bring_sample_dnk / take / reward). The sample is a drop of the monster.
 [yan_bring_sample_dnk]
+tier = fetch_c
 type = kill
 giver = yan_stalker_sakharov
 npc = fp_dnk_bloodsucker

@@ -95,6 +95,11 @@ function CRandomTask:__init()
 			self.task_info[id].com_rel_fail = utils.cfg_get_number(self.task_ini, id, "community_relation_fail", nil, false, -50)
 			self.task_info[id].com_rel_complete = utils.cfg_get_number(self.task_ini, id, "community_relation_complete", nil, false, 50)
 			self.task_info[id].squad_community = utils.cfg_get_string(self.task_ini, id, "squad_community", nil, false, "")
+			-- b85: rank and goodwill by difficulty (fp_rewards, misc\fp_rewards.ltx); explicit keys of the task win
+			local fr_rank, fr_gw, fr_fail = fp_rewards.for_task(type, self.task_ini:r_string(id, "target"), self.task_ini:line_exist(id, "tier") and self.task_ini:r_string(id, "tier") or nil)
+			self.task_info[id].tier_rank = fr_rank
+			if not self.task_ini:line_exist(id, "community_relation_complete") then self.task_info[id].com_rel_complete = fr_gw end
+			if not self.task_ini:line_exist(id, "community_relation_fail") then self.task_info[id].com_rel_fail = fr_fail end
 
 			self.task_info[id].target_smart = utils.cfg_get_string(self.task_ini, id, "target_smart", nil, false, "")
 			if self.task_info[id].target_smart ~= nil then
@@ -758,10 +763,10 @@ function CRandomTask:task_reward(npc, actor)
 
 			task_desc.status = "rewarded"
 			-- Адаптация под SRP Freeplay: Eon: ранг и репутация за задание (во Freeplay от них зависит ассортимент торговцев)
-			local rank = task_desc.reward_rank or math.max(5, math.floor((task_desc.reward_money or 0) / 200))
-			local rep = task_desc.reward_reputation or 5
+			-- b85: the rank is by difficulty (fp_rewards), not by money; the character reputation does nothing in this engine (reputation_goodwill = 0)
+			local rank = task_desc.reward_rank or task_desc.tier_rank or 3
 			db.actor:set_character_rank(db.actor:character_rank() + rank)
-			db.actor:change_character_reputation(rep)
+			if task_desc.reward_reputation then db.actor:change_character_reputation(task_desc.reward_reputation) end
 
 			if task_desc.type == "bring_artefact" or task_desc.type == "bring_monster_part" then
 				dialogs.relocate_item_section(npc, task_desc.target, "out")

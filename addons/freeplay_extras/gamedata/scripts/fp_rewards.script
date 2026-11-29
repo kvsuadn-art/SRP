@@ -1,0 +1,69 @@
+-- Copyright 2026 Eon (SRP Freeplay: Eon), Freeplay Extras 0.1.
+-- fp_rewards: rank and faction goodwill for a quest by its DIFFICULTY (table misc\fp_rewards.ltx), not by the money reward.
+-- Used by ogsm_rt_manager (repeatable tasks) and fp_quests. Two independent values: rank (hero insignia, trader assortment) and
+-- the goodwill of the giver's faction. No state of its own: nothing is saved.
+-- Описание на русском:
+-- fp_rewards: ранг и отношение группировки за задание по его сложности (таблица misc\fp_rewards.ltx), а не по деньгам. Использует
+-- ogsm_rt_manager (повторяемые задания) и fp_quests. Две независимые величины: ранг героя (лычки, ассортимент) и отношение группировки заказчика.
+-- Своего состояния нет, ничего не сохраняется.
+
+local ini = ini_file("misc\\fp_rewards.ltx")
+local cache = {}
+
+local function trim(s) return (string.gsub(s or "", "^%s*(.-)%s*$", "%1")) end
+
+-- {rank, gw} of a tier or nil
+function tier(name)
+	if name == nil or name == "" then return nil end
+	local t = cache[name]
+	if t == nil then
+		if not ini:line_exist("tiers", name) then return nil end
+		local r, g = string.match(ini:r_string("tiers", name), "(%d+)%s*,%s*(%d+)")
+		if r == nil then return nil end
+		t = {rank = tonumber(r), gw = tonumber(g)}
+		cache[name] = t
+	end
+	return t
+end
+
+local function setting(key, default)
+	if ini:line_exist("settings", key) then return tonumber(ini:r_string("settings", key)) or default end
+	return default
+end
+
+-- the tier name for a repeatable task: its own 'tier', then by the target (mutant part, artefact af_rank), then by the type
+function tier_name(task_type, target, own)
+	if tier(own) then return own end
+	if task_type == "bring_monster_part" and ini:line_exist("parts", target) then
+		return trim(ini:r_string("parts", target))
+	end
+	if task_type == "bring_artefact" then
+		local sini, r = system_ini(), 1
+		if target and sini:section_exist(target) and sini:line_exist(target, "af_rank") then r = sini:r_u32(target, "af_rank") end
+		if r < 1 then r = 1 elseif r > 3 then r = 3 end
+		if ini:line_exist("artefacts", tostring(r)) then return trim(ini:r_string("artefacts", tostring(r))) end
+	end
+	if ini:line_exist("types", task_type) then return trim(ini:r_string("types", task_type)) end
+	return "fetch_a"
+end
+
+-- rank, goodwill on success, goodwill on failure (negative) for a task
+function for_task(task_type, target, own)
+	local t = tier(tier_name(task_type, target, own)) or {rank = 3, gw = 40}
+	return t.rank, t.gw, -math.floor(t.gw * setting("fail_ratio", 0.5))
+end
+
+-- rank, goodwill of a named tier (fp_quests)
+function for_tier(name)
+	local t = tier(name) or tier("fetch_a") or {rank = 3, gw = 40}
+	return t.rank, t.gw
+end
+
+-- shift the goodwill of a faction to the hero within the engine range
+function add_goodwill(community, delta)
+	if community == nil or community == "" or delta == nil or delta == 0 then return end
+	local v = db.actor:community_goodwill(community) + delta
+	local hi, lo = setting("goodwill_max", 1000), setting("goodwill_min", -3000)
+	if v > hi then v = hi elseif v < lo then v = lo end
+	db.actor:set_community_goodwill(community, v)
+end

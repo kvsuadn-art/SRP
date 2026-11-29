@@ -49,6 +49,7 @@ configs/misc/fp_monster_items.ltx
 configs/misc/fp_mutants.ltx
 configs/misc/fp_outfit.ltx
 configs/misc/fp_quests.ltx
+configs/misc/fp_rewards.ltx
 configs/misc/fp_skill_items.ltx
 configs/misc/fp_skills.ltx
 configs/misc/fp_sleep.ltx
@@ -563,6 +564,7 @@ scripts/fp_medals.script
 scripts/fp_mutants.script
 scripts/fp_news_signal.script
 scripts/fp_quests.script
+scripts/fp_rewards.script
 scripts/fp_satiety.script
 scripts/fp_skills.script
 scripts/fp_sleep.script

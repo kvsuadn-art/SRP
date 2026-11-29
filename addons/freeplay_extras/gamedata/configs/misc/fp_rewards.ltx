@@ -1,0 +1,70 @@
+; Freeplay extras: rewards for quests, by DIFFICULTY and importance to the faction (not by money). Freeplay Extras 0.1, Eon.
+; Награды за задания по сложности и значимости для группировки (а не по деньгам). Читает scripts\fp_rewards.script.
+;
+; Two independent values (not the same thing): rank = points of the hero (insignia, trader assortment depends on them; a kill gives
+; 1-4 points, ranks start at 0/300/600/900), goodwill = attitude of the giver's faction to the hero (scale -3000..1000, friend = about 1000).
+; Pace: a friend of a faction in about 5-8 serious tasks (kill, ambush, traitor), 7-10 normal (clearing a lair, escort), ~20 for fetch tasks
+; (parts, artefacts). Change the numbers here; a quest can override with reward_rank / community_relation_complete in its own section.
+; Две независимые величины: ранг героя (лычки, от них зависит ассортимент; убийство даёт 1-4) и отношение группировки (-3000..1000).
+; Темп: другом за ~5-8 серьёзных заданий (убийство, засада, предатель), 7-10 обычных, ~20 заданий «принеси».
+;
+; tier = rank, goodwill
+[tiers]
+part_1 = 3, 40       ; blind dog / boar / flesh: like bringing ammo or medkits
+part_2 = 6, 50       ; zombie, snork
+part_3 = 10, 60      ; pseudodog, cat, izlom
+part_4 = 15, 70      ; poltergeist, burer
+part_5 = 20, 85      ; bloodsucker, chimera
+part_6 = 25, 100     ; controller, pseudogigant
+art_1  = 10, 55      ; artefact, af_rank 1 (the weakest anomaly zones)
+art_2  = 15, 65      ; af_rank 2
+art_3  = 20, 85      ; af_rank 3
+fetch_a = 3, 40      ; carry something without a risk
+fetch_b = 6, 50
+fetch_c = 10, 60     ; a quest item far away / in a dangerous place
+find_pda = 8, 80
+escort = 15, 100     ; convoy of a package with a squad
+kill_easy = 15, 100  ; a lone digger and the like
+kill_a = 25, 140     ; kill a stalker
+kill_b = 35, 170
+kill_c = 50, 220     ; an important target: a traitor, a spy, a leader
+lager_s = 20, 100    ; clear a monster lair (by size)
+lager_m = 25, 120
+lager_l = 30, 140
+rescue = 20, 120
+capture = 30, 150    ; take a smart terrain
+leader = 50, 220     ; kill the leader of a gang
+; mutant part -> tier
+[parts]
+mutant_dog_tail = part_1
+mutant_flesh_eye = part_1
+mutant_boar_leg = part_1
+mutant_zombie_hand = part_2
+mutant_snork_leg = part_2
+mutant_cat_tail = part_3
+mutant_izlom_hand = part_3
+mutant_psevdodog_tail = part_3
+mutant_poltergeist_hand = part_4
+mutant_burer_hand = part_4
+mutant_krovosos_jaw = part_5
+mutant_chimera_nail = part_5
+mutant_controller_hand = part_6
+mutant_pseudogigant_nail = part_6
+; artefact: af_rank of its section (misc\artefacts.ltx) -> tier
+[artefacts]
+1 = art_1
+2 = art_2
+3 = art_3
+; default tier of a repeatable-task type (when the task has no 'tier')
+[types]
+courier = fetch_a
+squad_courier = escort
+find_pda = find_pda
+kill_stalker = kill_a
+eliminate_monster_lager = lager_m
+bring_monster_part = part_1
+bring_artefact = art_1
+[settings]
+fail_ratio = 0.5     ; a failed task takes this share of the reward goodwill
+goodwill_max = 1000
+goodwill_min = -3000
