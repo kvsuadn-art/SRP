@@ -1,24 +1,21 @@
 -- Copyright 2026 Eon (SRP Freeplay: Eon), Freeplay Extras 0.1.
--- fp_autosave: a save when a Freeplay quest is given, named after the quest (idea: the quest autosaves of Call of Pripyat).
--- A save is NOT made at the moment of the request (the quest is given from a dialog action, the world is in the middle of an update):
--- the request waits for a safe moment and is dropped after a timeout. Safe = alive, no dialog or menu, not asleep, no surge,
--- no health loss for 3 s (anomaly, fight), no hostile NPC or mutant near. The save is the normal engine command "save <name>",
--- like a manual save; the module keeps no state in the savegame. Old saves with the prefix are deleted (the newest 'keep' stay).
+-- fp_autosave: a save when the player TAKES a Freeplay quest in a dialog, named after the quest (idea: the quest autosaves of Call of Pripyat).
+-- Quests given by themselves (not from a dialog) are not saved: while the player talks to a quest giver it is quiet around. The save is
+-- made when the dialog is closed (not at the moment of the request: the quest is given from a dialog action), the normal engine command
+-- "save <name>", like a manual save; the module keeps no state in the savegame. Old saves with the prefix are deleted (the newest 'keep' stay).
 -- Called from fp_tasks.give(). Switch: info srp_freeplay or fp_autosave, and [settings] enabled in misc\fp_autosave.ltx.
 -- Описание на русском:
--- fp_autosave: сохранение при выдаче квеста Freeplay с названием квеста (идея: автосохранения заданий Зова Припяти). Сохранение
--- не делается в момент запроса (квест выдаётся из действия диалога, мир посреди обновления): запрос ждёт безопасного момента и по
--- таймауту отбрасывается. Безопасно = жив, нет диалога и меню, не сон, нет выброса, 3 с без потери здоровья (аномалия, перестрелка),
--- рядом нет враждебных NPC и мутантов. Сохранение — обычная команда движка "save <имя>", как ручное; в сейв модуль ничего не пишет.
--- Старые сохранения с префиксом удаляются (остаются новейшие 'keep'). Вызывается из fp_tasks.give(). Включение: info srp_freeplay
--- или fp_autosave и [settings] enabled в misc\fp_autosave.ltx.
+-- fp_autosave: сохранение, когда игрок БЕРЁТ квест Freeplay в диалоге, с названием квеста (идея: автосохранения заданий Зова Припяти).
+-- Квесты, выданные сами (не из диалога), не сохраняются: пока игрок говорит с заказчиком, вокруг тихо. Сохранение делается после
+-- закрытия диалога (не в момент запроса: квест выдаётся из действия диалога), обычной командой движка "save <имя>", как ручное; в сейв
+-- модуль ничего не пишет. Старые сохранения с префиксом удаляются (остаются новейшие 'keep'). Вызывается из fp_tasks.give().
+-- Включение: info srp_freeplay или fp_autosave и [settings] enabled в misc\fp_autosave.ltx.
 
 local TAG = "[fp_autosave] "
 local ini = ini_file("misc\\fp_autosave.ltx")
 local mgr = nil
 local pending = nil          -- { title, id, t }
 local next_ok = 0            -- cooldown after a save (ms)
-local last_h, hurt_until = 1, 0
 local prune_at = nil
 
 local function num(key, default)
@@ -42,7 +39,7 @@ end
 
 -- a quest was given: ask for a save (a newer request replaces an older one)
 function request(title, id)
-	if not is_enabled() then return end
+	if not is_enabled() or not (db.actor and db.actor:is_talking()) then return end   -- only a quest taken in a dialog
 	pending = { title = title, id = id, t = time_global() }
 end
 
@@ -57,29 +54,10 @@ local function file_name(title, id)
 	return str("prefix", "quest -") .. " " .. name
 end
 
-local function hostile_near(act)
-	local pos, r = act:position(), num("enemy_radius", 60)
-	for oid, st in pairs(db.storage) do
-		local o = st.object
-		if o ~= nil and oid ~= act:id() and o:alive() then
-			if IsMonster(o) or (IsStalker(o) and o:relation(act) == game_object.enemy) then
-				if o:position():distance_to(pos) < r then return true end
-			end
-		end
-	end
-	return false
-end
-
-local function safe(now)
+-- the dialog is closed and no menu is open
+local function safe()
 	local act = db.actor
-	if not (act and act:alive()) then return false end
-	if act.health < last_h - 0.001 then hurt_until = now + num("calm_ms", 3000) end
-	last_h = act.health
-	if now < hurt_until then return false end
-	if act:is_talking() or level.main_input_receiver() then return false end
-	if fp_sleep.is_sleeping() then return false end
-	if xr_surge_hide.phase ~= 0 then return false end
-	return not hostile_near(act)
+	return act ~= nil and act:alive() and not act:is_talking() and not level.main_input_receiver()
 end
 
 -- keep only the newest 'keep' saves with the prefix
@@ -111,7 +89,7 @@ function on_update()
 		pending = nil
 		return
 	end
-	if now < next_ok or not safe(now) then return end
+	if now < next_ok or not safe() then return end
 	local name = file_name(pending.title, pending.id)
 	pending = nil
 	next_ok = now + num("cooldown_ms", 60000)

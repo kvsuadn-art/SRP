@@ -1,5 +1,5 @@
 ; Freeplay extras: autosave when a Freeplay quest is given (scripts\fp_autosave.script). Freeplay Extras 0.1, Eon.
-; Автосохранение при выдаче квеста Freeplay. Сохранение ждёт безопасного момента (нет боя, диалога, сна, выброса, потери здоровья).
+; Автосохранение, когда игрок берёт квест Freeplay в диалоге (после закрытия диалога).
 [settings]
 ; 1 = on / включено
 enabled = 1
@@ -13,7 +13,3 @@ use_id = false
 cooldown_ms = 60000
 ; the request is dropped if no safe moment came / запрос отбрасывается, если безопасный момент не наступил
 timeout_ms = 120000
-; no health loss for this long (anomaly, fight) / без потери здоровья столько времени (аномалия, бой)
-calm_ms = 3000
-; a hostile NPC or mutant closer than this (m): wait / враждебный NPC или мутант ближе этого (м): ждём
-enemy_radius = 60
