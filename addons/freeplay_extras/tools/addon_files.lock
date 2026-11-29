@@ -221,6 +221,7 @@ meshes/dynamics/devices/dev_bolt/dev_bolt_hud_animation.omf
 meshes/dynamics/devices/dev_bolt/dev_bolt_lod.ogf
 meshes/dynamics/devices/dev_bolt/dev_hand_bolt_hud_animation.omf
 meshes/dynamics/devices/dev_rukzak/dev_rukzak.ogf
+meshes/dynamics/equipments/item_burer_hand.ogf
 meshes/dynamics/equipments/item_cat_tail.ogf
 meshes/dynamics/equipments/item_chimera_nail.ogf
 meshes/dynamics/equipments/item_controller_hand.ogf
@@ -228,6 +229,7 @@ meshes/dynamics/equipments/item_izlom_hand.ogf
 meshes/dynamics/equipments/item_poltergeist_hand.ogf
 meshes/dynamics/equipments/item_pseudogigant_nail.ogf
 meshes/dynamics/equipments/item_tushkano_head.ogf
+meshes/dynamics/equipments/item_zombie_hand.ogf
 meshes/dynamics/outfit/bandit_heavy_outfit.ogf
 meshes/dynamics/outfit/dolg_exo_outfit.ogf
 meshes/dynamics/outfit/dolg_skat_light.ogf
